@@ -52,3 +52,8 @@ export const RECOUP_NY_HERO_IMAGE =
   "https://picsum.photos/seed/gw-recoup-ny/1920/1080";
 export const UNICEF_MMAP_HERO_IMAGE =
   "https://picsum.photos/seed/gw-unicef-mmap/1920/1080";
+export const ALIVE_HERO_IMAGE = "https://picsum.photos/seed/gw-alive/1920/1080";
+export const RESTORE_HERO_IMAGE =
+  "https://picsum.photos/seed/gw-restore/1920/1080";
+export const STANDSTRONG_HERO_IMAGE =
+  "https://picsum.photos/seed/gw-standstrong/1920/1080";

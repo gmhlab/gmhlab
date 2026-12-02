@@ -42,10 +42,13 @@ export const PROJECTS: Project[] = [
     summary:
       "Develops and pilot-tests an intervention that equips adolescents with the skills to deal with the difficulties of living in poverty and strengthens self-regulation, to prevent depression and anxiety in urban settings.",
     status: "closed",
-    design: "Prevention trial",
+    design: "Four-arm pilot cluster-randomized trial",
+    /* From the team's project summary (2026-12-02); the live page names no
+       funder. */
+    funder: "Wellcome",
     locations: ["Colombia", "Nepal", "South Africa"],
     regions: ["Latin America", "South Asia", "Sub-Saharan Africa"],
-    publications: 3,
+    publications: 14,
   },
   {
     slug: "equip",
@@ -129,29 +132,35 @@ export const PROJECTS: Project[] = [
     name: "RESTORE",
     tagline: "Evaluating Self-Help Plus (SH+) in Senegal",
     summary:
-      "Evaluates the implementation and effectiveness of Self-Help Plus (SH+), a scalable psychological intervention for individuals experiencing distress. Culturally adapts SH+ and delivers it through non-specialist providers to cash transfer beneficiaries.",
-    status: "active",
-    design: "Implementation study",
+      "A completed pilot feasibility trial in Senegal tested whether trained community workers could deliver WHO's Self-Help Plus stress-management programme through the national cash-transfer programme.",
+    status: "closed",
+    design: "Pilot feasibility cluster-randomized trial",
     method: "Self-Help Plus (SH+)",
-    funder: "World Bank",
+    /* The team's project summary (2026-12-02): World Bank, through the Sahel
+       Adaptive Social Protection Program. The summary above is the team's
+       suggested card copy. */
+    funder: "World Bank · Sahel Adaptive Social Protection Program",
     locations: ["Senegal"],
     regions: ["Sub-Saharan Africa"],
     buildsOn: "EQUIP",
-    publications: 1,
+    publications: 2,
   },
   {
     slug: "standstrong",
     logo: "/projects/standstrong.png",
     name: "StandStrong",
-    tagline: "Sensing Technology to Personalize Adolescent Maternal Depression Treatment",
+    tagline: "Using smartphone and wearable data to personalize care for postpartum depression",
+    /* Tagline, summary, status and funder from the team's project summary
+       (2026-12-02); the summary is its suggested card copy. */
     summary:
-      "Assesses a passive sensing technology-informed adaptation of Problem Management Plus, a task-sharing intervention for mild-to-moderate distress, among postpartum mothers in rural Nepal.",
-    status: "active",
-    design: "R33 pilot trial",
+      "StandStrong tested whether smartphone and wearable data could help trained, non-specialist counselors personalize care for postpartum depression. In Pokhara, Nepal, 121 mothers enrolled in a pilot trial comparing Problem Management Plus with and without sensor-informed counseling.",
+    status: "closed",
+    design: "R33 pilot randomized trial",
     method: "Problem Management Plus",
+    funder: "National Institute of Mental Health",
     locations: ["Nepal"],
     regions: ["South Asia"],
-    publications: 3,
+    publications: 8,
   },
   {
     slug: "idea",

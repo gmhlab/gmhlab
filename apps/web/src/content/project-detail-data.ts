@@ -25,6 +25,15 @@
  * grant documents) is used. Neither source ranks its objectives, so neither
  * record does.
  *
+ * **Facts come from the sources; the prose does not.** Every sentence here is
+ * the Center's own wording, never a near-copy of a paper or of the summary
+ * docs compiled from them — see "Project and innovation detail prose" in
+ * `apps/web/CLAUDE.md` for the rule and the check.
+ *
+ * The ALIVE, RESTORE and StandStrong records (added 2026-12-02) are written
+ * from the teams' own updated project summaries, and follow each summary's
+ * notes for the web team; each record's comment lists those notes.
+ *
  * Two things are deliberately *not* stored here:
  *
  *   - **Publications.** `publications` holds slugs into `PUBLICATIONS`
@@ -43,9 +52,12 @@
 
 import type { ProjectDetail } from "@gmhlab/blocks";
 import {
+  ALIVE_HERO_IMAGE,
   EQUIP_PROJECT_HERO_IMAGE,
   RECOUP_NY_HERO_IMAGE,
   RESHAPE_HERO_IMAGE,
+  RESTORE_HERO_IMAGE,
+  STANDSTRONG_HERO_IMAGE,
   UNICEF_MMAP_HERO_IMAGE,
 } from "./hero-images";
 
@@ -442,7 +454,7 @@ export const UNICEF_MMAP_DETAIL: ProjectDetail = {
   ],
 
   rationale: [
-    "Mental disorders are among the leading causes of disability for adolescents aged 10 to 19, and most adolescents live in low- and middle-income countries. Yet more than 100 countries have no data on child and adolescent mental health, and in sub-Saharan Africa and parts of Asia and Latin America the data that exist describe fewer than 1% of adolescents.",
+    "For 10- to 19-year-olds, few causes of disability rank above mental health conditions, and most adolescents live in low- and middle-income countries. Yet more than 100 countries have no data on child and adolescent mental health, and in sub-Saharan Africa and parts of Asia and Latin America the data that exist describe fewer than 1% of adolescents.",
     "Part of the gap is the instruments. Few brief adolescent measures have been validated in these settings, and a scale translated word for word can miss how adolescents actually describe distress. Without tools that are both culturally adapted and checked against clinical diagnosis, a country cannot measure its adolescents' mental health — or compare it with anyone else's.",
   ],
 
@@ -666,7 +678,7 @@ export const UNICEF_MMAP_DETAIL: ProjectDetail = {
         { value: "0.77", label: "Depression specificity" },
       ],
       takeaway:
-        "Excellent classification for older adolescents and acceptable for younger ones, so the scale is recommended for 15- to 19-year-olds. Separation-anxiety items performed poorly, and thoughts of death were common even among adolescents without a diagnosis.",
+        "Excellent classification for older adolescents and acceptable for younger ones, so the scale is recommended for 15- to 19-year-olds. The separation-anxiety items did not hold up, and many adolescents with no diagnosis still reported thinking about death.",
       source:
         "validation-of-the-kriol-and-belizean-english-adaptation-of-the-revised",
     },
@@ -844,7 +856,7 @@ export const EQUIP_PROJECT_DETAIL: ProjectDetail = {
   ],
 
   rationale: [
-    "Most people with mental health conditions receive no effective care. Among people living with depression, 1 in 5 in high-income countries and 1 in 27 in lower-middle-income countries receive minimally adequate treatment, and most countries have about one trained mental health provider per 10,000 people.",
+    "Most people with mental health conditions receive no effective care. Minimally adequate depression treatment reaches roughly one person in five in high-income countries, and about one in 27 in lower-middle-income ones; and most countries have about one trained mental health provider per 10,000 people.",
     "Closing that gap depends on people who are not licensed clinicians: primary care and community health workers, psychosocial workers, teachers, peers. Licensed professionals have bodies that set and check standards. Non-specialists, usually trained in courses of a week or two, have nothing comparable — and globally there has been no standard way to know whether a helper has reached the competency to deliver care safely.",
   ],
 
@@ -1273,7 +1285,7 @@ export const RECOUP_NY_DETAIL: ProjectDetail = {
   statusLabel: "Completed",
   heroImage: RECOUP_NY_HERO_IMAGE,
   lede:
-    "RECOUP-NY is a cluster-randomized trial of community-initiated care in New York City, run with the Mayor's Office of Community Mental Health and a community advisory group. Staff at community-based organizations who are not clinicians — case managers, financial counselors, immigration aides — were trained to deliver Problem Management Plus, the World Health Organization's five-session psychological intervention, and their clients' outcomes were compared with usual services. Its 1,206 participants were 74% women; 58% were Latino, 22% Black and 11% Asian.",
+    "RECOUP-NY asked a practical question: can the people who already help New Yorkers with food, housing, money and immigration paperwork also help with emotional distress? At neighborhood nonprofits across the city, staff with no clinical license learned to deliver Problem Management Plus, a brief World Health Organization intervention. Sites were randomly assigned either to offer it or to carry on with their usual services, and 1,206 of their clients took part, about three in four of them women and nine in ten Latino, Black or Asian New Yorkers. The NYC Mayor's Office of Community Mental Health was a partner throughout, and a community advisory group guided the work.",
 
   facts: [
     {
@@ -1303,15 +1315,15 @@ export const RECOUP_NY_DETAIL: ProjectDetail = {
   ],
 
   rationale: [
-    "Of the 60 million people in the United States living with a mental health condition, only half received treatment in the past year — and the gap is widest for racial and ethnic minoritized communities. 58% of non-Latino White adults with a condition receive care, against 44% of Latino, 39% of Black and 33% of Asian Americans.",
-    "New York City shows that more clinicians alone do not close it. The city has one mental health provider for every 250 residents, against a national average of one per 320, and still a million New Yorkers a year cannot access mental health services. COVID-19 widened the gap: in a 2020 poll, Latinx and Asian American New Yorkers reported job loss, reduced hours and financial stress at rates about 15–20% higher than White Americans.",
-    "Community-initiated care is one answer. Community-based organizations — the nonprofits that provide food, housing, employment and family support — already employ people from the communities they serve, who share their clients' cultures and languages. Trained, those staff can identify clients in distress and deliver a brief psychological intervention themselves, outside the health care system.",
+    "By national standards New York City is well supplied with mental health professionals: about one for every 250 residents, against a U.S. average of one for every 320. Yet roughly a million New Yorkers each year go without the mental health care they need. More clinicians, on their own, have not closed that gap.",
+    "Nor does the gap fall evenly. Across the country only about half of the 60 million people with a mental health condition were treated in the past year, and the shortfall is deepest for communities of color: care reaches 58% of non-Latino White adults with a condition, but 44% of Latino, 39% of Black and 33% of Asian American adults. COVID-19 then hit hardest where need was already greatest. In a 2020 city poll, Latinx and Asian American New Yorkers reported lost jobs, cut hours and money worries at rates roughly 15–20% above White residents.",
+    "That points to a different way in. Neighborhood nonprofits are where many of these New Yorkers already go for help, and their staff often come from the same communities and speak the same languages. If those staff can recognize distress and answer it with a tested, brief intervention, care can begin where trust already exists, without waiting on a clinic referral. This approach is called community-initiated care, and RECOUP-NY puts it to a randomized test.",
   ],
 
   arms: [
     {
       name: "Usual services",
-      body: "Routine social services and, when indicated, referral to public-sector mental health services or the organization's contracted specialists — so the trial measures what PM+ adds to existing services.",
+      body: "Clients keep getting the organization's regular services, with a referral to public mental health care or the organization's own contracted specialists whenever it is needed. Any difference between the arms is therefore what PM+ adds on top.",
     },
     {
       name: "Problem Management Plus",
@@ -1324,8 +1336,8 @@ export const RECOUP_NY_DETAIL: ProjectDetail = {
   strategy: {
     heading: "What Problem Management Plus is",
     body: [
-      "Problem Management Plus (PM+) is a five-session, manualized, transdiagnostic intervention designed by the World Health Organization for delivery by nonclinicians. It combines stress management, problem solving, behavioural activation and strengthening social support, and it works on the problems clients themselves rank as most pressing rather than on clinical symptoms alone.",
-      "PM+ has shown benefit in 12 randomized controlled trials in 10 countries, including Jordan, Kenya, Nepal, Pakistan and Turkey. RECOUP-NY is the first trial of individually delivered PM+ with the general population in the United States.",
+      "The World Health Organization built Problem Management Plus (PM+) to be delivered by people without clinical training. Across five structured sessions, a helper and client work on whatever the client says is weighing on them most, using four tools: calming stress, breaking problems into steps, getting active again, and leaning on other people.",
+      "Twelve randomized trials, run in ten countries from Nepal and Pakistan to Kenya, Jordan and Turkey, have found that it helps. No earlier trial had tested one-on-one PM+ with the general U.S. population; RECOUP-NY is the first.",
     ],
     elements: [
       {
@@ -1342,7 +1354,7 @@ export const RECOUP_NY_DETAIL: ProjectDetail = {
       },
       {
         term: "Case-finding by staff",
-        body: "Staff refer clients they think may be in distress using the Community Informant Detection Tool — short descriptions of how distress, depression and anxiety commonly show up, tailored to the local population.",
+        body: "Staff who sense a client is struggling can refer them, guided by the Community Informant Detection Tool: brief sketches, written for the local population, of what distress, depression and anxiety often look like in everyday life.",
       },
     ],
   },
@@ -1369,7 +1381,7 @@ export const RECOUP_NY_DETAIL: ProjectDetail = {
           abbr: "PSYCHLOPS",
           name: "Psychological Outcomes Profile",
           detail:
-            "The primary outcome, at 20 weeks: a personalized measure in which participants name the problems that trouble them most and rate how much they are affected, scored 0–20. It was registered as primary on 6 October 2022, before recruitment began, replacing the PHQ-9.",
+            "The primary outcome, at 20 weeks. Each participant picks the problems weighing on them most and rates how much those problems affect them, for a score from 0 to 20. It became the registered primary outcome on 6 October 2022, before recruitment began, in place of the PHQ-9.",
         },
         {
           abbr: "PHQ-9",
@@ -1599,12 +1611,1186 @@ export const RECOUP_NY_DETAIL: ProjectDetail = {
   relatedSlugs: ["standstrong", "equip", "restore"],
 };
 
+/* -------------------------------------------------------------------------- */
+/* ALIVE                                                                       */
+/* -------------------------------------------------------------------------- */
+
+/*
+ * From the team's "Project Summary" (Drive
+ * `1Dkk-cMOvOohEyqSnNH_xMhyL_Jk7fWtx1PxlsU9G358`, updated 2026-12-02), which
+ * covers the original pilot (ALIVE 1.0) and cites the published protocol, the
+ * ISRCTN registry and the Wellcome grant record. Following its notes for the
+ * web team: enrollment is the protocol's 628 adolescents and 536 caregivers
+ * (the registry's 1,170 is unreconciled and not shown); the supervisor
+ * observation rate and the South African suicide look-back are left out until
+ * the trial team confirms them; ALIVE 2.0 is a separate study, linked only
+ * through King's public announcement; the accepted-but-unreleased
+ * neuropsychological task paper is not listed.
+ *
+ * The registry ranks objectives 1–2 primary (feasibility) and 3–6 secondary;
+ * incidence of depression or anxiety is the *future* primary outcome of a full
+ * trial, which this pilot is not powered to test, and the page says so.
+ */
+export const ALIVE_DETAIL: ProjectDetail = {
+  slug: "alive",
+  name: "ALIVE",
+  expandedName: "Improving Adolescent Mental Health by Reducing the Impact of Poverty",
+  tagline:
+    "Pairing self-regulation skills with economic support for young teenagers in urban poverty, and testing whether a full prevention trial is possible",
+  status: "closed",
+  statusLabel: "Pilot complete",
+  heroImage: ALIVE_HERO_IMAGE,
+  lede:
+    "ALIVE is a pilot of school-based prevention for 13- to 15-year-olds growing up poor in Bogotá, Kathmandu and Cape Town. Schools were randomly assigned to one of four conditions: a programme building self-regulation, one easing financial pressure with money skills and cash transfers, the two combined, or usual care. The pilot's job was to find out whether families would join, whether local teams could run the programmes well, and what they cost, so that a larger trial can later ask which approach actually prevents depression and anxiety.",
+
+  facts: [
+    { term: "Design", detail: "Four-arm pilot cluster-randomized controlled trial" },
+    {
+      term: "Funder",
+      detail:
+        "Wellcome (221940/Z/20/Z), with support from the UK National Institute for Health Research through the Department of Health and Social Care–Wellcome Partnership for Global Health Research",
+    },
+    {
+      term: "Sponsor",
+      detail:
+        "King's College London; principal investigators Crick Lund and Mark J. D. Jordans",
+    },
+    { term: "Sites", detail: "Bogotá, Colombia · Kathmandu, Nepal · Cape Town, South Africa" },
+    { term: "Ages", detail: "Adolescents aged 13–15, and their caregivers" },
+    { term: "Registration", detail: "ISRCTN14601588" },
+  ],
+
+  /* Enrollment from the published protocol (Table 4). */
+  figures: [
+    { value: "628", label: "Adolescents enrolled", note: "Published protocol" },
+    { value: "536", label: "Caregivers enrolled", note: "Not required in Nepal" },
+    { value: "24", label: "Schools", note: "Eight per country, randomized" },
+    { value: "20", label: "Weekly adolescent sessions", note: "Plus six caregiver sessions" },
+  ],
+
+  rationale: [
+    "Depression and anxiety are a large share of what disables young people, and most of the world's adolescents live in low- and middle-income countries, where there is little evidence on how to stop these conditions before they start.",
+    "Poverty is part of the picture. Money worries and missed schooling raise the risk, yet prevention programmes usually work only on the psychological side. ALIVE starts from the idea that an adolescent under financial strain may need both: skills for handling emotions and setbacks, and some relief from the pressure itself.",
+  ],
+
+  armsLabel: "What the pilot compares",
+  arms: [
+    {
+      name: "Self-regulation",
+      body: "Goal setting, problem solving, breathing-based mindfulness and biofeedback, paired with a demanding group sport: martial arts in Nepal, skateboarding in Colombia, surfing in South Africa. Caregivers meet for psychoeducation, parenting and stress reduction.",
+      isIntervention: true,
+    },
+    {
+      name: "Economic support",
+      body: "Sessions on managing money, negotiating household spending on schooling and wellbeing, and finding a way into education, alongside six monthly cash transfers to adolescent and caregiver worth about one month's household income in total.",
+      isIntervention: true,
+    },
+    {
+      name: "Combined",
+      body: "Both programmes in a condensed form, the same cash transfers, and a session tying the economic and self-regulation content together.",
+      isIntervention: true,
+    },
+    {
+      name: "Care as usual",
+      body: "No active comparator. The programmes are preventive, no enrolled adolescent is above a clinical threshold, and the pilot compares them with what adolescents would otherwise receive.",
+    },
+  ],
+
+  strategy: {
+    heading: "How the programmes run",
+    body: [
+      "All three active arms follow the same rhythm: twenty weekly group sessions for adolescents and six monthly sessions for their caregivers, spread over four to six months. Groups of about fifteen are led by lay facilitators who have worked with young people and come from neighbourhoods like the participants' own.",
+      "Self-regulation here means steering one's emotions, thoughts and actions towards a goal. The sport is not decoration: learning a hard new skill alongside peers and trusted adults is meant to build exactly that capacity, and to offer a break from everyday hardship.",
+    ],
+    elements: [
+      {
+        term: "Facilitator competence, checked with EQUIP",
+        body: "Facilitators were assessed with the WHO–UNICEF EQUIP tools for work with young people (WeACT) and foundational helping skills (ENACT).",
+      },
+      {
+        term: "Measures adapted first",
+        body: "Core outcome measures were culturally adapted and validated before the pilot began, including an ALIVE version of UNICEF's MMAPP questionnaire for depression and anxiety.",
+      },
+      {
+        term: "Attendance logged offline",
+        body: "Facilitators record attendance and session length in TeamPACT, a mobile app that works without a connection.",
+      },
+      {
+        term: "Adolescents as advisers",
+        body: "Advisory groups of adolescents in every site have shaped the research since October 2022, from intervention activities to the wording of study instruments.",
+      },
+    ],
+  },
+
+  objectives: [
+    {
+      rank: "primary",
+      title: "Feasibility of the trial procedures",
+      measures: [
+        { name: "Randomization", detail: "Checked against baseline demographics." },
+        {
+          name: "Completeness of data",
+          detail: "Share of missing depression and anxiety items on the MMAPP instrument.",
+        },
+        { name: "Masking of field workers", detail: "Self-report questions after each assessment." },
+        {
+          name: "Retention",
+          detail:
+            "Share of adolescents lost by 18 months. Progression to a full trial is judged against pre-set traffic-light criteria.",
+        },
+      ],
+    },
+    {
+      rank: "primary",
+      title: "Feasibility and safety of delivery",
+      measures: [
+        {
+          name: "Fidelity",
+          detail: "Facilitator checklists at each session, and supervisor observation of a sample.",
+        },
+        { name: "Attendance", detail: "Session by session, through TeamPACT." },
+        { name: "Adverse and serious adverse events", detail: "Intervention arms against control." },
+        {
+          name: "Safety of the cash transfers",
+          detail: "Reports after sessions of any harm a transfer caused, such as theft or conflict.",
+        },
+      ],
+    },
+    {
+      rank: "secondary",
+      title: "Recruitment, contamination, facilitator competence and acceptability",
+      measures: [
+        { name: "Recruitment", detail: "Numbers screened, eligible and invited; consent and refusal." },
+        { name: "Contamination", detail: "Contact with participants from other arms." },
+        {
+          abbr: "WeACT · ENACT",
+          name: "EQUIP competency tools",
+          detail: "Adapted versions (13 and 15 items): the share of harmful and of adequate ratings.",
+        },
+        { name: "Interviews with adolescents and caregivers" },
+      ],
+    },
+    {
+      rank: "secondary",
+      title: "Incidence of depression and anxiety",
+      note: "The intended primary outcome of a future full trial. This pilot is not powered to test it.",
+      measures: [
+        {
+          abbr: "MMAPP",
+          name: "ALIVE version of UNICEF's adolescent mental health questionnaire",
+          detail:
+            "28 items, scored as PHQ-A and GAD-7 equivalents. Any follow-up above a validated cut-off within 18 months counts as an incident case.",
+        },
+      ],
+    },
+    {
+      rank: "secondary",
+      title: "Mechanisms and outcomes for adolescents",
+      measures: [
+        { abbr: "DERS-SF", name: "Difficulties in Emotion Regulation Scale – Short Form" },
+        { abbr: "IDEA-RS", name: "Identifying Depression Early in Adolescence Risk Score" },
+        { abbr: "DBIS", name: "Disruptive Behavior International Scale" },
+        { name: "Children's Hope Scale" },
+        {
+          name: "Child and Youth Resilience Measure",
+          detail: "With the Rugged Resilience Measure in Nepal.",
+        },
+        {
+          name: "Neuropsychological tasks",
+          detail: "Balloon Analogue Risk Task – Youth, Emotional Go/No-Go (Colombia and South Africa), and delay discounting.",
+        },
+        { name: "Resting heart rate variability, height and weight" },
+        {
+          name: "Schooling and economic outcomes",
+          detail: "Grades, enrolment, aspirations, child labour, and financial knowledge and negotiation.",
+        },
+      ],
+    },
+    {
+      rank: "secondary",
+      title: "Mechanisms and outcomes for caregivers",
+      measures: [
+        {
+          name: "Alabama Parenting Questionnaire",
+          detail: "Positive parenting, involvement and corporal punishment.",
+        },
+        { abbr: "PHQ", name: "Patient Health Questionnaire" },
+        { abbr: "CSRI", name: "Client Service Receipt Inventory, adapted" },
+        {
+          name: "Household economics",
+          detail: "Multidimensional poverty, stressors and adverse events, benefits, income, debt and spending.",
+        },
+      ],
+    },
+  ],
+
+  tracks: [
+    {
+      id: "site",
+      label: "Each city",
+      population: "Adolescents aged 13–15 at eight schools, and their caregivers",
+    },
+  ],
+  timelineNote:
+    "The formative work that built the programmes, then the pilot's assessment points. Follow-up is counted from each adolescent's baseline.",
+  timeline: [
+    {
+      kind: "phase",
+      track: "site",
+      when: "2022–2024",
+      title: "Formative research",
+      detail:
+        "Adolescent advisory groups, qualitative studies in Bogotá and Kathmandu, evidence reviews, adaptation of the measures, a survey of 1,107 adolescents across the three cities, and development of the programmes.",
+    },
+    {
+      kind: "phase",
+      track: "site",
+      when: "February – June 2024",
+      title: "Recruitment and screening",
+    },
+    {
+      kind: "point",
+      track: "site",
+      code: "T0",
+      when: "Before the programmes",
+      title: "Baseline assessment",
+    },
+    {
+      kind: "phase",
+      track: "site",
+      when: "May – November 2024",
+      title: "Programme delivery",
+      detail:
+        "Four to six months of weekly adolescent sessions and monthly caregiver sessions, or usual care, according to each school's arm.",
+    },
+    {
+      kind: "point",
+      track: "site",
+      code: "T1",
+      when: "End of the programmes",
+      title: "Post-intervention assessment and qualitative interviews",
+      cohorts: ["Adolescents", "Caregivers", "Facilitators"],
+    },
+    {
+      kind: "point",
+      track: "site",
+      code: "T2",
+      when: "12 months after baseline",
+      title: "Follow-up assessment",
+    },
+    {
+      kind: "point",
+      track: "site",
+      code: "T3",
+      when: "18 months after baseline",
+      title: "Final follow-up assessment",
+    },
+    {
+      kind: "point",
+      track: "site",
+      when: "31 December 2025",
+      title: "Pilot trial ends",
+    },
+  ],
+
+  eligibilityNote:
+    "From the published pilot protocol. Adolescents could have some symptoms, but none at or above the validated thresholds for depression or anxiety, since the programmes aim at prevention.",
+  eligibility: [
+    {
+      group: "Adolescents",
+      criteria: [
+        "Aged 13–15 at the first assessment",
+        "Fluent in Spanish (Colombia), Nepali (Nepal) or English (South Africa)",
+        "Living in high multidimensional poverty, as each country defines it: a district classed as multidimensionally poor in Colombia, a no-fee public school in South Africa, a positive study poverty screen in Nepal",
+        "Below the validated cut-offs on the PHQ-A and GAD-7",
+        "A primary caregiver also enrolled, in Colombia and South Africa",
+      ],
+    },
+    {
+      group: "Caregivers",
+      criteria: [
+        "Aged 18 or older",
+        "A parent or legal guardian living with the adolescent, whose child is enrolled",
+        "Fluent in the local language: Spanish; Nepali; or English, isiXhosa or Afrikaans",
+      ],
+    },
+    {
+      group: "Not eligible",
+      criteria: [
+        "Adolescents assessed as at high risk of suicide",
+        "A significant disability, in adolescent or caregiver, that reasonable adjustments cannot accommodate",
+        "Unaccompanied minors, and married adolescents",
+      ],
+    },
+  ],
+
+  findingsNote:
+    "From the Nepal arm of the pilot and from the studies that prepared it. None of these shows that the programmes prevent depression or anxiety; that question is for a full trial.",
+  findings: [
+    {
+      heading: "Resilience in the Nepal pilot",
+      context: "Pilot trial, Nepal · 229 adolescents",
+      takeaway:
+        "No programme shifted resilience significantly, so no route from the programmes to fewer symptoms through resilience could be shown. Changes mostly leaned the expected way, and internal resilience at 6 months went with lower anxiety at 12.",
+      source: "exploring-the-role-of-resilience-in-selective-prevention-intervention",
+    },
+    {
+      heading: "Poverty and symptoms",
+      context: "Cross-sectional survey, Kathmandu · 491 adolescents",
+      stats: [
+        { value: "54%", label: "Depression link explained" },
+        { value: "32%", label: "Anxiety link explained" },
+      ],
+      takeaway:
+        "External resilience, such as support from others and a sense of belonging, was the one pathway that statistically accounted for part of the tie between poverty and symptoms. A single survey cannot show that it causes the difference.",
+      source: "relationship-between-poverty-and-symptoms-of-depression-and-anxiety-am",
+    },
+    {
+      heading: "Heart rate variability",
+      context: "Cross-sectional · 1,107 adolescents in all three cities",
+      takeaway:
+        "Resting heart rate variability, a proposed physical marker of self-regulation, did not track emotion regulation, inhibitory control, delay discounting, anxiety or depression in this sample.",
+      source: "rethinking-resting-heart-rate-variability-no-evidence-of-association-w",
+    },
+    {
+      heading: "Handling suicide risk in a survey",
+      context: "Survey, Nepal · 490 adolescents aged 13–15",
+      stats: [
+        { value: "33", label: "Flagged by the screening item" },
+        { value: "25", label: "Confirmed on assessment" },
+      ],
+      takeaway:
+        "A counsellor saw every confirmed adolescent; after two to six sessions all were safe and functioning normally, showing a survey can screen for suicide risk responsibly when a care pathway is in place.",
+      source: "assessment-and-management-of-suicidality-in-a-mental-health-survey-amo",
+    },
+    {
+      heading: "How adolescents cope",
+      context: "Qualitative · 30 in Kathmandu, 29 in Bogotá",
+      takeaway:
+        "In Kathmandu, problem solving was the most common strategy, and mid-teens leaned more on unhelpful ones. In Bogotá, adolescents calmed themselves through stepping away, reflecting, breathing and self-care, and turned mostly to friends, held back by others' reactions and a lack of resources.",
+      source: "coping-strategies-among-poverty-affected-adolescents-experiencing-or-a",
+    },
+    {
+      heading: "Taking part in the Nepal pilot",
+      context: "Interviews · 18 adolescents, 18 caregivers, 3 head teachers",
+      takeaway:
+        "Participants found the programmes acceptable and described picking up coping or money skills. Interviews like these cannot show lasting change.",
+      source: "adolescents-experiences-of-participating-in-a-school-based-preventive",
+    },
+    {
+      heading: "Why combine the two",
+      context: "Systematic review and meta-analysis · 31 trials in 21 countries",
+      stats: [
+        { value: "0.70", label: "Risk ratio, children" },
+        { value: "0.82", label: "Risk ratio, adults" },
+      ],
+      takeaway:
+        "Across low- and middle-income countries, pairing psychological prevention with help on the social causes of poor mental health lowered new cases of depression and PTSD just after the programmes; for children, the effect on depressive symptoms lasted up to two years.",
+      source: "effectiveness-of-combining-psychological-prevention-interventions-with",
+    },
+  ],
+
+  publications: [
+    {
+      slug: "combining-self-regulation-and-poverty-reduction-to-prevent-depression",
+      note: "Pilot trial protocol",
+    },
+    {
+      slug: "strengthening-self-regulation-and-reducing-poverty-to-prevent-adolesce",
+      note: "Rationale and methods",
+    },
+    {
+      slug: "the-use-of-neuropsychological-tasks-to-evaluate-self-regulation-in-dep",
+      note: "Scoping review, led by GW",
+    },
+    {
+      slug: "exploring-the-role-of-resilience-in-selective-prevention-intervention",
+      note: "Nepal pilot: resilience",
+    },
+    {
+      slug: "adolescents-experiences-of-participating-in-a-school-based-preventive",
+      note: "Nepal pilot: participants' experiences",
+    },
+    {
+      slug: "effectiveness-of-combining-psychological-prevention-interventions-with",
+      note: "Evidence review",
+    },
+    {
+      slug: "rethinking-resting-heart-rate-variability-no-evidence-of-association-w",
+      note: "Heart rate variability",
+    },
+    {
+      slug: "relationship-between-poverty-and-symptoms-of-depression-and-anxiety-am",
+      note: "Poverty and resilience, Nepal",
+    },
+    {
+      slug: "assessment-and-management-of-suicidality-in-a-mental-health-survey-amo",
+      note: "Suicide-risk management",
+    },
+    {
+      slug: "translation-and-adaptation-of-the-child-and-youth-resilience-measure-r",
+      note: "Measure adaptation, Nepal",
+    },
+    {
+      slug: "coping-strategies-among-poverty-affected-adolescents-experiencing-or-a",
+      note: "Coping, Kathmandu",
+    },
+    {
+      slug: "i-take-a-deep-breath-first-adolescent-self-regulation-and-co-regulati",
+      note: "Self-regulation, Bogotá",
+    },
+    {
+      slug: "adolescent-advisory-groups-in-the-alive-study-feasibility-and-acceptab",
+      note: "Adolescent advisory groups",
+    },
+    {
+      slug: "how-can-adolescent-engagement-shape-mental-health-research-a-qualitati",
+      note: "Youth engagement, Nepal",
+    },
+  ],
+  publicationsNote:
+    "The protocol and design papers, the pilot's first analyses from Nepal, and the formative studies and reviews behind the programmes.",
+
+  /* From the Wellcome grant record, the registry and the publications' author
+     affiliations. */
+  partners: [
+    "King's College London",
+    "University of Cape Town",
+    "Innovations for Poverty Action Colombia",
+    "Universidad de los Andes",
+    "War Child",
+    "Waves for Change",
+    "Interfer",
+    "SaveAct",
+    "TPO Nepal",
+    "Vrije Universiteit Amsterdam",
+    "London School of Economics and Political Science",
+    "University of Lausanne",
+    "University of Exeter",
+    "University of Copenhagen",
+    "Harvard T.H. Chan School of Public Health",
+    "Johns Hopkins Bloomberg School of Public Health",
+    "World Health Organization",
+  ],
+
+  resources: [
+    { label: "The ALIVE study", href: "https://www.alive4mentalhealth.org", kind: "site" },
+    {
+      label: "Trial registration (ISRCTN14601588)",
+      href: "https://www.isrctn.com/ISRCTN14601588",
+      kind: "site",
+    },
+    {
+      label: "ALIVE 2.0: the follow-on trial in the Western Cape",
+      href: "https://www.kcl.ac.uk/news/kings-researchers-lead-major-study-to-improve-adolescent-mental-health-in-south-africa",
+      kind: "site",
+    },
+  ],
+
+  contact: {
+    name: "Georgia Eleftheriou, PhD",
+    email: "geleftheriou@gwu.edu",
+  },
+
+  /* The notes' cross-links: EQUIP for facilitator competence, UNICEF-MMAPP
+     for the symptom measure, IDEA for the IDEA-RS. */
+  relatedSlugs: ["unicef-mmapp", "idea", "equip"],
+};
+
+/* -------------------------------------------------------------------------- */
+/* RESTORE                                                                     */
+/* -------------------------------------------------------------------------- */
+
+/*
+ * From the team's "Project Summary" (Drive
+ * `16KScVdXn8pqMxkaTQf_4fyBalH0mbI3ah02TL6ZwE88`, updated 2026-12-02), which
+ * cites the published protocol, the formative qualitative paper, the
+ * registry (NCT06698471) and the World Bank's SASPP reporting. Following its
+ * notes: Georgetown sponsors and the World Bank funds and collaborates, with
+ * GW credited for its part; the only sample figure is the 750 baseline
+ * respondents; masking is left out (protocol and registry disagree); the four
+ * communes are settings, not the randomized clusters; EQUIP is described as
+ * the protocol states it (facilitator competence during training), not as
+ * having scored field delivery; the midline attendance figures are World Bank
+ * programme reporting and are labelled as such, with no outcome claims.
+ *
+ * The registry's labels are primary, secondary and exploratory. `Objective`
+ * has no exploratory rank, so the exploratory objective carries none and says
+ * so in its note.
+ */
+export const RESTORE_DETAIL: ProjectDetail = {
+  slug: "restore",
+  name: "RESTORE",
+  expandedName: "Relief from Stress via Social Protection in Senegal",
+  tagline:
+    "Offering WHO's Self-Help Plus through Senegal's national cash-transfer programme, delivered by the community workers who already serve its families",
+  status: "closed",
+  statusLabel: "Completed",
+  heroImage: RESTORE_HERO_IMAGE,
+  lede:
+    "RESTORE asked whether psychological support could reach Senegal's poorest households through a door they already use: the national cash-transfer programme. The team adapted the World Health Organization's Self-Help Plus, a group stress-management course, for Wolof-speaking communities, and trained the programme's own community workers to lead it. A pilot cluster-randomized trial then tested whether people would come, stay and be well served, as groundwork for a trial large enough to measure benefit.",
+
+  facts: [
+    {
+      term: "Design",
+      detail: "Pilot feasibility cluster-randomized controlled trial",
+    },
+    {
+      term: "Funder",
+      detail:
+        "World Bank, Sahel Adaptive Social Protection Program, with support from its Early Learning Partnership",
+    },
+    {
+      term: "Sponsor",
+      detail:
+        "Georgetown University; principal investigators Syed Shabab Wahid (Georgetown) and Anne Hilger (World Bank)",
+    },
+    {
+      term: "GW's role",
+      detail:
+        "Adaptation for Senegal, planning of competency assessment, and co-authorship of the protocol and formative study",
+    },
+    { term: "Settings", detail: "Four Wolof-speaking communes in Senegal, urban to rural" },
+    { term: "Registration", detail: "ClinicalTrials.gov NCT06698471" },
+  ],
+
+  figures: [
+    { value: "750", label: "Baseline respondents", note: "World Bank programme report" },
+    { value: "53", label: "Formative interviews", note: "Before the pilot" },
+    { value: "5", label: "Weekly group sessions", note: "Up to 30 adults a group" },
+    { value: "4", label: "Communes", note: "Study settings, not clusters" },
+  ],
+
+  rationale: [
+    "In Senegal, mental health care is scarce, and scarcer still away from the big cities. Poverty compounds the problem twice over: it adds stress to daily life, and it makes what care exists harder to reach. Distress, in turn, can make it harder to earn, look after a family or ride out a lost harvest or a medical bill.",
+    "Senegal's National Family Security Grants Program (PNBSF) already reaches low-income households across the country through community workers they know. RESTORE treats that relationship as the delivery route: if the people who bring the cash transfer can also bring a structured way of coping with stress, support arrives without anyone having to find a clinic.",
+  ],
+
+  arms: [
+    {
+      name: "Usual services",
+      body: "Households keep their social protection benefits as before, with referral into the Senegalese health system when needed.",
+    },
+    {
+      name: "Self-Help Plus",
+      abbr: "SH+",
+      body: "The same benefits, plus the Wolof adaptation of SH+, led by two trained community social protection workers per group.",
+      isIntervention: true,
+    },
+  ],
+
+  strategy: {
+    heading: "What Self-Help Plus is",
+    body: [
+      "Self-Help Plus is the World Health Organization's group course for managing stress, built on Acceptance and Commitment Therapy. Over five weekly sessions, groups of up to thirty adults listen to prerecorded audio and work through an illustrated guide, with two facilitators keeping the group on track. Because the teaching is in the recordings, the facilitators need not be mental health professionals.",
+      "Nobody needed a diagnosis to join. The course is for anyone under strain, which suits a programme serving whole households rather than patients.",
+    ],
+    elements: [
+      {
+        term: "Adapted for Wolof speakers",
+        body: "Interviews with 53 facilitators, beneficiaries and community members shaped the Wolof materials, and the World Bank produced a French-language interactive toolkit for facilitators.",
+      },
+      {
+        term: "Community workers as facilitators",
+        body: "Local relais from the social protection programme led the groups, supported by a Senegalese psychiatrist.",
+      },
+      {
+        term: "Competence checked in training",
+        body: "The protocol has facilitators assessed in standardized role plays during training, scored with ENACT and the SH+ competency tool on the WHO–UNICEF EQUIP platform. That is separate from checking whether each session followed the manual.",
+      },
+    ],
+  },
+
+  objectives: [
+    {
+      rank: "primary",
+      title: "Engagement",
+      measures: [
+        {
+          name: "Attendance",
+          detail: "Benchmark: at least a quarter of those offered the course attend one or more sessions.",
+        },
+      ],
+    },
+    {
+      rank: "primary",
+      title: "Retention",
+      measures: [
+        {
+          name: "Course completion",
+          detail:
+            "Benchmark: at least half of those who attend any session complete the course. The protocol counts completion as all five sessions; the registry as four of five.",
+        },
+      ],
+    },
+    {
+      rank: "primary",
+      title: "Fidelity of delivery by non-specialists",
+      measures: [
+        {
+          name: "Session fidelity checklist",
+          detail: "15 elements, scored 0–100%, with a benchmark mean of 75% or more.",
+        },
+      ],
+    },
+    {
+      rank: "secondary",
+      title: "Feasibility and safety of the trial procedures",
+      measures: [
+        { name: "Cluster randomization", detail: "Whether it limits bias and contamination." },
+        { name: "Recruitment and retention rates" },
+        { name: "Feasibility and acceptability of the outcome measures" },
+        {
+          name: "Safety",
+          detail: "Of the shortened training curriculum, and of the trial as a whole, through the adverse event protocol.",
+        },
+      ],
+    },
+    {
+      rank: "secondary",
+      title: "Psychological wellbeing and symptoms",
+      measures: [
+        {
+          abbr: "GHQ-12",
+          name: "General Health Questionnaire-12",
+          detail: "0–36. The main clinical outcome.",
+        },
+        { abbr: "PHQ-9", name: "Patient Health Questionnaire-9" },
+        { abbr: "GAD-7", name: "Generalized Anxiety Disorder-7" },
+      ],
+    },
+    {
+      rank: "secondary",
+      title: "How SH+ might work",
+      measures: [
+        {
+          abbr: "AAQ",
+          name: "Acceptance and Action Questionnaire",
+          detail: "Psychological flexibility, the skill SH+ teaches.",
+        },
+        { name: "Brief Resilience Scale" },
+        { name: "Self-efficacy scale" },
+        { name: "Locus of control questionnaire" },
+      ],
+    },
+    {
+      title: "Local ways of describing distress",
+      note: "Exploratory in the registry.",
+      measures: [
+        { name: "\"Thinking too much\"", detail: "One item, 0–5." },
+        { name: "\"Feelings that hurt the heart\"", detail: "One item, 0–5." },
+        { name: "\"Heart has felt calm\"", detail: "One item, 0–3." },
+      ],
+    },
+  ],
+  objectivesNote:
+    "Ranked as the trial registry ranks them. As a pilot, the trial was built to test feasibility and acceptability, not to establish whether SH+ works.",
+
+  tracks: [
+    {
+      id: "beneficiary",
+      label: "Programme beneficiaries",
+      population: "Adults in households enrolled in the national cash-transfer programme",
+    },
+  ],
+  timelineNote:
+    "The formative work, then the pilot as it ran in 2025. The endline date is the registry's estimate.",
+  timeline: [
+    {
+      kind: "phase",
+      track: "beneficiary",
+      when: "2024",
+      title: "Formative interviews and adaptation",
+      detail:
+        "53 interviews across four districts, then translation and adaptation of the SH+ materials into Wolof.",
+    },
+    {
+      kind: "point",
+      track: "beneficiary",
+      when: "October 2024",
+      title: "Facilitator training",
+      detail: "60 community facilitators trained in Dakar and Thiès, as the World Bank's programme reports it.",
+    },
+    {
+      kind: "point",
+      track: "beneficiary",
+      when: "21 November 2024",
+      title: "Trial registered",
+    },
+    {
+      kind: "point",
+      track: "beneficiary",
+      when: "March 2025",
+      title: "Baseline survey",
+      detail: "Before the first session.",
+    },
+    {
+      kind: "phase",
+      track: "beneficiary",
+      when: "April – May 2025",
+      title: "Five weekly SH+ sessions, or usual services",
+    },
+    {
+      kind: "point",
+      track: "beneficiary",
+      when: "June 2025",
+      title: "Midline survey",
+      detail: "About two months after the course began.",
+    },
+    {
+      kind: "point",
+      track: "beneficiary",
+      when: "About October 2025",
+      title: "Endline survey",
+      detail: "Roughly five months after the course began, with qualitative interviews alongside.",
+      cohorts: ["Beneficiaries", "Facilitators", "Training staff and the supervisor"],
+    },
+  ],
+
+  eligibilityNote:
+    "No mental health diagnosis was needed to take part. Anyone excluded was referred for specialist care.",
+  eligibility: [
+    {
+      group: "Participants",
+      criteria: [
+        "Aged 18 or older",
+        "Living in a household enrolled in the National Family Security Grants Program",
+      ],
+    },
+    {
+      group: "Not eligible",
+      criteria: ["Symptoms of psychosis", "Active suicidality"],
+    },
+  ],
+
+  findingsNote:
+    "The formative study is peer reviewed. The attendance figures are early World Bank programme reporting, not trial results; no outcome results have been published yet.",
+  findings: [
+    {
+      heading: "What communities said first",
+      context: "Qualitative · 11 facilitators, 34 beneficiaries, 8 community members",
+      takeaway:
+        "People valued talking problems through and showed empathy towards those struggling, and communities were keen on the idea. The obstacles were a strong habit of keeping problems inside the family, stigma, and money, with transfers arriving only every three months. Participants asked for facilitators who listen well and keep confidences, which the authors read as a call for solid training and supervision.",
+      source: "contextually-salient-barriers-and-facilitators-to-implementing-communi",
+    },
+    {
+      heading: "Early attendance",
+      context: "World Bank programme reporting, at midline · not peer reviewed",
+      stats: [
+        { value: "78%", label: "Attended at least one session" },
+        { value: "41%", label: "Attended all five" },
+      ],
+      takeaway:
+        "Figures for the group offered SH+, reported by the programme before any trial analysis. They are not the trial's engagement or retention results.",
+    },
+  ],
+
+  publications: [
+    {
+      slug: "relief-from-stress-via-social-protection-in-senegal-restore-study-prot",
+      note: "Trial protocol",
+    },
+    {
+      slug: "contextually-salient-barriers-and-facilitators-to-implementing-communi",
+      note: "Formative qualitative study",
+    },
+  ],
+  publicationsNote:
+    "The trial protocol and the formative study that shaped the Senegal adaptation.",
+
+  partners: [
+    "Georgetown University",
+    "World Bank",
+    "Government of Senegal",
+    "CRDES",
+    "Cheikh Anta Diop University",
+    "World Health Organization",
+  ],
+
+  resources: [
+    {
+      label: "Trial registration (NCT06698471)",
+      href: "https://clinicaltrials.gov/study/NCT06698471",
+      kind: "site",
+    },
+    {
+      label: "RESTORE at Georgetown",
+      href: "https://gmhwb.georgetown.edu/research/restore",
+      kind: "site",
+    },
+    {
+      label: "Self-Help Plus, from WHO",
+      href: "https://www.who.int/publications/i/item/9789240035119",
+      kind: "site",
+    },
+    {
+      label: "Facilitator toolkit for Senegal (French)",
+      href: "https://documents1.worldbank.org/curated/en/099060225112633783/pdf/P173603-df635158-7ba2-43db-a94c-a886a143667b.pdf",
+      kind: "document",
+    },
+  ],
+
+  contact: {
+    name: "Laure Experton, MD",
+    email: "lexperton@mfa.gwu.edu",
+  },
+
+  /* EQUIP for facilitator competence; RECOUP-NY for the same idea, a WHO
+     psychological intervention delivered by non-clinical staff of a service
+     people already use. */
+  relatedSlugs: ["equip", "recoup-ny"],
+};
+
+/* -------------------------------------------------------------------------- */
+/* StandStrong                                                                 */
+/* -------------------------------------------------------------------------- */
+
+/*
+ * From the team's "Project Summary" (Drive
+ * `16BmwRlU5kt--0jGw28b4hHAsuuaoExRf8Lwy36drXng`, updated 2026-12-02), which
+ * cites the registry (NCT06253676), NIH RePORTER and eight papers. Following
+ * its notes: NIMH is the funder, with Gates credited for the proof of concept
+ * only; Pokhara for the R33, Chitwan for the proof of concept, Dhulikhel for
+ * the R21; ages 16–45; only outcome assessors and interviewers were masked;
+ * no unreviewed results, internal documents or the project video. The R33's
+ * outcomes are not published, so every finding below is from an earlier
+ * phase and the findings note says so.
+ *
+ * The registry ranks PHQ-9 primary and PSYCHLOPS, GAD-7 and WHODAS secondary,
+ * with the Reducing Tension Checklist as "other"; the implementation aims
+ * come from the grant, not the registry. Those two carry no rank.
+ */
+export const STANDSTRONG_DETAIL: ProjectDetail = {
+  slug: "standstrong",
+  name: "StandStrong",
+  expandedName: "Sensing Technologies for Maternal Depression Treatment in Low-Resource Settings",
+  tagline: "Using smartphone and wearable data to personalize care for postpartum depression",
+  status: "closed",
+  statusLabel: "Completed; analysis and dissemination",
+  heroImage: STANDSTRONG_HERO_IMAGE,
+  lede:
+    "StandStrong asks whether a counselor who is not a mental health specialist can help a new mother more if both can see what her days actually look like. With her consent, a phone and a small beacon on her baby's clothes record how much she moves, how far she goes, how close she stays to her infant and whether there is talk around her. In Pokhara, Nepal, 121 mothers enrolled in a pilot randomized trial comparing Problem Management Plus with and without counselors drawing on those data.",
+
+  facts: [
+    { term: "Design", detail: "Pilot randomized controlled trial, two parallel arms" },
+    {
+      term: "Funder",
+      detail:
+        "National Institute of Mental Health (R21/R33 MH126877); the earlier proof of concept by the Bill & Melinda Gates Foundation's Grand Challenges Explorations",
+    },
+    {
+      term: "Sponsor",
+      detail: "George Washington University; principal investigator Brandon A. Kohrt",
+    },
+    { term: "Delivery", detail: "TPO Nepal" },
+    { term: "Trial site", detail: "Pokhara, Kaski District, Nepal" },
+    { term: "Registration", detail: "ClinicalTrials.gov NCT06253676" },
+  ],
+
+  figures: [
+    { value: "121", label: "Mothers enrolled", note: "Pilot trial, per the registry" },
+    { value: "2", label: "Arms", note: "Randomized individually" },
+    { value: "5", label: "PM+ sessions", note: "In person, in both arms" },
+    { value: "20", label: "Weeks", note: "To the primary endpoint" },
+  ],
+
+  rationale: [
+    "Depression after childbirth often goes untreated, and nowhere more than in low- and middle-income countries. It harms the mother's own health, now and later, and it can affect whether her child survives and how well the child grows.",
+    "Many health systems now train community health workers and other non-specialists to provide psychological care, with mixed success. One reason may be that a counselor sees a mother for an hour and must rely on what she remembers of the rest of the week. StandStrong tests whether a quiet record of daily routine, discussed together, helps that conversation become more specific and the care more personal.",
+  ],
+
+  arms: [
+    {
+      name: "Standard PM+",
+      body: "Five in-person sessions of Problem Management Plus with a trained helper, without passive-sensing data.",
+    },
+    {
+      name: "Sensor-informed PM+",
+      abbr: "StandStrong",
+      body: "The same five sessions, with the helper reviewing summaries of the mother's sensor data with her to tailor each session, following an adapted fidelity checklist.",
+      isIntervention: true,
+    },
+  ],
+
+  strategy: {
+    heading: "How the platform works",
+    body: [
+      "The mother carries a smartphone running a data-collection app, and a Bluetooth beacon clipped to her infant's clothing tells the phone how near the baby is. The beacon reports proximity only, not a location. Short audio samples are checked for whether anyone is speaking; the counselor sees a chart, not recordings.",
+      "Counselor and mother look at the charts together to talk about routines, difficulties and goals. The numbers are prompts for conversation. They do not diagnose anything, and they are not a judgment of her caregiving.",
+    ],
+    elements: [
+      {
+        term: "Problem Management Plus",
+        body: "The WHO's five-session intervention in which trained non-specialist helpers coach stress management, problem solving, getting active and building social support. The earlier proof of concept used the Healthy Activity Program instead.",
+      },
+      {
+        term: "Devices chosen with the community",
+        body: "Before any pilot, a structured method called QualCAPDT asked people in South Africa and Nepal which sensors they would accept, through focus groups, demonstrations, ratings and card sorts.",
+      },
+      {
+        term: "Masked assessment",
+        body: "In the pilot trial, the people collecting outcomes and running interviews did not know which arm a mother was in.",
+      },
+    ],
+  },
+
+  objectives: [
+    {
+      rank: "primary",
+      title: "Depression severity",
+      measures: [
+        {
+          abbr: "PHQ-9",
+          name: "Patient Health Questionnaire-9",
+          detail: "0–27, at 20 weeks after baseline.",
+        },
+      ],
+    },
+    {
+      rank: "secondary",
+      title: "Distress, anxiety and functioning",
+      measures: [
+        {
+          abbr: "PSYCHLOPS",
+          name: "Psychological Outcome Profiles",
+          detail: "A personalized measure of distress, four items.",
+        },
+        { abbr: "GAD-7", name: "Generalized Anxiety Disorder-7" },
+        {
+          abbr: "WHODAS",
+          name: "WHO Disability Assessment Schedule, 12 items",
+        },
+      ],
+    },
+    {
+      title: "Use of psychosocial skills",
+      note: "An additional outcome in the registry.",
+      measures: [{ abbr: "RTC", name: "Reducing Tension Checklist", detail: "Ten items, at 20 weeks." }],
+    },
+    {
+      title: "Feasibility, acceptability and implementation",
+      note: "From the grant's aims, not a registered outcome.",
+      measures: [
+        { name: "Acceptability and feasibility of sensor-informed delivery" },
+        { name: "Cost, scalability and sustainability" },
+        {
+          abbr: "RE-AIM",
+          name: "Reach, Effectiveness, Adoption, Implementation, Maintenance",
+          detail: "The framework for recommendations to Nepal's health system.",
+        },
+      ],
+    },
+  ],
+
+  hypotheses: [
+    "Mothers whose PM+ helper draws on their sensor data will see their depressive symptoms fall further than mothers receiving standard PM+. As a pilot, the trial is designed to prepare a fully powered test of this, not to settle it.",
+  ],
+
+  timelineHeading: "Project timeline",
+  timelineNote:
+    "StandStrong grew in three phases, each in a different part of Nepal: a proof of concept in Chitwan, design work around Dhulikhel, and the pilot trial in Pokhara.",
+  tracks: [
+    {
+      id: "programme",
+      label: "StandStrong",
+      population: "Mothers in their child's first years, and the counselors who support them",
+    },
+  ],
+  timeline: [
+    {
+      kind: "phase",
+      track: "programme",
+      when: "May 2018 – November 2019",
+      title: "Proof of concept, Chitwan",
+      detail:
+        "Device selection with the community, two weeks of passive data collection per mother, and 24 mothers receiving five sessions informed by their data. Funded by the Gates Foundation.",
+    },
+    {
+      kind: "phase",
+      track: "programme",
+      when: "September 2021 – August 2023",
+      title: "R21: refining the platform",
+      detail:
+        "Human-centred design of the platform and materials, and an evaluation of acceptability, feasibility, use and validity, including a study with husbands.",
+    },
+    {
+      kind: "point",
+      track: "programme",
+      when: "12 February 2024",
+      title: "Pilot trial registered",
+    },
+    {
+      kind: "point",
+      track: "programme",
+      when: "15 May 2024",
+      title: "Enrollment opens, Pokhara",
+      detail: "Baseline assessment, then randomization; five PM+ sessions follow.",
+    },
+    {
+      kind: "point",
+      track: "programme",
+      when: "22 January 2026",
+      title: "Follow-up complete",
+      detail: "The primary endpoint is 20 weeks after each mother's baseline.",
+    },
+    {
+      kind: "point",
+      track: "programme",
+      when: "31 August 2026",
+      title: "Award period ends",
+      detail: "Costing and scale-up analysis continue; data go to the NIMH Data Archive.",
+    },
+  ],
+
+  eligibilityNote: "Criteria for the Pokhara pilot trial.",
+  eligibility: [
+    {
+      group: "Mothers",
+      criteria: [
+        "Aged 16–45",
+        "An infant within the first 1,000 days of life",
+        "A PHQ-9 score of 8 or more",
+        "A way to charge devices at home",
+        "Staying in the study area for at least six months after enrolling",
+      ],
+    },
+    {
+      group: "Not eligible",
+      criteria: [
+        "Mother and infant living at different permanent homes",
+        "Acute medical need or hospitalization of mother or infant at recruitment",
+        "Psychotic symptoms on the locally validated Community Informant Detection Tool",
+      ],
+    },
+  ],
+
+  findingsNote:
+    "All from the earlier phases. The Pokhara trial's results are not yet published, and nothing here is an outcome of it.",
+  findings: [
+    {
+      heading: "Proof of concept",
+      context: "Chitwan · 24 mothers aged 15–25",
+      takeaway:
+        "Mothers' depressive symptoms eased over the five sessions, and some sensor readings moved as they did, though patterns differed widely between mothers. With no comparison group, the study could not say whether the sensing itself helped; it did show the approach can run in a low-resource setting, given care over privacy and interpretation.",
+      source: "integration-of-passive-sensing-technology-to-enhance-delivery-of-psych",
+    },
+    {
+      heading: "Would the devices work?",
+      context: "38 mothers · two weeks of passive data each",
+      stats: [
+        { value: "57%", label: "Hours with audio data" },
+        { value: "51%", label: "Hours with activity data" },
+        { value: "41%", label: "Hours with proximity data" },
+        { value: "35%", label: "Hours with GPS data" },
+      ],
+      takeaway:
+        "Charging, data costs and carrying a phone got in the way, as did privacy worries and families left out of the process. How well the family understood the technology was the barrier most open to change.",
+      source: "passive-sensing-on-mobile-devices-to-improve-mental-health-services-wi",
+    },
+    {
+      heading: "Listening for social support",
+      context: "23 mothers · 7,725 audio clips",
+      stats: [
+        { value: "43%", label: "Clips with speech" },
+        { value: "62%", label: "Speech missed by the model" },
+      ],
+      takeaway:
+        "Checked by hand, the off-the-shelf speech model missed much of the talk around mothers and could not tell warm exchanges from hostile ones, so audio alone undercounts a mother's social world.",
+      source: "what-does-social-support-sound-like-challenges-and-opportunities-for-u",
+    },
+    {
+      heading: "Husbands",
+      context: "R21 phase · 13 husbands interviewed",
+      takeaway:
+        "Where a wife's depression scores fell, her husband was more likely to hold equal views on gender, offer emotional support and share housework and childcare. Time, at home and at work, was what held husbands back.",
+      source: "engaging-husbands-in-a-digital-mental-health-intervention-to-provide-t",
+    },
+  ],
+
+  publications: [
+    {
+      slug: "integration-of-passive-sensing-technology-to-enhance-delivery-of-psych",
+      note: "Proof of concept",
+    },
+    {
+      slug: "wearable-digital-sensors-to-identify-risks-of-postpartum-depression-an",
+      note: "Proof-of-concept protocol",
+    },
+    {
+      slug: "procedures-to-select-digital-sensing-technologies-for-passive-data-col",
+      note: "Device selection",
+    },
+    {
+      slug: "utilizing-passive-sensing-data-to-provide-personalized-psychological-c",
+      note: "The platform",
+    },
+    {
+      slug: "passive-sensing-on-mobile-devices-to-improve-mental-health-services-wi",
+      note: "Feasibility and acceptability",
+    },
+    {
+      slug: "what-does-social-support-sound-like-challenges-and-opportunities-for-u",
+      note: "Passive audio",
+    },
+    {
+      slug: "now-i-have-my-baby-so-i-don-t-go-anywhere-a-mixed-method-approach-to-t",
+      note: "Young motherhood in everyday life",
+    },
+    {
+      slug: "engaging-husbands-in-a-digital-mental-health-intervention-to-provide-t",
+      note: "Husbands",
+    },
+  ],
+  publicationsNote:
+    "The earlier phases and the methods behind the platform. The pilot trial's outcome paper is not yet published.",
+
+  /* The pilot trial's sponsor and registered collaborators, as the notes
+     direct. */
+  partners: [
+    "George Washington University",
+    "TPO Nepal",
+    "University of the Witwatersrand",
+    "Yale University",
+    "Duke University",
+  ],
+
+  resources: [
+    {
+      label: "Trial registration (NCT06253676)",
+      href: "https://clinicaltrials.gov/study/NCT06253676",
+      kind: "site",
+    },
+    {
+      label: "NIH award R33 MH126877",
+      href: "https://reporter.nih.gov/quickSearch/R33MH126877",
+      kind: "site",
+    },
+    {
+      label: "StandStrong at TPO Nepal",
+      href: "https://www.tponepal.org/sensing-technology-to-personalize-adolescent-maternal-depression-treatment-in-low-resource-settings-standstrong/",
+      kind: "site",
+    },
+  ],
+
+  contact: {
+    name: "Sauharda Rai, PhD",
+    email: "sauharda@gwu.edu",
+  },
+
+  /* RECOUP-NY tests the same intervention, PM+, in New York; RESHAPE shares
+     the delivery partner, TPO Nepal. */
+  relatedSlugs: ["recoup-ny", "reshape"],
+};
+
 /** Every project with a detail record, keyed by slug. */
 export const PROJECT_DETAILS: Record<string, ProjectDetail> = {
   [RESHAPE_DETAIL.slug]: RESHAPE_DETAIL,
   [UNICEF_MMAP_DETAIL.slug]: UNICEF_MMAP_DETAIL,
   [EQUIP_PROJECT_DETAIL.slug]: EQUIP_PROJECT_DETAIL,
   [RECOUP_NY_DETAIL.slug]: RECOUP_NY_DETAIL,
+  [ALIVE_DETAIL.slug]: ALIVE_DETAIL,
+  [RESTORE_DETAIL.slug]: RESTORE_DETAIL,
+  [STANDSTRONG_DETAIL.slug]: STANDSTRONG_DETAIL,
 };
 
 /**

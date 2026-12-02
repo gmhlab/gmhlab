@@ -7,8 +7,8 @@ The GW Center's records in `src/content/` feed the page blocks (see `packages/bl
 ## `publications-data.ts` is generated data with hand-maintained conventions
 
 It lives in **`apps/web/src/content/`** (it is the Center's bibliography, not
-library code — see `packages/blocks/CLAUDE.md`). It is ~5,800 lines and **378
-records** (as of 2026-11-07), merging the Center's
+library code — see `packages/blocks/CLAUDE.md`). It is ~5,950 lines and **389
+records** (as of 2026-12-02), merging the Center's
 own listing with the *full* OpenAlex records of Brandon A. Kohrt, Sauharda
 Rai and Dristy Gurung. Google Scholar has no API and blocks scraping, so OpenAlex is the
 substitute — don't reach for Scholar. There is **no generator script in the
@@ -62,6 +62,49 @@ Titles never end in a period (APA venues include one), `authors` holds at most
 six names with the true total in `authorCount`, and the array is sorted **date
 descending** — the page relies on that order. `citations`/`openAccess` are
 point-in-time and never re-fetched at runtime.
+
+## Project and innovation detail prose: write it, never lift it
+
+The detail records (`project-detail-data.ts`, `innovation-detail-data.ts`) are
+built from published papers and from the team's Drive "Project Summary" docs.
+**Every prose field (`lede`, `tagline`, `rationale`, `strategy`, `takeaway`,
+notes, details) must be the Center's own wording, not text close to a published
+work.**
+
+**Where the risk is (the user's rule, 2026-12-02):** a summary doc's own prose
+is the team's writing and is safe to work from. Be careful **when a summary
+contains copy-pasted abstracts or manuscript text**. Anything drawn from that
+material must be rewritten: take the facts and numbers, and write fresh
+sentences with their own structure, not a synonym swap of the source. As of
+2026-12-02 two summaries carry pasted text: RESHAPE (the trial results
+abstract, below its table) and RECOUP-NY (the manuscript abstract and
+introduction). UNICEF-MMAPP's and EQUIP's are the team's own writing.
+
+- Allowed verbatim: proper names (instruments, programmes, organisations,
+  project names), numbers, and short quotations shown in quotation marks with
+  their source on the page.
+- Check before shipping: compare each prose string against the source papers
+  (abstract plus open-access full text) for runs of shared words. A shared run
+  of about 7+ words that is not a name gets rewritten. First run 2026-12-02,
+  over the four project pages: three sentences reworded (UNICEF-MMAPP
+  rationale, the Belize takeaway, the EQUIP rationale). Full text was only
+  available for the RESHAPE protocols and the Nepal paper; the other papers
+  were checked against abstracts only.
+- **A word-run check is not enough: compare the order of facts too.** The
+  RECOUP-NY page (flagged to the team, 2026-12-02) shared only short runs with
+  its source, but its lede and "why the study" followed the manuscript's
+  introduction fact by fact and paragraph by paragraph. That is close
+  paraphrase. Read the source passage beside ours, and give ours its own
+  argument and order, not the source's sequence restated.
+- Unpublished team material (the RECOUP-NY results-manuscript excerpt) follows
+  the same rule: paraphrase it, since it will be published. RECOUP-NY's lede,
+  rationale, PM+ description, usual-services arm, case-finding and PSYCHLOPS
+  text were rewritten on 2026-12-02 for this reason.
+- **Unpublished results may go on a public page when an internal doc
+  acknowledges them for the page** (the user's rule, 2026-12-02). RECOUP-NY
+  qualifies: its Drive doc introduces the manuscript excerpt as "other details
+  that can be included". Without such a note, leave unpublished results off
+  and ask. Record the doc in the record's provenance header.
 
 ## Workspace records (`dashboard-*.ts`, `equip-training.ts`)
 
