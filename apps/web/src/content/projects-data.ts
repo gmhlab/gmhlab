@@ -3,9 +3,11 @@
  *
  * Every field here is taken from the Center's own project pages — the status
  * line, the abstract, the named funder, the countries the abstract names, and
- * the publication list. Nothing is invented: where a page does not name a
- * funder (ALIVE, EQUIP-SU, SCAPE-U) or a country (EQUIP-SU), the field is
- * simply absent and the card omits that row rather than guessing.
+ * the publication list — corrected where a team's Drive project summary
+ * (2026-12-02) says the live page is wrong or incomplete; each such field
+ * carries a comment. Nothing is invented: where no source names a funder or
+ * a country, the field is simply absent and the card omits that row rather
+ * than guessing.
  *
  * Three fields go beyond what the source index shows, and each is derived from
  * the project pages rather than authored:
@@ -166,27 +168,40 @@ export const PROJECTS: Project[] = [
     slug: "idea",
     logo: "/projects/idea.png",
     name: "IDEA",
-    tagline: "Identifying Depression Early in Adolescents",
+    tagline: "Identifying Depression Early in Adolescence",
     summary:
       "Brings together researchers, clinicians, and data scientists across countries to detect depression in adolescents before symptoms become severe — often before clinical signs are evident — so that support can begin earlier.",
-    status: "closed",
-    design: "Risk-stratified cohort",
+    /* Phase-specific, per the team's summary (2026-12-02): the original
+       cohort is complete, the IDEA-IMPACT follow-on is active. */
+    status: "active",
+    design: "Risk score validation and risk-stratified cohort",
     funder: "MQ Mental Health Research",
-    locations: ["Brazil", "Nepal"],
-    regions: ["Latin America", "South Asia"],
-    publications: 3,
+    /* Original fieldwork only; Dunedin and the Great Smoky Mountains Study
+       are validation datasets, named on the detail page. The UK has no
+       region in the filter. */
+    locations: ["Brazil", "Nepal", "Nigeria", "United Kingdom"],
+    regions: ["Latin America", "South Asia", "Sub-Saharan Africa"],
+    /* The selected works the detail page lists; the summary sets no fixed
+       total. */
+    publications: 21,
   },
   {
     slug: "equip-su",
     logo: "/projects/equip-su.png",
     name: "EQUIP-SU",
-    tagline: "Ensuring Quality in Psychosocial and Mental Healthcare with Service Users",
+    /* The NIH award title, as the team's summary (2026-12-02) asks. */
+    tagline: "Ensuring Quality in Psychological and Mental Health Services – Service User Quality Assessment",
     summary:
       "Develops a quality assessment tool that people with lived experience of mental health conditions can use to rate the services they receive, co-created with service users alongside the health system managers and policy makers who act on that feedback.",
     status: "active",
     design: "Co-created assessment tool",
+    funder: "NIMH",
+    locations: ["Liberia", "Nepal"],
+    regions: ["Sub-Saharan Africa", "South Asia"],
     buildsOn: "EQUIP",
-    publications: 1,
+    /* The live page counted the EQUIP background paper; the summary counts
+       no EQUIP-SU paper yet. */
+    publications: 0,
   },
   {
     slug: "hope",
@@ -198,23 +213,28 @@ export const PROJECTS: Project[] = [
     status: "active",
     design: "Global health research group",
     funder: "NIHR",
-    locations: ["Africa"],
+    locations: ["Ethiopia", "Ghana", "Kenya"],
     regions: ["Sub-Saharan Africa"],
-    publications: 1,
+    /* The three HOPE papers the team's summary lists (2026-12-02). */
+    publications: 3,
   },
   {
     slug: "scape-u",
     logo: "/projects/scape-u.png",
     name: "SCAPE-U",
-    tagline: "Strengthening Care in Collaboration with People",
+    /* Tagline, status, funder, design and count from the team's summary
+       (2026-12-02); the live tagline was cut off, and the live summary's
+       "rural" was wrong (Kampala and Wakiso are urban and peri-urban). */
+    tagline: "Partnering with people with lived experience of psychosis in Uganda",
     summary:
-      "Built in collaboration with people with lived experience of mental illness, SCAPE-U assesses a photo narrative-based stigma reduction intervention at the health facility, community, and home levels in rural Uganda.",
-    status: "active",
-    design: "Pilot trial",
+      "Built with people with lived experience of psychosis, SCAPE-U piloted peer-led recovery stories in health worker training, and home visits for families, at clinics and in communities in Kampala and Wakiso, Uganda.",
+    status: "closed",
+    design: "Pilot cluster-randomized feasibility trial",
     method: "Photo narrative stigma reduction",
+    funder: "Wellcome",
     locations: ["Uganda"],
     regions: ["Sub-Saharan Africa"],
-    publications: 0,
+    publications: 1,
   },
 ];
 

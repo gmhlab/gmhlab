@@ -57,3 +57,10 @@ export const RESTORE_HERO_IMAGE =
   "https://picsum.photos/seed/gw-restore/1920/1080";
 export const STANDSTRONG_HERO_IMAGE =
   "https://picsum.photos/seed/gw-standstrong/1920/1080";
+export const EQUIP_SU_HERO_IMAGE =
+  "https://picsum.photos/seed/gw-equip-su/1920/1080";
+export const IDEA_HERO_IMAGE = "https://picsum.photos/seed/gw-idea/1920/1080";
+export const SCAPE_U_HERO_IMAGE =
+  "https://picsum.photos/seed/gw-scape-u/1920/1080";
+/* HOPE has no hero image on purpose: its summary asks for no identifiable
+   street photographs without consent, which a stock placeholder could be. */

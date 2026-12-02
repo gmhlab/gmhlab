@@ -32,7 +32,10 @@
  *
  * The ALIVE, RESTORE and StandStrong records (added 2026-12-02) are written
  * from the teams' own updated project summaries, and follow each summary's
- * notes for the web team; each record's comment lists those notes.
+ * notes for the web team; each record's comment lists those notes. The
+ * EQUIP-SU, HOPE, IDEA and SCAPE-U records (added the same day) follow the
+ * same practice, from the summaries in each project's Drive folder; with them
+ * every project in the portfolio has a detail page.
  *
  * Two things are deliberately *not* stored here:
  *
@@ -54,9 +57,12 @@ import type { ProjectDetail } from "@gmhlab/blocks";
 import {
   ALIVE_HERO_IMAGE,
   EQUIP_PROJECT_HERO_IMAGE,
+  EQUIP_SU_HERO_IMAGE,
+  IDEA_HERO_IMAGE,
   RECOUP_NY_HERO_IMAGE,
   RESHAPE_HERO_IMAGE,
   RESTORE_HERO_IMAGE,
+  SCAPE_U_HERO_IMAGE,
   STANDSTRONG_HERO_IMAGE,
   UNICEF_MMAP_HERO_IMAGE,
 } from "./hero-images";
@@ -2782,6 +2788,1223 @@ export const STANDSTRONG_DETAIL: ProjectDetail = {
   relatedSlugs: ["recoup-ny", "reshape"],
 };
 
+/* -------------------------------------------------------------------------- */
+/* EQUIP-SU                                                                    */
+/* -------------------------------------------------------------------------- */
+
+/*
+ * From the team's "Project Summary" (Drive
+ * `1RbsnwnjaC4uvWks1RGtc9P8EKOU7PHym0yaHIStgIgc`, updated 2026-12-02), which
+ * cites the NIH RePORTER award record and TPO Nepal's project page. Following
+ * its notes for the web team: the only research update is participation in
+ * Liberia (the summary's public counts, not the internal workbook's 130);
+ * nothing from the internal meeting minutes or slides (a Washington, DC site,
+ * the draft domains, an AI-assisted version, survey plans); places are
+ * Liberia and Nepal; no publications, since the EQUIP background paper is
+ * about the platform; the NIH award title is the name; the page links the
+ * EQUIP project and innovation pages. No eligibility (not yet public) and no
+ * contact (to confirm with the team).
+ */
+export const EQUIP_SU_DETAIL: ProjectDetail = {
+  slug: "equip-su",
+  name: "EQUIP-SU",
+  expandedName:
+    "Ensuring Quality in Psychological and Mental Health Services – Service User Quality Assessment",
+  tagline:
+    "A quality measure for mental health care that the people receiving it fill in, designed with them and with the managers who act on it",
+  status: "active",
+  statusLabel: "Active",
+  heroImage: EQUIP_SU_HERO_IMAGE,
+  lede:
+    "EQUIP-SU is building a way for people who use primary care mental health services to rate the care they get. Service users and caregivers are writing the tool together with the health managers and policymakers who will use its results, in the format of the WHO–UNICEF EQUIP platform, and it is being piloted with service users in Liberia.",
+
+  facts: [
+    {
+      term: "Design",
+      detail: "Co-created assessment tool, followed by a pilot with service users",
+    },
+    {
+      term: "Funder",
+      detail:
+        "US National Institute of Mental Health (R34MH137346, continued as RF1MH137346)",
+    },
+    {
+      term: "Lead",
+      detail: "The George Washington University; principal investigator Brandon A. Kohrt, MD, PhD",
+    },
+    {
+      term: "Locations",
+      detail: "Liberia (formative work and the tool pilot) · Nepal (formative work, with TPO Nepal)",
+    },
+    { term: "Builds on", detail: "The WHO–UNICEF EQUIP platform" },
+  ],
+
+  figures: [
+    { value: "93", label: "Service users in the tool pilot", note: "Liberia" },
+    {
+      value: "100+",
+      label: "Enrollments in Liberia",
+      note: "Across formative work and the pilot",
+    },
+    { value: "2", label: "Countries", note: "Liberia and Nepal" },
+    { value: "3", label: "Groups co-creating", note: "Service users; caregivers; managers and policymakers" },
+  ],
+
+  rationale: [
+    "EQUIP, the platform WHO and UNICEF built with GW as academic partner, lets trainers and supervisors check whether a helper has the skills to give psychological care safely. Its view of quality is the provider's side of the room.",
+    "EQUIP-SU adds the other side. People receiving care notice things a supervisor may not see: whether there was somewhere private to talk, whether the medicine was in stock, whether anyone explained what happens next. The project turns those observations into feedback that managers and policymakers can act on.",
+  ],
+
+  strategy: {
+    heading: "What the tool asks",
+    body: [
+      "A satisfaction scale asks how someone felt about a visit. EQUIP-SU asks what happened during it: how the provider communicated, whether there was a private space, whether medicines were available, whether the person was referred for psychological support, and whether they left with information to take home.",
+    ],
+    elements: [
+      {
+        term: "Co-created",
+        body: "Service users and caregivers choose and word the items alongside the managers and policymakers who run services. TPO Nepal describes people with lived experience as co-designers and co-leads of the research, not only participants.",
+      },
+      {
+        term: "Observation, not opinion",
+        body: "Items cover what a person saw of the provider's behaviour, the treatment and education resources on offer, and the facility itself.",
+      },
+      {
+        term: "Built to sit in EQUIP",
+        body: "The tool follows the EQUIP platform's format so that it can eventually be offered free alongside EQUIP's other resources.",
+      },
+    ],
+  },
+
+  objectivesNote: "The award does not rank its objectives as primary and secondary.",
+  objectives: [
+    {
+      title: "Co-create the EQUIP-SU tool",
+      measures: [
+        {
+          name: "An agreed set of items and domains",
+          detail: "Developed with service users, caregivers, managers and policymakers.",
+        },
+      ],
+    },
+    {
+      title: "Pilot the tool",
+      measures: [
+        { name: "Completion", detail: "Whether service users can fill it in." },
+        { name: "Acceptability", detail: "Whether service users find it acceptable." },
+      ],
+    },
+    {
+      title: "Prepare for a larger evaluation",
+      measures: [
+        {
+          name: "Capacity and formative work",
+          detail: "Groundwork for a multi-site study of quality improvement using the tool.",
+        },
+      ],
+    },
+  ],
+
+  tracks: [
+    {
+      id: "project",
+      label: "The project",
+      population: "People using primary care mental health services, their caregivers, and the managers and policymakers who run those services",
+    },
+  ],
+  timelineHeading: "Where the project stands",
+  timelineNote: "From the award to the Liberia pilot.",
+  timeline: [
+    { kind: "point", track: "project", when: "September 2024", title: "NIMH R34 award begins" },
+    {
+      kind: "phase",
+      track: "project",
+      when: "2024–2025",
+      title: "Co-creating the tool",
+    },
+    {
+      kind: "point",
+      track: "project",
+      when: "2025",
+      title: "Award continues as RF1MH137346",
+    },
+    {
+      kind: "point",
+      track: "project",
+      when: "December 2026",
+      title: "Liberia pilot: 93 service users enrolled",
+    },
+  ],
+
+  partners: [
+    "The George Washington University",
+    "The Carter Center (Liberia)",
+    "TPO Nepal",
+  ],
+
+  resources: [
+    {
+      label: "The EQUIP research programme",
+      href: "/projects/equip",
+      kind: "page",
+    },
+    {
+      label: "Using EQUIP: the platform, its tools and training",
+      href: "/innovations/equip",
+      kind: "page",
+    },
+    {
+      label: "The award on NIH RePORTER",
+      href: "https://reporter.nih.gov/project-details/10954356",
+      kind: "site",
+    },
+    {
+      label: "EQUIP-SU at TPO Nepal",
+      href: "https://www.tponepal.org/ensuring-quality-in-psychological-support-service-user-quality-assessment-equipsu/",
+      kind: "site",
+    },
+  ],
+
+  relatedSlugs: ["equip", "scape-u"],
+};
+
+/* -------------------------------------------------------------------------- */
+/* HOPE                                                                        */
+/* -------------------------------------------------------------------------- */
+
+/*
+ * From the team's "Project Summary" (Drive
+ * `1C1YqHrfHkGV2N6_SpzSCTZEs8s8vs0srbxNXzaHg4bU`, updated 2026-12-02), which
+ * cites the programme overview, the consortium's site, King's College
+ * London's award announcement and BasicNeeds-Ghana's site update. Following
+ * its notes for the web team: places are Ethiopia, Ghana and Kenya (never
+ * "Africa" alone); GW's role is stated as the consortium states it (Kohrt and
+ * Rai as GW investigators and overview coauthors), and the draft crisis
+ * de-escalation curriculum is left off until the team confirms its scope;
+ * there is no completion label or end date; the partner list is the selected
+ * consortium list, not the overview's affiliations; publications are the three
+ * HOPE papers, under "selected"; contact goes through the consortium's page.
+ *
+ * No hero photograph, deliberately: the notes ask for no identifiable street
+ * photographs without consent, and a stock placeholder could be one. The
+ * hero shows its contours alone until the consortium supplies an image.
+ *
+ * Still to confirm (from the notes): whether the page acknowledges the
+ * overview's dedication to Dr Phyllis Dako-Gyeke.
+ */
+export const HOPE_DETAIL: ProjectDetail = {
+  slug: "hope",
+  name: "HOPE",
+  expandedName: "NIHR Global Health Research Group on Homelessness and Mental Health in Africa",
+  tagline:
+    "Working with people who are homeless and living with severe mental illness in Ethiopia, Ghana and Kenya to build support they want, on their terms",
+  status: "active",
+  statusLabel: "Active: piloting under way",
+  lede:
+    "HOPE is a research consortium in Ethiopia, Ghana and Kenya. Its starting point is that people who are homeless and living with severe mental illness, and the families, services and governments around them, should decide together what help looks like. Country teams first find out what people need and value, then co-produce community-based, rights-based packages of support, pilot them, and prepare to test them at scale.",
+
+  facts: [
+    {
+      term: "Design",
+      detail:
+        "Co-produced development of complex interventions (MRC/NIHR framework), with participatory action research and realist analysis",
+    },
+    {
+      term: "Funder",
+      detail:
+        "UK National Institute for Health and Care Research (NIHR134325), using UK aid from the UK Government",
+    },
+    {
+      term: "Leadership",
+      detail:
+        "Established under the co-leadership of Charlotte Hanlon and Atalay Alem; the University of Edinburgh is NIHR's contracting organization",
+    },
+    {
+      term: "GW's role",
+      detail:
+        "Consortium partner. Brandon A. Kohrt and Sauharda Rai are the GW investigators.",
+    },
+    {
+      term: "Settings",
+      detail: "Addis Ababa, Ethiopia · Tamale, Ghana · Nairobi and Makueni County, Kenya",
+    },
+  ],
+
+  figures: [
+    { value: "3", label: "Countries", note: "Ethiopia, Ghana and Kenya" },
+    { value: "4", label: "Settings", note: "Two capitals, a regional city and a rural county" },
+    {
+      value: "1,850",
+      label: "Survey target",
+      note: "Planned: 750 each in Ethiopia and Ghana, 350 in Kenya",
+    },
+    { value: "741", label: "Surveyed in Tamale", note: "BasicNeeds-Ghana's site report" },
+  ],
+
+  rationale: [
+    "Being homeless and living with a severe mental illness compound each other. Shelter, food, safety, health care and the support of other people can all be out of reach at once, and services built for one problem rarely see the other.",
+    "HOPE begins by asking what support people want, rather than bringing in a model from elsewhere. People with lived experience are partners in the research, not only its subjects: they help set its methods and priorities and decide which outcomes count.",
+  ],
+
+  strategy: {
+    heading: "How HOPE builds its support packages",
+    body: [
+      "The four settings were picked to differ: two capital cities, a regional city and a rural county. Each team works through the same sequence, from understanding the problem locally to co-producing a response and trying it out, so that what is learned in one place can be compared with the others.",
+    ],
+    elements: [
+      {
+        term: "Formative research",
+        body: "Systematic reviews and expert consensus; mapping each setting; focused ethnography; a survey of people who are homeless; and interviews and focus groups with everyone involved.",
+      },
+      {
+        term: "Theory of Change",
+        body: "Country teams and their stakeholders agree priorities and map how changes in services could improve people's lives. Draft roadmaps for each country are public.",
+      },
+      {
+        term: "Co-production and piloting",
+        body: "Intervention packages are designed with local partners, then piloted and refined for feasibility and acceptability through participatory action research.",
+      },
+      {
+        term: "Guided locally",
+        body: "Multisector community advisory groups and local partners steer each site, alongside people with lived experience.",
+      },
+      {
+        term: "Building research capacity",
+        body: "Training and research roles for early-career and peer researchers, such as participatory action research training in Addis Ababa in March 2023.",
+      },
+    ],
+  },
+
+  objectivesNote:
+    "HOPE is a research programme rather than a single trial, so its objectives are not ranked as primary and secondary.",
+  objectives: [
+    {
+      title: "Build the partnership",
+      measures: [
+        {
+          name: "A working partnership across the three countries",
+          detail: "Including lived experience representatives and community advisory groups.",
+        },
+      ],
+    },
+    {
+      title: "Gather global evidence and agree on priorities",
+      measures: [{ name: "Systematic reviews" }, { name: "Expert consensus on priority actions" }],
+    },
+    {
+      title: "Learn local needs and valued outcomes",
+      measures: [
+        {
+          name: "Survey of people who are homeless",
+          detail: "How many are living with severe mental illness, and which needs they rank highest.",
+        },
+        { name: "Ethnography" },
+        { name: "Interviews and focus groups" },
+      ],
+    },
+    {
+      title: "Co-produce and pilot interventions",
+      measures: [
+        { name: "A Theory of Change and primary outcomes agreed for each setting" },
+        { name: "Feasibility and acceptability of the piloted packages" },
+      ],
+    },
+    {
+      title: "Strengthen research capacity",
+      measures: [
+        {
+          name: "Training delivered",
+          detail: "To researchers, peer researchers and lived experience representatives.",
+        },
+      ],
+    },
+  ],
+
+  tracks: [
+    {
+      id: "programme",
+      label: "The consortium",
+      population: "People experiencing homelessness and severe mental illness, and those around them, in four settings",
+    },
+  ],
+  timelineHeading: "How the programme has unfolded",
+  timelineNote:
+    "The original award covered September 2022 to September 2026. An overall completion date has not been confirmed.",
+  timeline: [
+    {
+      kind: "point",
+      track: "programme",
+      when: "November 2022",
+      title: "Award announced",
+      detail: "About £3 million from NIHR, announced by King's College London.",
+    },
+    {
+      kind: "point",
+      track: "programme",
+      when: "March 2023",
+      title: "Participatory action research training, Addis Ababa",
+    },
+    {
+      kind: "phase",
+      track: "programme",
+      when: "After the award",
+      title: "Formative research",
+      detail: "The survey, ethnography, interviews and focus groups, followed by Theory of Change workshops.",
+    },
+    {
+      kind: "point",
+      track: "programme",
+      when: "April 2025",
+      title: "Programme overview published",
+      detail: "In Epidemiology and Psychiatric Sciences.",
+    },
+    {
+      kind: "phase",
+      track: "programme",
+      when: "2026",
+      title: "Piloting begins",
+      detail:
+        "Co-produced packages are piloted and refined. In Tamale, BasicNeeds-Ghana reports formative work complete and a local plan for outreach, assessment, stabilization and linkage to care.",
+    },
+  ],
+
+  eligibilityNote:
+    "HOPE has several study components, each with its own protocol and criteria. The programme starts from a definition of homelessness that includes sleeping without shelter or in places not meant for living, and adapts it to each setting.",
+  eligibility: [
+    {
+      group: "Focus population",
+      criteria: ["People experiencing homelessness and severe mental illness"],
+    },
+    {
+      group: "Stakeholders",
+      criteria: [
+        "People with lived experience, caregivers, service providers, community members and policymakers in each setting, for interviews and workshops",
+      ],
+    },
+  ],
+
+  publications: [
+    {
+      slug: "improving-outcomes-for-people-who-are-homeless-and-have-severe-mental",
+      note: "Programme overview",
+    },
+    {
+      slug: "programmes-for-people-who-are-homeless-and-have-severe-mental-illness",
+      note: "Systematic review",
+    },
+    {
+      slug: "developing-community-based-programme-theories-to-address-unmet-needs-o",
+      note: "Realist review protocol",
+    },
+  ],
+  publicationsNote:
+    "Selected publications. The review brings together programmes elsewhere in low- and middle-income countries; the overview and protocol describe methods and plans. None of them tests HOPE's own packages.",
+
+  /* The summary's selected consortium list, from King's announcement and
+     current institutional records. */
+  partners: [
+    "University of Edinburgh",
+    "Addis Ababa University",
+    "BasicNeeds-Ghana",
+    "University of Ghana",
+    "Africa Institute of Mental and Brain Health",
+    "King's College London",
+    "University of Nottingham",
+    "University of Warwick",
+    "CBM Global",
+    "The George Washington University",
+  ],
+
+  resources: [
+    { label: "The HOPE consortium", href: "https://www.thehopeproject.net", kind: "site" },
+    {
+      label: "Draft country roadmaps (Theory of Change)",
+      href: "https://www.thehopeproject.net/theory-of-change",
+      kind: "site",
+    },
+    {
+      label: "Contact the consortium",
+      href: "https://www.thehopeproject.net/contact",
+      kind: "site",
+    },
+    {
+      label: "HOPE in Tamale: BasicNeeds-Ghana",
+      href: "https://basicneedsghana.org/project/hope-research-project/",
+      kind: "site",
+    },
+    {
+      label: "The award announcement (King's College London)",
+      href: "https://www.kcl.ac.uk/news/new-nihr-global-health-research-group-on-homelessness-and-severe-mental-illness-in-africa-receives-3-million-funding",
+      kind: "site",
+    },
+  ],
+
+  /* SCAPE-U also works with people with severe mental illness and their
+     families in Africa, alongside people with lived experience. */
+  relatedSlugs: ["scape-u", "reshape"],
+};
+
+/* -------------------------------------------------------------------------- */
+/* IDEA                                                                        */
+/* -------------------------------------------------------------------------- */
+
+/*
+ * From the team's "Project Summary" (Drive
+ * `1iXq9BRAFpdHTa1MK2_LDUlIsWEOjYdXQzpHl3HtO7PI`, updated 2026-12-02), which
+ * cites each paper behind its figures; every number in `findings` names that
+ * paper. Following its notes for the web team: "Selected publications" with
+ * no fixed total; fieldwork in Brazil, Nepal, Nigeria and the UK, with Dunedin
+ * and the Great Smoky Mountains Study labelled as external validation
+ * datasets; MQ Brighter Futures for the original programme and phase-specific
+ * awards in the detail; no participant quotes (consent for public use is
+ * unconfirmed); IDEA-IMPACT as an active, separately funded phase, with no
+ * claim that a prevention intervention works; a phase-specific status; and a
+ * cross-link to ALIVE, which uses the IDEA-RS. No contact until the team
+ * confirms one (the old page listed Anna Viduani).
+ *
+ * The ABCD-cohort validation the summary mentions is not listed: it is not a
+ * consortium paper and is not in the bibliography.
+ */
+export const IDEA_DETAIL: ProjectDetail = {
+  slug: "idea",
+  name: "IDEA",
+  expandedName: "Identifying Depression Early in Adolescence",
+  tagline:
+    "Estimating which adolescents are most likely to develop depression from a few questions about their lives, and asking young people and communities what should follow",
+  status: "active",
+  statusLabel: "Cohort complete · IDEA-IMPACT active",
+  heroImage: IDEA_HERO_IMAGE,
+  lede:
+    "IDEA is an international consortium working on a simple question with hard consequences: can we tell, early, which young people are on a path towards depression? It built a short risk score from things adolescents can report about their own lives, tested it on four continents, followed a Brazilian cohort for three years to see whether its predictions came true, and asked youth, families, teachers and health workers whether such a score is wanted, and what it would have to lead to.",
+
+  facts: [
+    {
+      term: "Design",
+      detail:
+        "Prognostic model development and external validation, a prospective risk-stratified cohort, and qualitative and consensus studies",
+    },
+    {
+      term: "Funder",
+      detail:
+        "MQ Mental Health Research, Brighter Futures (MQBF/1), for the original programme; linked studies and IDEA-IMPACT are funded separately (below)",
+    },
+    {
+      term: "Leads",
+      detail:
+        "King's College London and Universidade Federal do Rio Grande do Sul; principal investigators Valeria Mondelli and Christian Kieling",
+    },
+    {
+      term: "GW's role",
+      detail:
+        "The cross-country qualitative studies and the global Delphi study, and the Nepal risk-score validation with TPO Nepal. In IDEA-IMPACT, GW leads the work on protective factors.",
+    },
+    { term: "Fieldwork", detail: "Brazil · Nepal · Nigeria · United Kingdom" },
+    {
+      term: "Validation datasets",
+      detail: "Dunedin Study (New Zealand) · Great Smoky Mountains Study (United States) · E-Risk (UK) · Brazilian High-Risk Cohort",
+    },
+  ],
+
+  figures: [
+    { value: "7,720", label: "Adolescents screened", note: "101 public schools, Porto Alegre" },
+    { value: "150", label: "In the IDEA-RiSCo cohort", note: "50 low risk, 50 high risk, 50 with depression" },
+    { value: "11", label: "Predictors in the original score", note: "Reported by the adolescents themselves" },
+    { value: "88%", label: "Retained at year three", note: "IDEA-RiSCo; 96% and 94% in years one and two" },
+  ],
+
+  rationale: [
+    "Depression often begins in the teenage years, and by the time it is diagnosed much of the damage to schooling, friendships and family life may already be done. If risk could be spotted earlier, support could start earlier too.",
+    "IDEA chose to predict from information an adolescent can report about their own life, which any setting can collect, and to check whether a score built in one country still works in very different ones. The result is a research tool, not a diagnosis or a screening recommendation, and it needs validating and calibrating locally before it is used somewhere new.",
+  ],
+
+  strategy: {
+    heading: "How the consortium works",
+    body: [
+      "IDEA runs as several connected studies rather than one trial. The risk score is the common thread; around it sit a cohort that tests it over time, research on how communities see early identification, and linked studies of what biology and smartphones might add.",
+    ],
+    elements: [
+      {
+        term: "The IDEA Risk Score (IDEA-RS)",
+        body: "Built from 11 sociodemographic predictors reported at age 15 by adolescents in Brazil's 1993 Pelotas Birth Cohort, to estimate the risk of depression around 18. It was then tested in the UK, New Zealand, Nepal, Nigeria, the United States and a second Brazilian cohort, using whichever predictors each dataset held (seven in Nepal and Nigeria). A calculator was published in 2026.",
+      },
+      {
+        term: "IDEA-RiSCo",
+        body: "Adolescents in Porto Alegre's public schools were screened with the score, and three equal groups recruited: low risk, high risk, and current untreated depression. Each was followed for three years with psychiatric interviews, questionnaires for adolescents and parents, blood samples, brain MRI, sleep and activity monitoring, and smartphone data.",
+      },
+      {
+        term: "Qualitative and consensus work",
+        body: "Interviews and focus groups in Brazil, Nepal, Nigeria and the UK explored how people recognise depression and whether predicting it would be useful or welcome. A global Delphi study asked experts which early signs and risk factors are both specific and practical to measure.",
+      },
+      {
+        term: "Linked studies",
+        body: "IDEA-FLAME (immune processes and depression; MQ, MQBF/4), BRAIN-IDEA (a US–Brazil brain-imaging collaboration; NIH Fogarty and NIMH, R21MH124072) and IDEA-TECH (smartphone measures, including IDEABot, a WhatsApp mood chatbot; Royal Academy of Engineering, FF/1920/1/61).",
+      },
+      {
+        term: "IDEA-IMPACT",
+        body: "The active follow-on, funded by Wellcome (333426/Z/25/Z) and led by Christian Kieling at Hospital Moinhos de Vento. It studies what protects adolescents from depression and works with young people and local partners to link risk identification to practical prevention. No prevention intervention has yet been shown to work.",
+      },
+    ],
+  },
+
+  objectivesNote:
+    "IDEA is a programme of several studies, so its objectives are not ranked as primary and secondary.",
+  objectives: [
+    {
+      title: "Build and test the IDEA-RS",
+      measures: [
+        { name: "Discrimination", detail: "C-statistic or AUC, in each cohort." },
+        { name: "Calibration", detail: "In each cohort." },
+      ],
+    },
+    {
+      title: "Risk factors and detection across settings",
+      measures: [
+        {
+          name: "Delphi rankings",
+          detail: "Of risk factors and early signs, for specificity and ease of measurement.",
+        },
+        { name: "Themes from interviews and focus groups" },
+      ],
+    },
+    {
+      title: "Test the score prospectively (IDEA-RiSCo)",
+      measures: [
+        {
+          abbr: "K-SADS-PL",
+          name: "Kiddie Schedule for Affective Disorders and Schizophrenia",
+          detail: "New cases of depression over three years, by risk group.",
+        },
+        { name: "Retention at each annual wave" },
+      ],
+    },
+    {
+      title: "Biological and digital markers",
+      measures: [
+        { name: "Inflammatory cytokines, cortisol and kynurenine pathway metabolites" },
+        { name: "Gene expression" },
+        { abbr: "fMRI", name: "Amygdala and brain network measures" },
+        { name: "Sleep and circadian activity" },
+        { name: "Smartphone mood reports", detail: "Through IDEABot." },
+        { abbr: "IDEA-BIO-RS", name: "A combined biological risk score" },
+      ],
+    },
+  ],
+
+  tracks: [
+    {
+      id: "programme",
+      label: "The consortium",
+      population: "Adolescents in Brazil, Nepal, Nigeria and the UK, and the people around them",
+    },
+  ],
+  timelineHeading: "How the programme has unfolded",
+  timelineNote: "From MQ's original award to the Wellcome-funded follow-on.",
+  timeline: [
+    {
+      kind: "phase",
+      track: "programme",
+      when: "2018–2020",
+      title: "MQ-funded consortium work",
+    },
+    {
+      kind: "point",
+      track: "programme",
+      when: "2019",
+      title: "Consortium launched",
+      detail: "Introduced in The Lancet Child & Adolescent Health.",
+    },
+    {
+      kind: "point",
+      track: "programme",
+      when: "2020",
+      title: "Qualitative study protocol published",
+    },
+    {
+      kind: "point",
+      track: "programme",
+      when: "2020–2021",
+      title: "Score validated in Nepal and Nigeria; Delphi study published",
+    },
+    {
+      kind: "phase",
+      track: "programme",
+      when: "Protocol 2021",
+      title: "IDEA-RiSCo",
+      detail: "School screening and baseline, then three annual follow-ups. The follow-up methods were published in 2023.",
+    },
+    {
+      kind: "phase",
+      track: "programme",
+      when: "2024–2026",
+      title: "Cohort results",
+      detail: "Prospective test of the score, biological and neuroimaging analyses, and the IDEA-RS calculator.",
+    },
+    {
+      kind: "phase",
+      track: "programme",
+      when: "From 2026",
+      title: "IDEA-IMPACT",
+      detail: "Protective factors, and preventive support designed with young people and local partners.",
+    },
+  ],
+
+  eligibilityNote: "Full criteria are in the cohort protocol (Kieling et al., 2021).",
+  eligibility: [
+    {
+      group: "IDEA-RiSCo",
+      criteria: [
+        "Aged 14–16 and attending a public state school in Porto Alegre at screening",
+        "Low- and high-risk groups: drawn from the two ends of the IDEA-RS, with no current or past depression",
+        "Depression group: a current, untreated major depressive episode",
+      ],
+    },
+    {
+      group: "Risk-score validation",
+      criteria: ["Adolescents in each existing cohort who were free of depression at baseline"],
+    },
+  ],
+
+  findingsNote:
+    "How well the score has predicted depression in each population, and what the cohort, consensus and qualitative studies found. The score's accuracy varies from place to place, which is why local validation matters.",
+  findings: [
+    {
+      heading: "The original score",
+      context: "Pelotas Birth Cohort, Brazil · 2,192 adolescents",
+      stats: [
+        { value: "0.78", label: "C-statistic, Pelotas" },
+        { value: "0.63", label: "Dunedin, New Zealand" },
+        { value: "0.59", label: "E-Risk, UK" },
+      ],
+      takeaway:
+        "The score discriminated well where it was built and less well in the two high-income cohorts at first; its calibration improved once differences between the samples were taken into account.",
+      source: "identifying-adolescents-at-risk-for-depression-a-prediction-score-perf",
+    },
+    {
+      heading: "Nepal",
+      context: "Adolescents affected by conflict · 126 in the final analysis",
+      stats: [{ value: "0.73", label: "AUC (0.62–0.83)" }],
+      takeaway:
+        "Using seven of the original predictors, the score held up reasonably well in Nepal, though the small sample leaves a wide margin of uncertainty.",
+      source: "predicting-the-risk-of-depression-among-adolescents-in-nepal-using-a-m",
+    },
+    {
+      heading: "Nigeria",
+      context: "School sample, Lagos · 1,928 students",
+      stats: [{ value: "0.62", label: "AUC (0.58–0.66)" }],
+      takeaway: "Also with seven predictors, discrimination among Lagos students was modest.",
+      source: "predicting-the-risk-of-future-depression-among-school-attending-adoles",
+    },
+    {
+      heading: "United States",
+      context: "Great Smoky Mountains Study",
+      stats: [{ value: "0.63", label: "AUC (0.53–0.74)" }],
+      takeaway: "A further external test in an American cohort found modest discrimination.",
+      source: "identifying-adolescents-at-risk-for-depression-assessment-of-a-global",
+    },
+    {
+      heading: "A second Brazilian sample",
+      context: "Brazilian High-Risk Cohort",
+      stats: [{ value: "0.65", label: "AUC, standard external validation" }],
+      takeaway: "In an independent cohort from the score's own country, discrimination was again moderate.",
+      source: "identifying-depression-early-in-adolescence-assessing-the-performance",
+    },
+    {
+      heading: "Did the predictions come true?",
+      context: "IDEA-RiSCo, Porto Alegre · three years of follow-up",
+      stats: [
+        { value: "14 of 45", label: "High-risk adolescents developed depression" },
+        { value: "5 of 43", label: "Low-risk adolescents did" },
+        { value: "2.68", label: "Incidence rate ratio (1.05–6.79)" },
+      ],
+      takeaway:
+        "Adolescents the score placed at high risk went on to depression at more than twice the rate of those it placed at low risk, and nearly nine in ten were still in the study after three years.",
+      source: "predicting-the-incidence-of-depression-in-adolescence-using-a-sociodem",
+    },
+    {
+      heading: "Adding biology",
+      context: "IDEA-RiSCo",
+      takeaway:
+        "Selected neurobiological measures improved on the score alone in this cohort. That does not yet show they would help elsewhere.",
+      source: "combining-neurobiological-markers-and-a-sociodemographic-risk-score-to",
+    },
+    {
+      heading: "The kynurenine pathway",
+      context: "IDEA-RiSCo",
+      takeaway:
+        "Differences in this metabolic pathway were linked both to risk and to depression that persisted, and showed up mainly in girls.",
+      source: "sex-specific-alterations-of-the-kynurenine-pathway-in-association-with",
+    },
+    {
+      heading: "What experts agree on",
+      context: "Global Delphi study · 21 experts in round one, 17 in rounds two and three",
+      stats: [
+        { value: "31", label: "Risk factors proposed" },
+        { value: "3", label: "Rated specific and easy to measure" },
+      ],
+      takeaway:
+        "The three were a family history of depression, being bullied, and a negative family environment.",
+      source: "identifying-risk-factors-and-detection-strategies-for-adolescent-depre",
+    },
+    {
+      heading: "What stands in the way",
+      context: "Qualitative · Brazil, Nepal and Nigeria",
+      takeaway:
+        "Stigma and low recognition of depression were the barriers people named most; parents and teachers were seen as the likeliest sources of early help.",
+      source: "barriers-and-facilitators-to-identifying-depression-in-adolescents-a-c",
+    },
+    {
+      heading: "No prediction without prevention",
+      context: "Qualitative · four countries",
+      takeaway:
+        "People were open to risk prediction on conditions: a clear explanation of what the risk means, confidentiality, and affordable, evidence-based prevention for the young people it flags.",
+      source: "no-prediction-without-prevention-a-global-qualitative-study-of-attitud",
+    },
+  ],
+
+  publications: [
+    {
+      slug: "identifying-adolescents-at-risk-for-depression-a-prediction-score-perf",
+      note: "Risk score development",
+    },
+    {
+      slug: "the-identifying-depression-early-in-adolescence-risk-stratified-cohort",
+      note: "IDEA-RiSCo protocol",
+    },
+    {
+      slug: "predicting-the-risk-of-depression-among-adolescents-in-nepal-using-a-m",
+      note: "Validation, Nepal",
+    },
+    { slug: "identifying-depression-early-in-adolescence", note: "Consortium launch" },
+    {
+      slug: "predicting-the-incidence-of-depression-in-adolescence-using-a-sociodem",
+      note: "IDEA-RiSCo: prospective test",
+    },
+    {
+      slug: "predicting-the-risk-of-future-depression-among-school-attending-adoles",
+      note: "Validation, Nigeria",
+    },
+    {
+      slug: "identifying-adolescents-at-risk-for-depression-assessment-of-a-global",
+      note: "Validation, United States",
+    },
+    {
+      slug: "identifying-depression-early-in-adolescence-assessing-the-performance",
+      note: "Validation, Brazilian High-Risk Cohort",
+    },
+    {
+      slug: "stratifying-the-risk-of-depression-in-adolescence-the-idea-rs-calculat",
+      note: "The IDEA-RS calculator",
+    },
+    {
+      slug: "detection-of-risk-for-depression-among-adolescents-in-diverse-global-s",
+      note: "Qualitative study protocol",
+    },
+    {
+      slug: "identifying-risk-factors-and-detection-strategies-for-adolescent-depre",
+      note: "Delphi consensus study",
+    },
+    {
+      slug: "barriers-and-facilitators-to-identifying-depression-in-adolescents-a-c",
+      note: "Qualitative: Brazil, Nepal, Nigeria",
+    },
+    {
+      slug: "no-prediction-without-prevention-a-global-qualitative-study-of-attitud",
+      note: "Qualitative: four countries",
+    },
+    {
+      slug: "adolescent-perspectives-on-depression-as-a-disease-of-loneliness-a-qua",
+      note: "Qualitative: Kathmandu",
+    },
+    {
+      slug: "defining-culturally-compelling-mental-health-interventions-a-qualitati",
+      note: "Qualitative: Lagos",
+    },
+    {
+      slug: "detection-of-risk-for-future-depression-among-adolescents-stakeholder",
+      note: "Qualitative: United Kingdom",
+    },
+    {
+      slug: "prospective-follow-up-of-adolescents-with-and-at-risk-for-depression-p",
+      note: "IDEA-RiSCo follow-up methods",
+    },
+    {
+      slug: "combining-neurobiological-markers-and-a-sociodemographic-risk-score-to",
+      note: "IDEA-RiSCo: neurobiological markers",
+    },
+    {
+      slug: "sex-specific-alterations-of-the-kynurenine-pathway-in-association-with",
+      note: "IDEA-RiSCo: kynurenine pathway",
+    },
+    {
+      slug: "exploring-the-role-of-immune-pathways-in-the-risk-and-development-of-d",
+      note: "IDEA-FLAME protocol",
+    },
+    {
+      slug: "assessing-mood-with-the-identifying-depression-early-in-adolescence-ch",
+      note: "IDEA-TECH: IDEABot",
+    },
+  ],
+  publicationsNote:
+    "Selected publications: the score and its validations, the cohort, the qualitative and consensus studies, and the linked studies.",
+
+  /* The original consortium, from the summary. IDEA-IMPACT, coordinated by
+     Hospital Moinhos de Vento, is listed among the resources instead, as the
+     notes ask follow-on partners to be kept separate. */
+  partners: [
+    "King's College London",
+    "Universidade Federal do Rio Grande do Sul",
+    "Universidade Federal de Pelotas",
+    "Lagos State University College of Medicine",
+    "Harvard University",
+    "University of California, Davis",
+    "Human Sciences Research Council (South Africa)",
+    "TPO Nepal",
+    "The George Washington University",
+  ],
+
+  resources: [
+    {
+      label: "IDEA at MQ Mental Health Research",
+      href: "https://www.mqmentalhealth.org/research/identifying-depression-early-in-adolescence-idea/",
+      kind: "site",
+    },
+    {
+      label: "IDEA-IMPACT: Hospital Moinhos de Vento's announcement (Portuguese)",
+      href: "https://www.hospitalmoinhos.org.br/institucional/noticias/hospital-moinhos-de-vento-lidera-estudo-internacional-inedito-sobre-prevencao-da-depressao-na-adolescencia-financiado-pelo-wellcome-trust",
+      kind: "site",
+    },
+    {
+      label: "IDEA-IMPACT at King's College London",
+      href: "https://kclpure.kcl.ac.uk/portal/en/projects/identifying-depression-early-in-adolescence-for-maximizing-preven/",
+      kind: "site",
+    },
+    {
+      label: "BRAIN-IDEA: the NIH Fogarty award",
+      href: "https://www.fic.nih.gov/Grants/Search/Pages/brain-r21mh124072.aspx",
+      kind: "site",
+    },
+    {
+      label: "ALIVE, which uses the IDEA-RS",
+      href: "/projects/alive",
+      kind: "page",
+    },
+  ],
+
+  /* ALIVE measures risk with the IDEA-RS (the notes' cross-link). */
+  relatedSlugs: ["alive", "unicef-mmapp"],
+};
+
+/* -------------------------------------------------------------------------- */
+/* SCAPE-U                                                                     */
+/* -------------------------------------------------------------------------- */
+
+/*
+ * From the team's "Project Summary" (Drive
+ * `1WhpQkGGZp7kPJ2OvanLEdWCTQrxDeDCSCfDE9ic6V4Y`, updated 2026-12-02), which
+ * cites the published protocol, the ClinicalTrials.gov record and YouBelong
+ * Uganda's project page. Following its notes for the web team: status is
+ * "Completed"; the protocol is the one SCAPE-U publication; it is described as
+ * a feasibility pilot, with the protocol's 36 facilities and the 32 YouBelong
+ * Uganda reports both stated as such; the only results shown are the service
+ * user recruitment and follow-up counts from the team's April 2026
+ * quantitative report (no clinical, implementation, qualitative, safety or
+ * economic results, and no internal reports linked); masking is left out; the
+ * protocol's and registry's outcome hierarchies are not contrasted (the page
+ * follows the protocol's ranks).
+ */
+export const SCAPE_U_DETAIL: ProjectDetail = {
+  slug: "scape-u",
+  name: "SCAPE-U",
+  expandedName:
+    "Strengthening Care in Collaboration with People with Lived Experience of Psychosis in Uganda",
+  tagline:
+    "Bringing people who have recovered from psychosis into health worker training and family home visits in central Uganda, to see whether a full trial can follow",
+  status: "closed",
+  statusLabel: "Completed",
+  heroImage: SCAPE_U_HERO_IMAGE,
+  lede:
+    "SCAPE-U asked whether people who have lived through psychosis can help run the care system meant for them. In Kampala and Wakiso, peer facilitators told their own recovery stories while co-leading the training of primary care and community health workers, then visited service users and their families at home. The pilot set this against the usual specialist-led training, to learn whether the approach and the study's procedures hold up well enough for a larger trial.",
+
+  facts: [
+    { term: "Design", detail: "Pilot cluster-randomized controlled feasibility trial" },
+    { term: "Funder", detail: "Wellcome (223791/Z/21/Z)" },
+    {
+      term: "Lead",
+      detail:
+        "YouBelong Uganda; principal investigator Byamah Brian Mutamba, MD, PhD. The George Washington University is the registered sponsor.",
+    },
+    {
+      term: "Location",
+      detail: "Kampala and Wakiso districts, central Uganda: public primary care facilities, their communities and service users' homes",
+    },
+    { term: "Language", detail: "Luganda" },
+    { term: "Registration", detail: "NCT05863572" },
+  ],
+
+  /* Service users only, from the team's April 2026 quantitative report (v4),
+     Figure 1, as the summary's notes direct. */
+  figures: [
+    { value: "60", label: "Service users enrolled", note: "30 per arm, from 197 screened" },
+    { value: "49", label: "Followed up at 8 months", note: "51 at 4 months" },
+    { value: "6", label: "Clusters randomized", note: "Three per arm" },
+    { value: "32", label: "Primary health facilities", note: "As implemented; the protocol planned 36" },
+  ],
+
+  rationale: [
+    "Most people with psychosis in Uganda who get care at all get it from a general clinic or a community health worker, not a psychiatrist. What those workers believe about psychosis, and whether they expect people to recover, shapes whether someone is recognized, treated and welcomed back.",
+    "Training usually comes from specialists. SCAPE-U puts people who have recovered at the front of the room and on the doorstep instead, on the view that meeting someone who has been through psychosis changes attitudes in a way a lecture cannot, and that families benefit from hearing the same thing at home.",
+  ],
+
+  armsLabel: "What the pilot compares",
+  arms: [
+    {
+      name: "Usual implementation",
+      body: "Primary care workers take a five-day course in recognising, diagnosing and managing psychosis with the WHO mhGAP Intervention Guide (version 2.0), and community health workers learn to detect and refer. Mental health specialists lead every session.",
+    },
+    {
+      name: "SCAPE-U",
+      body: "The same courses, co-facilitated by people with lived experience of psychosis who share PhotoVoice recovery stories. The facilitators then make five home visits to each service user and their family.",
+      isIntervention: true,
+    },
+  ],
+
+  strategy: {
+    heading: "How the peer facilitators work",
+    body: [
+      "Both arms are trained by psychiatrists or psychiatric clinical officers, coordinated by YouBelong Uganda with Butabika National Referral Hospital and the Ministry of Health. What SCAPE-U changes is who else is in the room, and what happens once someone has been diagnosed.",
+    ],
+    elements: [
+      {
+        term: "Recovery stories through PhotoVoice",
+        body: "Facilitators build their stories from their own photographs, then use them to open a conversation with health workers about what psychosis is and what recovery looks like.",
+      },
+      {
+        term: "Co-led training",
+        body: "Facilitators teach alongside the specialists in the mhGAP course for primary care workers and the detect-and-refer training for community health workers.",
+      },
+      {
+        term: "Five home visits",
+        body: "After a service user is diagnosed at a participating facility, the same facilitators visit them and their family at home five times.",
+      },
+      {
+        term: "Facilitators who are supported",
+        body: "Facilitators are graduates of YouBelong Uganda's YouBelongHOME recovery programme. They receive travel costs rather than a salary, and the YouBelong team supervises both their technique and any emotional, social or financial strain the work brings.",
+      },
+    ],
+  },
+
+  objectives: [
+    {
+      rank: "primary",
+      title: "Feasibility and acceptability of working with people with lived experience",
+      measures: [
+        {
+          name: "Qualitative interviews",
+          detail: "With facilitators, health workers, service users and families.",
+        },
+        { name: "Session delivery records" },
+      ],
+    },
+    {
+      rank: "primary",
+      title: "Recruitment, retention and contamination",
+      measures: [
+        { name: "Facilitators", detail: "Half still taking part when PhotoVoice training ends." },
+        { name: "Health workers", detail: "60% of each group still in post at 8 months." },
+        {
+          name: "Home visits",
+          detail: "Half of service users and families completing all five.",
+        },
+        { name: "Contamination", detail: "Under 20% movement between arms during follow-up." },
+      ],
+    },
+    {
+      rank: "primary",
+      title: "Ethics and safety of the trial procedures",
+      measures: [
+        { name: "Adverse events" },
+        { name: "Acceptability of data collection and trial procedures" },
+      ],
+    },
+    {
+      rank: "secondary",
+      title: "Change in outcomes for service users and the health system",
+      note: "To estimate effect sizes for a future trial, not to test effectiveness.",
+      measures: [
+        { abbr: "PANSS", name: "Positive and Negative Syndrome Scale" },
+        { abbr: "WHOQOL-BREF", name: "WHO Quality of Life, brief version" },
+        { abbr: "EQ-5D-5L", name: "EuroQol five-dimension, five-level questionnaire" },
+        { name: "Discrimination and Stigma Scale, brief version" },
+        { name: "Service user collaboration checklist" },
+      ],
+    },
+    {
+      rank: "secondary",
+      title: "Cost of the SCAPE-U strategy",
+      measures: [
+        { name: "Implementation costs" },
+        { abbr: "EQ-5D-5L", name: "For the health economic analysis" },
+      ],
+    },
+  ],
+
+  tracks: [
+    {
+      id: "trial",
+      label: "The pilot",
+      population: "Service users diagnosed with psychosis at participating facilities, and their families",
+    },
+  ],
+  timelineNote:
+    "From approval to completion. Service users are assessed at enrolment and again four and eight months later.",
+  timeline: [
+    {
+      kind: "point",
+      track: "trial",
+      when: "Before the study",
+      title: "Ethics approval",
+      detail:
+        "Makerere University School of Public Health IRB (SPH-2022-232) and the Uganda National Council for Science and Technology.",
+    },
+    {
+      kind: "point",
+      track: "trial",
+      when: "18 May 2023",
+      title: "Registered on ClinicalTrials.gov",
+    },
+    {
+      kind: "point",
+      track: "trial",
+      when: "16 January 2024",
+      title: "Study starts",
+    },
+    {
+      kind: "phase",
+      track: "trial",
+      when: "Before the trainings",
+      title: "Facilitator preparation",
+      detail: "PhotoVoice and preparation for co-facilitating, followed by the mhGAP trainings in both arms.",
+    },
+    {
+      kind: "point",
+      track: "trial",
+      when: "At enrolment",
+      title: "Baseline assessment",
+      cohorts: ["Service users", "Family members"],
+    },
+    {
+      kind: "phase",
+      track: "trial",
+      when: "After diagnosis",
+      title: "Home visits",
+      detail: "Five sessions with each service user and family, in the SCAPE-U arm.",
+    },
+    {
+      kind: "point",
+      track: "trial",
+      when: "4 months",
+      title: "Follow-up assessment",
+    },
+    {
+      kind: "point",
+      track: "trial",
+      when: "8 months",
+      title: "Final follow-up assessment",
+    },
+    {
+      kind: "point",
+      track: "trial",
+      when: "13 January 2026",
+      title: "Study completed",
+    },
+    {
+      kind: "point",
+      track: "trial",
+      when: "May 2026",
+      title: "Stakeholder dissemination meeting",
+      detail: "Held by YouBelong Uganda.",
+    },
+  ],
+
+  eligibilityNote: "From the published protocol.",
+  eligibility: [
+    {
+      group: "Peer facilitators",
+      criteria: [
+        "Aged 18 or older, with a primary psychotic disorder confirmed by a psychiatrist or psychiatric clinical officer",
+        "A graduate of the YouBelongHOME programme, fluent in Luganda, functioning well day to day in the YouBelong team's judgement, and with a supportive family member",
+        "Able to give informed consent",
+      ],
+    },
+    {
+      group: "Health workers",
+      criteria: [
+        "Primary care workers and community health workers working at, or linked to, a participating facility in Kampala or Wakiso",
+        "Selected by the facility in-charge",
+      ],
+    },
+    {
+      group: "Service users",
+      criteria: [
+        "Diagnosed with psychosis at a participating facility after the trial's mhGAP training: schizophrenia spectrum and other psychotic disorders (including psychosis from a medical condition or substance use), or bipolar and related disorders",
+        "Suitable for outpatient care",
+        "Consenting, or with consent from a responsible surrogate when the person cannot consent",
+        "Not eligible: needing inpatient care, too unwell for the facility to treat, or with no consent obtainable",
+      ],
+    },
+    {
+      group: "Family members",
+      criteria: ["A family member or caregiver of an enrolled service user, who consents"],
+    },
+  ],
+
+  publications: [
+    {
+      slug: "strengthening-care-in-collaboration-with-people-with-lived-experience",
+      note: "Pilot trial protocol",
+    },
+  ],
+
+  /* YouBelong Uganda's SCAPE-U project page names these partners. */
+  partners: [
+    "YouBelong Uganda",
+    "The George Washington University",
+    "Butabika National Referral Mental Hospital",
+    "Uganda Ministry of Health",
+    "Makerere University",
+    "Liverpool School of Tropical Medicine",
+    "University of Nottingham",
+  ],
+
+  resources: [
+    {
+      label: "SCAPE-U at YouBelong Uganda",
+      href: "https://youbelongcommunity.org/programs/scape-u/",
+      kind: "site",
+    },
+    {
+      label: "Trial registration (NCT05863572)",
+      href: "https://clinicaltrials.gov/study/NCT05863572",
+      kind: "site",
+    },
+    {
+      label: "The May 2026 dissemination meeting",
+      href: "https://youbelongcommunity.org/news/scape-u-dissemination-meeting-highlights-community-led-lived-experience-approaches-to-mental-health-care-in-uganda/",
+      kind: "site",
+    },
+  ],
+
+  /* The summary's contact row; the People strip links his team profile. */
+  contact: {
+    name: "Sauharda Rai, PhD",
+    email: "sauharda@gwu.edu",
+  },
+
+  /* RESHAPE runs the same lived-experience and PhotoVoice approach in Nepal;
+     HOPE also works with people with severe mental illness in Africa. */
+  relatedSlugs: ["reshape", "hope"],
+};
+
 /** Every project with a detail record, keyed by slug. */
 export const PROJECT_DETAILS: Record<string, ProjectDetail> = {
   [RESHAPE_DETAIL.slug]: RESHAPE_DETAIL,
@@ -2791,13 +4014,16 @@ export const PROJECT_DETAILS: Record<string, ProjectDetail> = {
   [ALIVE_DETAIL.slug]: ALIVE_DETAIL,
   [RESTORE_DETAIL.slug]: RESTORE_DETAIL,
   [STANDSTRONG_DETAIL.slug]: STANDSTRONG_DETAIL,
+  [EQUIP_SU_DETAIL.slug]: EQUIP_SU_DETAIL,
+  [HOPE_DETAIL.slug]: HOPE_DETAIL,
+  [IDEA_DETAIL.slug]: IDEA_DETAIL,
+  [SCAPE_U_DETAIL.slug]: SCAPE_U_DETAIL,
 };
 
 /**
  * The slugs that have a detail page, passed to the blocks so a related-project
- * card links only where a route exists. The portfolio lists eleven projects and
- * only some have records yet; as records are added the links appear on their
- * own.
+ * card links only where a route exists. Since 2026-12-02 all eleven projects
+ * have one; a project added to the portfolio links once its record exists.
  */
 export const PROJECT_DETAIL_SLUGS = Object.keys(PROJECT_DETAILS);
 

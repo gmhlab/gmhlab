@@ -100,9 +100,9 @@ Four things worth knowing before extending it:
   so a typo shortens the list rather than breaking a row.
 - **Related projects are slugs into `PROJECTS`**, and a card only renders a
   link when its slug is in the `detailSlugs` prop (the app passes
-  `PROJECT_DETAIL_SLUGS`). Four of the eleven projects have no detail record
-  yet (RESHAPE, EQUIP, UNICEF-MMAPP, RECOUP-NY, ALIVE, RESTORE and
-  StandStrong do); linking them all would ship four 404s. `InnovationsPage` uses the same
+  `PROJECT_DETAIL_SLUGS`). Since 2026-12-02 all eleven projects have a
+  detail record; the prop still matters for a project added to the
+  portfolio before its record, which would otherwise ship a 404. `InnovationsPage` uses the same
   prop for the same reason.
 - **The timeline is chronological across both tracks, not grouped by track.**
   That ordering is the point — it shows patient enrollment opening while

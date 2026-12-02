@@ -7,7 +7,7 @@ The GW Center's records in `src/content/` feed the page blocks (see `packages/bl
 ## `publications-data.ts` is generated data with hand-maintained conventions
 
 It lives in **`apps/web/src/content/`** (it is the Center's bibliography, not
-library code — see `packages/blocks/CLAUDE.md`). It is ~5,950 lines and **389
+library code — see `packages/blocks/CLAUDE.md`). It is ~5,990 lines and **392
 records** (as of 2026-12-02), merging the Center's
 own listing with the *full* OpenAlex records of Brandon A. Kohrt, Sauharda
 Rai and Dristy Gurung. Google Scholar has no API and blocks scraping, so OpenAlex is the
@@ -78,7 +78,11 @@ material must be rewritten: take the facts and numbers, and write fresh
 sentences with their own structure, not a synonym swap of the source. As of
 2026-12-02 two summaries carry pasted text: RESHAPE (the trial results
 abstract, below its table) and RECOUP-NY (the manuscript abstract and
-introduction). UNICEF-MMAPP's and EQUIP's are the team's own writing.
+introduction). UNICEF-MMAPP's and EQUIP's are the team's own writing, as
+are the EQUIP-SU, HOPE, IDEA and SCAPE-U summaries (read 2026-12-02); those
+four also carry "Notes for the web team" listing what must stay off the
+page (internal reports, unconsented quotes, unconfirmed roles and dates),
+and each record's comment says how it follows them.
 
 - Allowed verbatim: proper names (instruments, programmes, organisations,
   project names), numbers, and short quotations shown in quotation marks with

@@ -43,7 +43,7 @@ export type Project = {
   funder?: string;
   /** Only set where the abstract names a place. */
   locations?: string[];
-  /** Absent where no country is named (EQUIP-SU). */
+  /** Absent where no country is named. */
   regions?: ProjectRegion[];
   /** Set where the project lists another project in its Resources panel. */
   buildsOn?: string;

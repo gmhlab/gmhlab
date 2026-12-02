@@ -42,7 +42,8 @@
  * and are not re-fetched at runtime. On 2026-11-07, top-ups of (2) and (3)
  * added 13 and 1 works newly indexed since that pull, and (4) was added
  * (values captured that day). On 2026-12-02, 11 works cited by the ALIVE,
- * RESTORE and StandStrong project summaries were added by DOI from OpenAlex
+ * RESTORE and StandStrong project summaries, and then 3 cited by the HOPE and
+ * IDEA summaries, were added by DOI from OpenAlex
  * (values captured that day; `center: false`, theme assigned by hand in the
  * matcher's precedence order); where
  * OpenAlex gives a 1 January placeholder date, Crossref's online date is used,
@@ -478,6 +479,21 @@ const RECORDS: Publication[] = [
     theme: "Care delivery & systems",
   },
   {
+    slug: "developing-community-based-programme-theories-to-address-unmet-needs-o",
+    title: "Developing community-based programme theories to address unmet needs of people experiencing homelessness and severe mental illness: protocol for a realist review",
+    authors: ["Sisay Abayneh", "Laura Asher", "Caroline Smartt", "Victoria Mutiso", "Peter Badimak Yaro", "Eleni Misganaw"],
+    authorCount: 16,
+    journal: "NIHR Open Research",
+    date: "2026-01-07",
+    year: 2026,
+    doi: "https://doi.org/10.3310/nihropenres.14151.2",
+    citations: 0,
+    openAccess: true,
+    kind: "Article",
+    center: false,
+    theme: "Care delivery & systems",
+  },
+  {
     slug: "modeling-variability-in-tdcs-induced-electric-fields-in-depression-age",
     title: "Modeling variability in tDCS-induced electric fields in depression: age-related comparisons in stratified adolescent and adult samples",
     authors: ["Mariana Lee Han", "Pedro Henrique Rodrigues da Silva", "La\u00eds Boralli Razza", "Fernanda Rohrsetzer Cunegatto", "Beatriz Ara\u00fajo Cavendish", "Paulo Jeng Chian Suen"],
@@ -671,6 +687,21 @@ const RECORDS: Publication[] = [
     kind: "Article",
     center: false,
     theme: "Adolescent & child",
+  },
+  {
+    slug: "programmes-for-people-who-are-homeless-and-have-severe-mental-illness",
+    title: "Programmes for people who are homeless and have severe mental illness in low-income and middle-income countries: a systematic review",
+    authors: ["Lauren McPhail", "Caroline Smartt", "Christine Wayua Musyimi", "Joel Agorinya", "Sewit Timothewos", "Fetuma Feyera"],
+    authorCount: 14,
+    journal: "The Lancet Psychiatry",
+    date: "2025-09-17",
+    year: 2025,
+    doi: "https://doi.org/10.1016/S2215-0366(25)00206-8",
+    citations: 4,
+    openAccess: true,
+    kind: "Review",
+    center: false,
+    theme: "Care delivery & systems",
   },
   {
     slug: "i-take-a-deep-breath-first-adolescent-self-regulation-and-co-regulati",
@@ -4031,6 +4062,21 @@ const RECORDS: Publication[] = [
     kind: "Article",
     center: false,
     theme: "Care delivery & systems",
+  },
+  {
+    slug: "identifying-adolescents-at-risk-for-depression-a-prediction-score-perf",
+    title: "Identifying Adolescents at Risk for Depression: A Prediction Score Performance in Cohorts Based in 3 Different Continents",
+    authors: ["Thiago Botter-Maio Rocha", "Helen Louise Fisher", "Arthur Caye", "Luciana Anselmi", "Louise Arseneault", "Fernando C. Barros"],
+    authorCount: 18,
+    journal: "Journal of the American Academy of Child & Adolescent Psychiatry",
+    date: "2020-01-14",
+    year: 2020,
+    doi: "https://doi.org/10.1016/j.jaac.2019.12.004",
+    citations: 92,
+    openAccess: true,
+    kind: "Article",
+    center: false,
+    theme: "Adolescent & child",
   },
   {
     slug: "ensuring-quality-in-psychological-support-who-equip-developing-a-compe",
