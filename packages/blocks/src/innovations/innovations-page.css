@@ -58,7 +58,7 @@
     gap: var(--gmh-space-050);
   }
   dt {
-    /* `tertiary` (M3 tertiary, the passing gold), not the #AA9868 fill. */
+    /* `tertiary` (M3 tertiary, the passing gold), not the GW Buff fill. */
     color: var(--gmh-color-tertiary);
     font: var(--gmh-typescale-label-large);
     font-size: 0.6875rem;

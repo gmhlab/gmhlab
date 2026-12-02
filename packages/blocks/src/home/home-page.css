@@ -504,7 +504,7 @@
   }
   /* A short gold rule in place of a bullet. */
   li::before {
-    background: var(--gmh-color-tertiary-container);
+    background: var(--gmh-color-gold-rule);
     content: "";
     height: 2px;
     left: 0;
@@ -597,7 +597,7 @@
   transition: border-color var(--global-duration-fast) ease;
 }
 .home-focus-link:hover .home-arrow-link {
-  border-color: var(--gmh-color-tertiary-container);
+  border-color: var(--gmh-color-gold-rule);
 }
 
 /* ── Pull quote ─────────────────────────────────────────────────────── */

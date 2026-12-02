@@ -60,7 +60,7 @@
   &:has(.card-interaction[data-hovered]:not([data-focus-visible])) {
     box-shadow:
       inset 0 0 0 var(--gmh-stroke-border)
-        var(--gmh-color-tertiary-container),
+        var(--gmh-color-gold-rule),
       0 18px 46px -20px
         color-mix(in srgb, var(--gmh-color-navy) 40%, transparent);
   }
@@ -129,7 +129,7 @@
   }
 }
 .stats-card {
-  border-top: 2px solid var(--gmh-color-tertiary-container);
+  border-top: 2px solid var(--gmh-color-gold-rule);
   display: flex;
   flex-direction: column;
   gap: var(--gmh-space-300);
@@ -153,6 +153,8 @@
 .section-variant-brand .stats-card,
 .card-variant-brand .stats-card {
   --stats-card-label-color: var(--gmh-color-brand-band-accent);
+  /* On navy the rule is Buff itself; gold-rule is the paper-safe gold. */
+  border-top-color: var(--gmh-color-brand-band-accent);
 }
 
 /* A light card inside a brand band is paper again, so it also drops the

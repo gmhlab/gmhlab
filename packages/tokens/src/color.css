@@ -3,6 +3,7 @@
  * `pnpm --filter @gmhlab/tokens script:color`.
  *
  * Material Design 3's colour system under the --gmh- prefix:
+ *   --gmh-ref-gw-*       GW's official palette, as published.
  *   --gmh-ref-palette-*  tonal palettes (the export's, plus success,
  *                        warning and info generated from their seeds).
  *   --gmh-color-*        the standard-contrast light (:root) and dark
@@ -11,6 +12,22 @@
  * The comment on each role says where its value came from. */
 
 :root {
+  --gmh-ref-gw-blue: #033C5A;
+  --gmh-ref-gw-buff: #D6BF91;
+  --gmh-ref-gw-buff-80: #DAC8A3;
+  --gmh-ref-gw-buff-50: #E8DDC6;
+  --gmh-ref-gw-buff-20: #F6F1E8;
+  --gmh-ref-gw-potomac: #0075C8;
+  --gmh-ref-gw-potomac-80: #3391D3;
+  --gmh-ref-gw-potomac-50: #7FBAE3;
+  --gmh-ref-gw-potomac-20: #CCE3F4;
+  --gmh-ref-gw-navy-yard: #00223E;
+  --gmh-ref-gw-row-house: #EF4343;
+  --gmh-ref-gw-blossom: #D1A0B9;
+  --gmh-ref-gw-parchment: #FFEFAE;
+  --gmh-ref-gw-blue-fog: #52C9E8;
+  --gmh-ref-gw-patina: #ADCAB8;
+
   --gmh-ref-palette-primary0: #000000;
   --gmh-ref-palette-primary5: #001320;
   --gmh-ref-palette-primary10: #001E30;
@@ -50,21 +67,21 @@
   --gmh-ref-palette-secondary100: #FFFFFF;
 
   --gmh-ref-palette-tertiary0: #000000;
-  --gmh-ref-palette-tertiary5: #171000;
-  --gmh-ref-palette-tertiary10: #241A00;
-  --gmh-ref-palette-tertiary15: #302401;
-  --gmh-ref-palette-tertiary20: #3B2F09;
-  --gmh-ref-palette-tertiary25: #473A13;
-  --gmh-ref-palette-tertiary30: #53451D;
-  --gmh-ref-palette-tertiary35: #5F5128;
-  --gmh-ref-palette-tertiary40: #6C5D33;
-  --gmh-ref-palette-tertiary50: #867649;
-  --gmh-ref-palette-tertiary60: #A18F60;
-  --gmh-ref-palette-tertiary70: #BDAA78;
-  --gmh-ref-palette-tertiary80: #D9C591;
-  --gmh-ref-palette-tertiary90: #F6E1AB;
-  --gmh-ref-palette-tertiary95: #FFEFCC;
-  --gmh-ref-palette-tertiary98: #FFF8F0;
+  --gmh-ref-palette-tertiary5: #181000;
+  --gmh-ref-palette-tertiary10: #251A00;
+  --gmh-ref-palette-tertiary15: #312404;
+  --gmh-ref-palette-tertiary20: #3C2E0D;
+  --gmh-ref-palette-tertiary25: #483917;
+  --gmh-ref-palette-tertiary30: #544521;
+  --gmh-ref-palette-tertiary35: #61502B;
+  --gmh-ref-palette-tertiary40: #6E5C36;
+  --gmh-ref-palette-tertiary50: #88754D;
+  --gmh-ref-palette-tertiary60: #A38E64;
+  --gmh-ref-palette-tertiary70: #BFA97C;
+  --gmh-ref-palette-tertiary80: #DBC496;
+  --gmh-ref-palette-tertiary90: #F8E0B0;
+  --gmh-ref-palette-tertiary95: #FFEFD3;
+  --gmh-ref-palette-tertiary98: #FFF8F2;
   --gmh-ref-palette-tertiary99: #FFFBFF;
   --gmh-ref-palette-tertiary100: #FFFFFF;
 
@@ -144,28 +161,28 @@
   --gmh-ref-palette-warning99: #FFFCF7;
   --gmh-ref-palette-warning100: #FFFFFF;
 
-  --gmh-ref-palette-info0: #000008;
-  --gmh-ref-palette-info5: #00102E;
-  --gmh-ref-palette-info10: #001B3F;
-  --gmh-ref-palette-info15: #002551;
-  --gmh-ref-palette-info20: #002F64;
-  --gmh-ref-palette-info25: #173A70;
-  --gmh-ref-palette-info30: #27457D;
-  --gmh-ref-palette-info35: #36518A;
-  --gmh-ref-palette-info40: #435D97;
-  --gmh-ref-palette-info50: #5E75B2;
-  --gmh-ref-palette-info60: #798FCE;
-  --gmh-ref-palette-info70: #95A9EA;
-  --gmh-ref-palette-info80: #B4C5FF;
-  --gmh-ref-palette-info90: #DBE1FF;
-  --gmh-ref-palette-info95: #EDF0FF;
-  --gmh-ref-palette-info98: #F8F9FF;
+  --gmh-ref-palette-info0: #000004;
+  --gmh-ref-palette-info5: #001127;
+  --gmh-ref-palette-info10: #001C38;
+  --gmh-ref-palette-info15: #002749;
+  --gmh-ref-palette-info20: #00325A;
+  --gmh-ref-palette-info25: #003D6D;
+  --gmh-ref-palette-info30: #04487F;
+  --gmh-ref-palette-info35: #1E548C;
+  --gmh-ref-palette-info40: #2F6099;
+  --gmh-ref-palette-info50: #4D79B4;
+  --gmh-ref-palette-info60: #6992CF;
+  --gmh-ref-palette-info70: #85ADEC;
+  --gmh-ref-palette-info80: #A9C8FF;
+  --gmh-ref-palette-info90: #D6E3FF;
+  --gmh-ref-palette-info95: #EBF1FF;
+  --gmh-ref-palette-info98: #F7F9FF;
   --gmh-ref-palette-info99: #FBFCFF;
   --gmh-ref-palette-info100: #FFFFFF;
 
   /* light */
-  --gmh-color-primary: #033C5A; /* GW pin */
-  --gmh-color-surface-tint: #033C5A; /* GW pin */
+  --gmh-color-primary: #033C5A; /* gw blue */
+  --gmh-color-surface-tint: #033C5A; /* gw blue */
   --gmh-color-on-primary: #FFFFFF; /* primary T100 */
   --gmh-color-primary-container: #CAE6FF; /* primary T90 */
   --gmh-color-on-primary-container: #1B4B69; /* primary T30 */
@@ -173,10 +190,10 @@
   --gmh-color-on-secondary: #FFFFFF; /* export */
   --gmh-color-secondary-container: #D3E5F6; /* export */
   --gmh-color-on-secondary-container: #384956; /* export */
-  --gmh-color-tertiary: #6C5D33; /* tertiary T40 */
+  --gmh-color-tertiary: #6E5C36; /* tertiary T40 */
   --gmh-color-on-tertiary: #FFFFFF; /* tertiary T100 */
-  --gmh-color-tertiary-container: #AA9868; /* GW pin */
-  --gmh-color-on-tertiary-container: #001E30; /* GW pin */
+  --gmh-color-tertiary-container: #D6BF91; /* gw buff */
+  --gmh-color-on-tertiary-container: #001E30; /* primary T10 */
   --gmh-color-error: #BA1A1A; /* export */
   --gmh-color-on-error: #FFFFFF; /* export */
   --gmh-color-error-container: #FFDAD6; /* export */
@@ -202,10 +219,10 @@
   --gmh-color-on-secondary-fixed: #0C1D29; /* export */
   --gmh-color-secondary-fixed-dim: #B7C9D9; /* export */
   --gmh-color-on-secondary-fixed-variant: #384956; /* export */
-  --gmh-color-tertiary-fixed: #F6E1AB; /* tertiary T90 */
-  --gmh-color-on-tertiary-fixed: #241A00; /* tertiary T10 */
-  --gmh-color-tertiary-fixed-dim: #D9C591; /* tertiary T80 */
-  --gmh-color-on-tertiary-fixed-variant: #53451D; /* tertiary T30 */
+  --gmh-color-tertiary-fixed: #F8E0B0; /* tertiary T90 */
+  --gmh-color-on-tertiary-fixed: #251A00; /* tertiary T10 */
+  --gmh-color-tertiary-fixed-dim: #DBC496; /* tertiary T80 */
+  --gmh-color-on-tertiary-fixed-variant: #544521; /* tertiary T30 */
   --gmh-color-surface-dim: #D7DADF; /* export */
   --gmh-color-surface-bright: #F7F9FF; /* export */
   --gmh-color-surface-container-lowest: #FFFFFF; /* export */
@@ -221,15 +238,18 @@
   --gmh-color-on-warning: #FFFFFF; /* warning T100 */
   --gmh-color-warning-container: #FFDF9E; /* warning T90 */
   --gmh-color-on-warning-container: #584408; /* warning T30 */
-  --gmh-color-info: #435D97; /* info T40 */
+  --gmh-color-info: #0075C8; /* gw potomac */
   --gmh-color-on-info: #FFFFFF; /* info T100 */
-  --gmh-color-info-container: #DBE1FF; /* info T90 */
-  --gmh-color-on-info-container: #27457D; /* info T30 */
+  --gmh-color-info-container: #D6E3FF; /* info T90 */
+  --gmh-color-on-info-container: #04487F; /* info T30 */
   --gmh-color-brand-band: #033C5A; /* = primary */
   --gmh-color-on-brand-band: #FFFFFF; /* = on-primary */
-  --gmh-color-brand-band-accent: #D9C591; /* tertiary T80 */
+  --gmh-color-brand-band-accent: #D6BF91; /* gw buff */
   --gmh-color-brand-band-error: #FFB4AB; /* GW pin */
-  --gmh-color-navy: #033C5A; /* GW pin */
+  --gmh-color-navy: #033C5A; /* gw blue */
+  --gmh-color-navy-deep: #00223E; /* gw navy-yard */
+  --gmh-color-gold-rule: #A38E64; /* tertiary T60 */
+  --gmh-color-mark-gold: #AA9868; /* GW pin */
 }
 
 .dark {
@@ -242,10 +262,10 @@
   --gmh-color-on-secondary: #22323F; /* export */
   --gmh-color-secondary-container: #384956; /* export */
   --gmh-color-on-secondary-container: #D3E5F6; /* export */
-  --gmh-color-tertiary: #D9C591; /* tertiary T80 */
-  --gmh-color-on-tertiary: #3B2F09; /* tertiary T20 */
-  --gmh-color-tertiary-container: #AA9868; /* GW pin */
-  --gmh-color-on-tertiary-container: #001E30; /* GW pin */
+  --gmh-color-tertiary: #DBC496; /* tertiary T80 */
+  --gmh-color-on-tertiary: #3C2E0D; /* tertiary T20 */
+  --gmh-color-tertiary-container: #D6BF91; /* gw buff */
+  --gmh-color-on-tertiary-container: #001E30; /* primary T10 */
   --gmh-color-error: #FFB4AB; /* export */
   --gmh-color-on-error: #690005; /* export */
   --gmh-color-error-container: #93000A; /* export */
@@ -271,10 +291,10 @@
   --gmh-color-on-secondary-fixed: #0C1D29; /* export */
   --gmh-color-secondary-fixed-dim: #B7C9D9; /* export */
   --gmh-color-on-secondary-fixed-variant: #384956; /* export */
-  --gmh-color-tertiary-fixed: #F6E1AB; /* tertiary T90 */
-  --gmh-color-on-tertiary-fixed: #241A00; /* tertiary T10 */
-  --gmh-color-tertiary-fixed-dim: #D9C591; /* tertiary T80 */
-  --gmh-color-on-tertiary-fixed-variant: #53451D; /* tertiary T30 */
+  --gmh-color-tertiary-fixed: #F8E0B0; /* tertiary T90 */
+  --gmh-color-on-tertiary-fixed: #251A00; /* tertiary T10 */
+  --gmh-color-tertiary-fixed-dim: #DBC496; /* tertiary T80 */
+  --gmh-color-on-tertiary-fixed-variant: #544521; /* tertiary T30 */
   --gmh-color-surface-dim: #101417; /* export */
   --gmh-color-surface-bright: #363A3E; /* export */
   --gmh-color-surface-container-lowest: #0B0F12; /* export */
@@ -290,13 +310,16 @@
   --gmh-color-on-warning: #3E2E00; /* warning T20 */
   --gmh-color-warning-container: #584408; /* warning T30 */
   --gmh-color-on-warning-container: #FFDF9E; /* warning T90 */
-  --gmh-color-info: #B4C5FF; /* info T80 */
-  --gmh-color-on-info: #002F64; /* info T20 */
-  --gmh-color-info-container: #27457D; /* info T30 */
-  --gmh-color-on-info-container: #DBE1FF; /* info T90 */
+  --gmh-color-info: #A9C8FF; /* info T80 */
+  --gmh-color-on-info: #00325A; /* info T20 */
+  --gmh-color-info-container: #04487F; /* info T30 */
+  --gmh-color-on-info-container: #D6E3FF; /* info T90 */
   --gmh-color-brand-band: #1B4B69; /* = primary-container */
   --gmh-color-on-brand-band: #CAE6FF; /* = on-primary-container */
-  --gmh-color-brand-band-accent: #D9C591; /* tertiary T80 */
+  --gmh-color-brand-band-accent: #D6BF91; /* gw buff */
   --gmh-color-brand-band-error: #FFB4AB; /* GW pin */
-  --gmh-color-navy: #033C5A; /* GW pin */
+  --gmh-color-navy: #033C5A; /* gw blue */
+  --gmh-color-navy-deep: #00223E; /* gw navy-yard */
+  --gmh-color-gold-rule: #D6BF91; /* = tertiary-container */
+  --gmh-color-mark-gold: #AA9868; /* GW pin */
 }

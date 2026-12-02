@@ -113,7 +113,7 @@
   /* A surface-coloured gap, then the gold ring. */
   box-shadow:
     0 0 0 0.3125rem var(--gmh-color-surface),
-    0 0 0 0.40625rem var(--gmh-color-tertiary-container);
+    0 0 0 0.40625rem var(--gmh-color-gold-rule);
   color: var(--gmh-color-on-brand-band);
   display: flex;
   flex-shrink: 0;
@@ -127,7 +127,7 @@
   z-index: 1;
 }
 /* The goal: gold, with the kit's soft halo. Navy ink on the gold fill
-   (on-tertiary-container), which is what #AA9868 is allowed to carry. */
+   (on-tertiary-container), which is what GW allows on Buff. */
 .innovation-detail-step:last-child .innovation-detail-step-number {
   background: var(--gmh-color-tertiary-container);
   box-shadow: 0 0 0 0.625rem
@@ -145,7 +145,7 @@
   .innovation-detail-step:not(:last-child)::after {
     background: radial-gradient(
         circle,
-        var(--gmh-color-tertiary-container) 1px,
+        var(--gmh-color-gold-rule) 1px,
         transparent 1.5px
       )
       0 50% / 10px 4px repeat-x;
@@ -196,7 +196,7 @@
   box-shadow:
     var(--gmh-elevation-level1),
     0 0 0 0.1875rem var(--gmh-color-surface),
-    0 0 0 0.3125rem var(--gmh-color-tertiary-container);
+    0 0 0 0.3125rem var(--gmh-color-gold-rule);
 }
 
 /* Each tile rises in as it scrolls into view, staggered along the path.

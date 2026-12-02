@@ -13,15 +13,16 @@
 // Standard contrast only: the `light` and `dark` schemes. The export's
 // medium/high-contrast schemes are ignored on purpose.
 //
-// The builder tone-maps its source colours — GW navy #033C5A comes back as a
-// #28638A primary and GW gold #AA9868 as an ochre tertiary. GMH Lab's brand is
+// The builder tone-maps its source colours — GW Blue #033C5A comes back as a
+// #28638A primary and GW Buff #D6BF91 as an ochre tertiary. GMH Lab's brand is
 // fixed, so this script keeps M3's structure but not that drift:
 //
 //   1. Primary- and tertiary-family roles keep the *tone* (CIELAB L*) the
 //      builder chose for them, but take the colour at that tone from the
 //      export's own `palettes.primary` / `palettes.tertiary`, which hold the
 //      source hues faithfully.
-//   2. BRAND_PINS then override a few roles with the exact GW values.
+//   2. BRAND_PINS then override a few roles with the exact GW values, named
+//      from GW (below) so each role's comment says which GW colour it is.
 //   3. Every other role (secondary, neutrals, error) is the scheme value as
 //      exported.
 //
@@ -35,7 +36,14 @@
 //     brand-band-error: a full-width
 //     navy band is `primary` in light, but M3's dark `primary` is a light blue
 //     meant for controls, so after dark the band is `primary-container`
-//     instead. navy: GW navy in both modes, for artwork that must not flip.
+//     instead. navy: GW Blue in both modes, for artwork that must not flip.
+//     navy-deep: GW Navy Yard. gold-rule: a gold hairline that still shows
+//     on paper. mark-gold: the logo's frozen gold.
+//
+// And GW's official palette itself, as reference swatches --gmh-ref-gw-*
+// (communications.gwu.edu/brand-guidelines/color-palette, read 2026-12-02).
+// Roles that are a GW colour alias these; the accents are art tones only,
+// never UI roles.
 //
 // Finally every content-on-container pairing is measured, and the script
 // refuses to write the file if one falls below its WCAG minimum.
@@ -45,21 +53,45 @@ import fs from "node:fs";
 const SOURCE = "material-theme.json";
 const OUT = "../src/color.css";
 
+/* GW's official palette, as published. Core: Blue and Buff. Controlled
+   spectrum: plus Potomac and Navy Yard (and white). The tints are GW's own
+   listed values — Potomac's are exact mixes with white, Buff's are a few
+   steps off one, so they are pinned rather than computed. Expressive accents
+   lead art, never UI chrome, and partner with Navy Yard. */
+const GW = {
+  blue: "#033C5A",
+  buff: "#D6BF91",
+  "buff-80": "#DAC8A3",
+  "buff-50": "#E8DDC6",
+  "buff-20": "#F6F1E8",
+  potomac: "#0075C8",
+  "potomac-80": "#3391D3",
+  "potomac-50": "#7FBAE3",
+  "potomac-20": "#CCE3F4",
+  "navy-yard": "#00223E",
+  "row-house": "#EF4343",
+  blossom: "#D1A0B9",
+  parchment: "#FFEFAE",
+  "blue-fog": "#52C9E8",
+  patina: "#ADCAB8",
+};
+
 const BRAND_PINS = {
   light: {
-    // GW navy, exactly. Tone ~24 rather than M3's 40 — darker, and AAA
+    // GW Blue, exactly. Tone ~24 rather than M3's 40 — darker, and AAA
     // with white text.
-    primary: "#033C5A",
-    surfaceTint: "#033C5A",
-    // GW gold as the gold fill (buttons, badges, rules), with GW's navy-ink
-    // label rather than M3's tertiary-10. #AA9868 is 2.7:1 on a light
-    // surface, so it is never `tertiary` itself — that role carries text.
-    tertiaryContainer: "#AA9868",
+    primary: "gw:blue",
+    surfaceTint: "gw:blue",
+    // GW Buff as the gold fill (buttons, badges, chips, grounds), with a
+    // navy-ink label — GW allows only Blue, Navy Yard or black on Buff. Buff
+    // is 1.7:1 on a light surface, so it is never text there (`tertiary`
+    // carries gold text) and a hairline on paper is `gold-rule`.
+    tertiaryContainer: "gw:buff",
     onTertiaryContainer: "palette:primary:10",
   },
   dark: {
-    // The gold fill stays GW gold after dark.
-    tertiaryContainer: "#AA9868",
+    // The gold fill stays GW Buff after dark.
+    tertiaryContainer: "gw:buff",
     onTertiaryContainer: "palette:primary:10",
   },
 };
@@ -69,24 +101,45 @@ const BRAND_PINS = {
 const CUSTOM = {
   success: "#14AE5C",
   warning: "#E8B931",
-  info: "#3F81EA",
+  // GW Potomac, the controlled spectrum's bright blue.
+  info: "gw:potomac",
+};
+
+/* Custom-colour roles pinned to an exact GW value. Potomac itself is 4.6:1
+   on the light surface and 4.8:1 under white text, so it is light `info`
+   as is. It fails on GW Blue (2.4:1): never Potomac on a brand band. */
+const CUSTOM_PINS = {
+  light: { info: "gw:potomac" },
+  dark: {},
 };
 
 /* GMH roles, as [light, dark] references to scheme roles. */
 const GMH_ROLES = {
   brandBand: ["primary", "primaryContainer"],
   onBrandBand: ["onPrimary", "onPrimaryContainer"],
-  // Gold for rules and display type ON a brand band: the tertiary palette at
-  // T80 in both modes (M3's dark tertiary), since the band is dark in both.
-  brandBandAccent: ["palette:tertiary:80", "palette:tertiary:80"],
+  // Gold for rules and display type ON a brand band: GW Buff in both modes
+  // (6.5:1 on GW Blue, 5.2:1 on the dark band), since the band is dark in
+  // both. GW lists Buff and its tints as readable on Navy Yard and Blue.
+  brandBandAccent: ["gw:buff", "gw:buff"],
   // Error text ON a brand band (form validation in the footer): M3's error
   // T80 — the export's dark `error` — in both modes, for the same reason as
   // the accent: light `error` is a dark red that vanishes on navy. A literal,
   // because the export ships no error palette.
   brandBandError: ["#FFB4AB", "#FFB4AB"],
-  // GW navy in both modes, for marks, duotones and fixed artwork that must
+  // GW Blue in both modes, for marks, duotones and fixed artwork that must
   // not flip with the scheme. Not a surface role: use brand-band for bands.
-  navy: ["#033C5A", "#033C5A"],
+  navy: ["gw:blue", "gw:blue"],
+  // GW Navy Yard in both modes: the deep end of the lit navy gradients, the
+  // utility bar, and the ground GW pairs the expressive accents with.
+  navyDeep: ["gw:navy-yard", "gw:navy-yard"],
+  // A gold hairline (link underlines, nav underlines, card and quote rules)
+  // that still shows on paper, where Buff is 1.7:1: tertiary T60, about the
+  // old #AA9868. After dark, Buff itself (10:1 on the dark surface).
+  goldRule: ["palette:tertiary:60", "tertiaryContainer"],
+  // The logo and crest's gold. The Center's lockup was drawn in the old GW
+  // gold, and stays in it until GW re-issues it in Buff: frozen artwork, not
+  // a UI colour. Point this at tertiaryContainer to move the marks to Buff.
+  markGold: ["#AA9868", "#AA9868"],
 };
 
 const FAMILY = (role) =>
@@ -192,9 +245,11 @@ function tonalPalette(seed) {
 }
 
 const palettes = { ...theme.palettes };
-for (const [name, seed] of Object.entries(CUSTOM)) palettes[name] = tonalPalette(seed);
+const gw = (value) => (value.startsWith("gw:") ? GW[value.slice(3)] : value);
+for (const [name, seed] of Object.entries(CUSTOM)) palettes[name] = tonalPalette(gw(seed));
 
 function resolve(value) {
+  if (value.startsWith("gw:")) return GW[value.slice(3)].toUpperCase();
   if (!value.startsWith("palette:")) return value.toUpperCase();
   const [, name, tone] = value.split(":");
   return paletteAt(palettes[name], Number(tone));
@@ -215,9 +270,10 @@ for (const [index, mode] of ["light", "dark"].entries()) {
       value = paletteAt(palettes[family], tone);
       note = `${family} T${tone}`;
     }
-    if (BRAND_PINS[mode][role]) {
-      value = resolve(BRAND_PINS[mode][role]);
-      note = "GW pin";
+    const pin = BRAND_PINS[mode][role];
+    if (pin) {
+      value = resolve(pin);
+      note = pin.startsWith("gw:") ? `gw ${pin.slice(3)}` : pin.startsWith("palette:") ? pin.split(":").slice(1).join(" T") : "GW pin";
     }
     schemes[mode][role] = value;
     provenance[mode][role] = note;
@@ -237,13 +293,25 @@ for (const [index, mode] of ["light", "dark"].entries()) {
       schemes[mode][role] = paletteAt(palettes[name], tone);
       provenance[mode][role] = `${name} T${tone}`;
     }
+    const pin = CUSTOM_PINS[mode][name];
+    if (pin) {
+      schemes[mode][name] = resolve(pin);
+      provenance[mode][name] = `gw ${pin.slice(3)}`;
+    }
   }
 
   for (const [role, refs] of Object.entries(GMH_ROLES)) {
     const ref = refs[index];
     const literal = ref.startsWith("#");
-    schemes[mode][role] = ref.startsWith("palette:") || literal ? resolve(ref) : schemes[mode][ref];
-    provenance[mode][role] = literal ? "GW pin" : ref.startsWith("palette:") ? ref.split(":").slice(1).join(" T") : `= ${kebab(ref)}`;
+    const fromGw = ref.startsWith("gw:");
+    schemes[mode][role] = ref.startsWith("palette:") || literal || fromGw ? resolve(ref) : schemes[mode][ref];
+    provenance[mode][role] = literal
+      ? "GW pin"
+      : fromGw
+        ? `gw ${ref.slice(3)}`
+        : ref.startsWith("palette:")
+          ? ref.split(":").slice(1).join(" T")
+          : `= ${kebab(ref)}`;
   }
 }
 
@@ -280,6 +348,9 @@ const PAIRS = [
   ["onBrandBand", "brandBand", 4.5],
   ["brandBandAccent", "brandBand", 4.5],
   ["brandBandError", "brandBand", 4.5],
+  ["onInfo", "info", 4.5],
+  // A rule is non-text: WCAG's 3:1 for a meaningful graphic.
+  ["goldRule", "surface", 3],
 ];
 
 let failed = 0;
@@ -307,6 +378,7 @@ lines.push(
   " * `pnpm --filter @gmhlab/tokens script:color`.",
   " *",
   " * Material Design 3's colour system under the --gmh- prefix:",
+  " *   --gmh-ref-gw-*       GW's official palette, as published.",
   " *   --gmh-ref-palette-*  tonal palettes (the export's, plus success,",
   " *                        warning and info generated from their seeds).",
   " *   --gmh-color-*        the standard-contrast light (:root) and dark",
@@ -316,6 +388,8 @@ lines.push(
   "",
   ":root {",
 );
+for (const [name, hex] of Object.entries(GW)) lines.push(`  --gmh-ref-gw-${name}: ${hex.toUpperCase()};`);
+lines.push("");
 for (const [name, palette] of Object.entries(palettes)) {
   for (const tone of TONES) lines.push(`  --gmh-ref-palette-${name}${tone}: ${palette[tone].toUpperCase()};`);
   lines.push("");

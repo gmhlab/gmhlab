@@ -12,7 +12,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Claude Code loads a nested `CLAUDE.md` when you work in its directory. Detail lives next to the code it describes:
 
-- **`packages/tokens/CLAUDE.md`** — the single `--gmh-*` token layer and its Material 3 naming rule, the generated `color.css` (never hand-edit it), what still holds from the GW re-skin, and the contrast traps (gold `#AA9868` is a fill, never text).
+- **`packages/tokens/CLAUDE.md`** — the single `--gmh-*` token layer and its Material 3 naming rule, the generated `color.css` (never hand-edit it), GW's official palette (`--gmh-ref-gw-*`), what still holds from the GW re-skin, and the contrast traps (GW Buff is a fill, never text on paper).
 - **`packages/ui/CLAUDE.md`** — the Tailwind bridge (`tailwind.css`), the two component styling systems and their silent selector traps, adding shadcn components, icons, the GMH logo and crest, the graphics kit, and `useMediaQuery`'s server snapshot.
 - **`packages/blocks/CLAUDE.md`** — the shape every record-driven page block shares (copy defaults, links, fail-soft references, faceting), and the project/innovation detail, contact, team and home pages.
 - **`apps/web/CLAUDE.md`** — Next.js 16 rules (via `AGENTS.md`) and the content-record conventions, above all `publications-data.ts`.
@@ -130,10 +130,12 @@ locked, so this is enforced by docs and review.
   `color-mix(in srgb, var(--gmh-color-navy) 9%, transparent)`. Neutral
   black/white alphas are fine, but prefer `--gmh-color-scrim` /
   `--gmh-color-shadow` mixes.
-- **The colour source is a Material Theme Builder export** seeded with GW navy
-  `#033C5A` and gold `#AA9868`, standard contrast only. The exact GW colours are
-  pinned inside the M3 roles (the builder's own tone mapping shifts navy to
-  `#28638A` and gold to an ochre). **Where M3 and old GW behaviour differ,
+- **The colour source is a Material Theme Builder export** seeded with GW Blue
+  `#033C5A` and GW Buff `#D6BF91` (2026-12-02; it was the old gold `#AA9868`,
+  which survives only in the logo as `mark-gold`), standard contrast only. The
+  exact GW colours are pinned inside the M3 roles (the builder's own tone
+  mapping shifts navy to `#28638A` and gold to an ochre), and GW's whole
+  official palette is published as `--gmh-ref-gw-*`. **Where M3 and old GW behaviour differ,
   prefer whichever looks better** — don't preserve old quirks for their own
   sake. Still to do (phase 3): components applying state layers themselves,
   M3 component shapes (pill buttons, 28px dialogs) and motion.

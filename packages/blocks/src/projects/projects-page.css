@@ -116,7 +116,7 @@
   --text-heading-color: currentColor;
   background: color-mix(in srgb, var(--gmh-color-tertiary-container) 24%, var(--gmh-color-surface));
   box-shadow:
-    inset 0 3px 0 var(--gmh-color-tertiary-container),
+    inset 0 3px 0 var(--gmh-color-gold-rule),
     inset 0 0 0 var(--gmh-stroke-border)
       color-mix(in srgb, var(--gmh-color-tertiary-container) 60%, var(--gmh-color-surface));
   color: var(--gmh-color-primary);

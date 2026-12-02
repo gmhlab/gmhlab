@@ -48,7 +48,7 @@
 
   /* A gold rule down the leading edge: this is the panel to read first. */
   &::before {
-    background: var(--gmh-color-tertiary-container);
+    background: var(--gmh-color-gold-rule);
     content: "";
     inset: 0 auto 0 0;
     position: absolute;
@@ -140,7 +140,7 @@
     border-color: var(--gmh-color-outline-variant);
   }
   &:focus-visible {
-    outline: 3px solid var(--gmh-color-tertiary-container);
+    outline: 3px solid var(--global-focus-ring-color);
     outline-offset: 2px;
   }
   .icon {
@@ -311,7 +311,7 @@
 
     /* A short gold rule, the kit's accent, in place of a bullet. */
     &::before {
-      background: var(--gmh-color-tertiary-container);
+      background: var(--gmh-color-gold-rule);
       content: "";
       height: 2px;
       left: 0;
@@ -382,7 +382,7 @@
     );
   }
   &:focus-visible {
-    outline: 3px solid var(--gmh-color-tertiary-container);
+    outline: 3px solid var(--global-focus-ring-color);
     outline-offset: 2px;
   }
   .icon {

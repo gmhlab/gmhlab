@@ -88,7 +88,7 @@
 }
 
 .utility-bar {
-  background: var(--gmh-ref-palette-primary15);
+  background: var(--gmh-color-navy-deep);
   color: var(--gmh-color-brand-band-accent);
   font: var(--gmh-typescale-body-medium);
   font-size: var(--gmh-typescale-label-medium-size);
@@ -178,7 +178,7 @@
     position: relative;
 
     &::after {
-      background: var(--gmh-color-tertiary-container);
+      background: var(--gmh-color-gold-rule);
       bottom: 0.15rem;
       content: "";
       height: 2px;

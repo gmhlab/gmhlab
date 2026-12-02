@@ -24,8 +24,22 @@ alias layer for old names.** The rule is mechanical: M3's `--md-sys-X` is
   `brand-band` / `on-brand-band` (the full-width navy band: `primary` in light,
   `primary-container` after dark, because M3's dark `primary` is a light blue
   for controls), `brand-band-accent` (gold for text and rules on the band,
-  tertiary T80), `navy` (GW navy in both modes — marks, duotones, fixed artwork;
-  not a surface). Typefaces `--gmh-ref-typeface-{brand,plain,mono}` with
+  GW Buff), `navy` (GW Blue in both modes — marks, duotones, fixed artwork;
+  not a surface), `navy-deep` (GW Navy Yard in both modes — lit gradients,
+  the utility bar), `gold-rule` (a gold hairline that shows on paper:
+  tertiary T60 in light, 3.0:1; Buff after dark) and `mark-gold` (`#AA9868`,
+  the logo and crest only — frozen until GW re-issues the lockup in Buff;
+  point it at `tertiaryContainer` in `GMH_ROLES` to move the marks).
+- **GW's official palette** (communications.gwu.edu/brand-guidelines/color-palette,
+  reconciled 2026-12-02) is `--gmh-ref-gw-*`: core Blue and Buff, Potomac and
+  Navy Yard, their listed tints (`buff-80/50/20`, `potomac-80/50/20`), and the
+  five expressive accents (Row House, Blossom, Parchment, Blue Fog, Patina).
+  Roles that are a GW colour say `gw <name>` in `color.css`. The accents are
+  art tones only (lead an art piece, partnered with Navy Yard), never UI
+  roles. GW's guidance, weighed rather than obeyed: Blue and Buff are the
+  core, Potomac and Navy Yard support, white is a brand colour, Buff takes
+  only Blue/Navy Yard/black text, Potomac only white (and never sits on GW
+  Blue, 2.4:1). Typefaces `--gmh-ref-typeface-{brand,plain,mono}` with
   web-font hooks `--gmh-ref-typeface-{brand,plain}-web`; weight `semibold`
   (600) alongside M3's 400/500/700.
 - **Not in M3**: `--gmh-space-N` (= Tailwind's `N/100` step), `--gmh-stroke-{border,focus-ring}`,
@@ -61,10 +75,11 @@ Roboto-tuned). The medium weight (500) is real: both apps load Nunito Sans
 
 `pnpm --filter @gmhlab/tokens script:color` runs `scripts/color.mjs` over
 `scripts/material-theme.json` (a committed copy of the builder export;
-`.files/` is gitignored). **Never hand-edit `color.css`.** Primary/tertiary
+the full export, with its unused medium/high-contrast CSS, is kept in the
+gitignored `.files/material-theme-2026-12-02/`). **Never hand-edit `color.css`.** Primary/tertiary
 roles keep the builder's *tone* but take the colour from the export's own
 palettes (which hold the true GW hues), then `BRAND_PINS` apply: light
-`primary` = `#033C5A`, `tertiary-container` = `#AA9868` with navy-ink
+`primary` = GW Blue `#033C5A`, `tertiary-container` = GW Buff `#D6BF91` with navy-ink
 `on-tertiary-container` in both modes. Custom colours (`CUSTOM`) get a tonal
 palette from their seed at a capped chroma (`CUSTOM_CHROMA`, 36 Lab — uncapped
 seeds make neon containers) and the tones the export uses for `error`. GMH
@@ -77,7 +92,7 @@ re-run. `system.css` is hand-maintained (M3 spec values).
 
 - Headings are Baskerville regular (display/headline roles use the brand
   face); family stacks put the macOS faces first with a web fallback reachable
-  through the `-web` hooks. `apps/web` fills them from `next/font`;
+  through the `-web` hooks. `apps/web` fills them from `next/font/local` (Google's latin files, self-hosted in `src/app/fonts/` since 2026-12-02, because `next/font/google` under Turbopack broke on Google's new font URLs);
   `apps/docs` loads the literal families from Google Fonts.
 - **Heading colour** is navy via `--text-heading-color` (`--gmh-color-primary`,
   set in `globals.css`, consumed by the Text title/heading classes). **Any
@@ -100,8 +115,10 @@ Muted text is `on-surface-variant` (8.9:1 on the light surface). `outline`
 (~4.2:1) is an outline role, not body text. Blocks CSS comments that cite
 `#757575`, `#d9d9d9`, `#b3b3b3` or stone steps describe pre-M3 values.
 
-Gold is the one live trap: `#AA9868` (`tertiary-container`) is ~2.7:1 on a
-light surface — fills, rules and solid buttons only; gold text is `tertiary`,
-and gold on a brand band is `brand-band-accent`. Light mode is still where
+Gold is the one live trap: GW Buff (`tertiary-container`) is 1.7:1 on a
+light surface — fills, grounds and solid buttons only (navy text on it, 9.5:1);
+gold text is `tertiary`, a gold hairline on paper is `gold-rule`, and gold on
+a brand band is `brand-band-accent` (Buff, 6.5:1 on GW Blue). Potomac
+(`info`) is the other: fine on white (4.6:1), never on GW Blue. Light mode is still where
 contrast breaks; never verify in dark alone. Measure rather than eyeball,
 converting `lab()`/`oklch()` through a canvas 2d `fillStyle` first.

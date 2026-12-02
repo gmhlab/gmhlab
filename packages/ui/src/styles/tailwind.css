@@ -146,6 +146,8 @@
     --color-brand-band-accent:          var(--gmh-color-brand-band-accent);
     --color-brand-band-error:           var(--gmh-color-brand-band-error);
     --color-navy:                       var(--gmh-color-navy);
+    --color-navy-deep:                  var(--gmh-color-navy-deep);
+    --color-gold-rule:                  var(--gmh-color-gold-rule);
 
     /* The shadcn radius ramp IS the M3 corner scale, step for step:
        rounded-sm 4 / md 8 / lg 12 / xl 16 / 2xl 28 / 3xl 32 / 4xl 48px.
@@ -195,7 +197,7 @@
     --border: var(--gmh-color-outline-variant);
     --input: var(--gmh-color-outline);
     /* Gold focus ring, at the text-capable gold (tertiary, 6.1:1 light) — the
-       #AA9868 fill is only ~2.6:1 on a light surface, under the 3:1 a focus
+       GW Buff fill is only 1.7:1 on a light surface, under the 3:1 a focus
        indicator needs. */
     --ring: var(--gmh-color-tertiary);
 

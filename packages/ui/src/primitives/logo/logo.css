@@ -49,10 +49,10 @@
 .logo-gmh > svg {
   --logo-gmh-height: var(--gmh-icon-size-extra-large);
   /* Two colour roles, one per colourway difference in the source art: ink is
-     navy on paper and white reversed; gold is the same in both. Gold is a
-     fill here (two of the four figures), which is what #AA9868 is for. */
+     navy on paper and white reversed; gold is the same in both: `mark-gold`, the old GW gold #AA9868 the
+     lockup was drawn in, frozen until GW re-issues it in Buff. */
   --logo-mark-ink: var(--gmh-color-primary);
-  --logo-mark-gold: var(--gmh-color-tertiary-container);
+  --logo-mark-gold: var(--gmh-color-mark-gold);
   display: block;
   height: var(--logo-gmh-height);
   /* The mark's native aspect: 1144.11 / 945. */
@@ -71,7 +71,7 @@
    heads touch the viewBox's top edge. */
 .gmh-mark {
   --logo-mark-ink: var(--gmh-color-primary);
-  --logo-mark-gold: var(--gmh-color-tertiary-container);
+  --logo-mark-gold: var(--gmh-color-mark-gold);
   display: block;
   height: auto;
   overflow: visible;
@@ -93,9 +93,9 @@
   /* Three colour roles, one per colourway difference in the source art:
      ink is navy on paper and white after dark; gold and the navy globe
      detail are the same in both. Gold here is a fill (the figures and
-     rules), which is the one thing #AA9868 is allowed to be. */
+     rules), in `mark-gold` like the mark's. */
   --logo-crest-ink: var(--gmh-color-primary);
-  --logo-crest-gold: var(--gmh-color-tertiary-container);
+  --logo-crest-gold: var(--gmh-color-mark-gold);
   --logo-crest-detail: var(--gmh-color-navy);
   display: block;
   height: var(--logo-gmh-crest-height);

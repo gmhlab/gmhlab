@@ -139,7 +139,7 @@
 }
 
 .contact-topic-option input:focus-visible + .contact-topic-chip {
-  outline: 3px solid var(--gmh-color-tertiary-container);
+  outline: 3px solid var(--global-focus-ring-color);
   outline-offset: 2px;
 }
 

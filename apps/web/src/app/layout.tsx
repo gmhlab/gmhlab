@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Libre_Baskerville, Nunito_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { DataProviders } from "../components/data-providers";
 import { ThemeProvider } from "../components/theme-provider";
@@ -21,19 +21,28 @@ export const metadata: Metadata = {
    fonts and win on a Mac; everyone else gets these, self-hosted by next/font.
    The `variable`s feed the optional hooks in @gmhlab/tokens' typeface stacks
    (--gmh-ref-typeface-{brand,plain}-web), which is how a hashed next/font
-   family name reaches a token without the token knowing about Next. */
-const serif = Libre_Baskerville({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  style: ["normal", "italic"],
+   family name reaches a token without the token knowing about Next.
+
+   The files are in ./fonts (Google Fonts' latin subsets, variable, OFL — the
+   licences sit beside them), not fetched by next/font/google: since
+   2026-12-02 Google can answer with /l/font?kit=…&skey=… URLs, and
+   Turbopack's Google font loader (Next 16.3) fails the build on a query with
+   more than one entry. Local files also take the network out of the build. */
+const libreBaskerville = localFont({
+  src: [
+    { path: "./fonts/libre-baskerville-latin.woff2", weight: "400 700", style: "normal" },
+    { path: "./fonts/libre-baskerville-italic-latin.woff2", weight: "400 700", style: "italic" },
+  ],
   variable: "--gmh-ref-typeface-brand-web",
   display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
-const sans = Nunito_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const nunitoSans = localFont({
+  src: "./fonts/nunito-sans-latin.woff2",
+  weight: "400 700",
   variable: "--gmh-ref-typeface-plain-web",
   display: "swap",
+  adjustFontFallback: "Arial",
 });
 
 // Applies the stored theme class before first paint so there is no flash.
@@ -43,7 +52,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${serif.variable} ${sans.variable}`}
+      className={`${libreBaskerville.variable} ${nunitoSans.variable}`}
       suppressHydrationWarning
     >
       <head>

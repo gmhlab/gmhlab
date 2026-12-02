@@ -78,10 +78,10 @@ function useCopy() {
 type Swatch = { token: string; name: string; role: string; ink: string };
 
 const CORE: Swatch[] = [
-  { token: "--gmh-color-navy", name: "GW Navy", role: "The brand. Bands, the sidebar, headings on paper.", ink: "--gmh-color-on-brand-band" },
-  { token: "--gmh-color-tertiary-container", name: "GW Gold", role: "A fill and an accent — never text on paper.", ink: "--gmh-color-on-tertiary-container" },
-  { token: "--gmh-color-brand-band-accent", name: "Light gold", role: "Gold text and rules, on navy only.", ink: "--gmh-color-navy" },
-  { token: "--gmh-color-surface", name: "Paper", role: "The page.", ink: "--gmh-color-on-surface" },
+  { token: "--gmh-color-navy", name: "GW Blue", role: "The brand. Bands, the sidebar, headings on paper.", ink: "--gmh-ref-palette-primary100" },
+  { token: "--gmh-color-tertiary-container", name: "GW Buff", role: "Fills, grounds and gold on navy — never text on paper.", ink: "--gmh-color-on-tertiary-container" },
+  { token: "--gmh-ref-gw-potomac", name: "Potomac", role: "The bright blue. Info, on white or light grounds only.", ink: "--gmh-ref-palette-primary100" },
+  { token: "--gmh-color-navy-deep", name: "Navy Yard", role: "The deep end of every lit gradient; the ground for accents.", ink: "--gmh-ref-gw-buff" },
 ];
 
 const ROLES: Swatch[] = [
@@ -100,22 +100,22 @@ const CHECKABLE = [...CORE, ...ROLES, { token: "--gmh-color-on-surface", name: "
 const RULES = [
   {
     good: true,
-    title: "Gold as a fill",
-    body: "Buttons, chips, rules and graphic accents in GW gold, with navy on top.",
+    title: "Buff as a fill",
+    body: "Buttons, chips, grounds and graphic accents in GW Buff, with navy on top.",
     sample: (
       <span className="rounded-full bg-tertiary-container px-4 py-2 text-sm font-bold text-on-tertiary-container">Register</span>
     ),
   },
   {
     good: false,
-    title: "Gold text on paper",
-    body: "GW gold on white is about 2.7:1 — below the 4.5:1 body text needs.",
+    title: "Buff text on paper",
+    body: "GW Buff on white is 1.7:1 — far below the 4.5:1 body text needs.",
     sample: <span className="text-lg font-semibold" style={{ color: "var(--gmh-color-tertiary-container)" }}>Read our report</span>,
   },
   {
     good: true,
-    title: "Light gold on navy",
-    body: "On navy, the light gold reads clearly for eyebrows and highlights.",
+    title: "Buff on navy",
+    body: "On navy, Buff reads clearly (6.5:1) for eyebrows and highlights.",
     sample: (
       <span className="rounded-xl bg-brand-band px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-brand-band-accent">Our work</span>
     ),
@@ -204,7 +204,7 @@ export function BrandStudio({
       </section>
 
       <section>
-        <SectionTitle title="Gold, the rules" description="GW gold is #AA9868 — beautiful, and too light to be text on paper." />
+        <SectionTitle title="Gold, the rules" description="GW Buff is #D6BF91 — beautiful, and far too light to be text on paper." />
         <Stagger className="grid gap-5 md:grid-cols-2">
           {RULES.map((r) => (
             <Item key={r.title}>

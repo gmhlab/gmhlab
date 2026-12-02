@@ -13,8 +13,8 @@ const buttonVariants = cva(
         // them back down. Lift is off under reduced motion.
         default:
           "bg-primary text-primary-foreground hover:bg-primary/88 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0",
-        // The secondary brand colour (GW gold, M3 tertiary-container). Navy
-        // text, not white: white on #aa9868 is 2.8:1, navy is 5.8:1. Hover is
+        // The secondary brand colour (GW Buff, M3 tertiary-container). Navy
+        // text, not white: white on Buff is 1.8:1, navy is 9.5:1. Hover is
         // the M3 state layer: the label colour over the fill at 8%.
         accent:
           "bg-tertiary-container text-on-tertiary-container hover:bg-[color-mix(in_srgb,var(--gmh-color-tertiary-container),var(--gmh-color-on-tertiary-container)_8%)] hover:-translate-y-0.5 motion-reduce:hover:translate-y-0",

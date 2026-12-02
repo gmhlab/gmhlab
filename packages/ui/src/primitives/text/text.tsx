@@ -290,9 +290,9 @@ export type TextEyebrowProps = RACTextProps & {
 };
 /**
  * The small-caps kicker that sits above a heading ("What we work on"). Gold,
- * tracked out, uppercase. The colour is text-accent-default (gold-700), not the
- * #aa9868 brand gold, which is only 2.7:1 at this size; the rule after it IS
- * the brand gold, since a rule is not text.
+ * tracked out, uppercase. The colour is `tertiary`, not the GW Buff fill,
+ * which is only 1.7:1 at this size; the rule after it is `gold-rule`, since
+ * a rule is not text.
  */
 export function TextEyebrow({
   className,

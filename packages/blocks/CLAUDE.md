@@ -251,10 +251,10 @@ on every `Section variant="brand"`.
 The workspace's look, pulled out of `dashboard/` so the public pages share
 it rather than copy it. **One definition, two users**: the dashboard and every
 public page block. Every class is `lit-`; its tokens are `--lit-*` on `:root`
-(`--lit-navy`, `--lit-navy-deep`, `--lit-gold`, `--lit-gold-light`,
+(`--lit-navy`, `--lit-navy-deep`, `--lit-gold`, `--lit-gold-light`, `--lit-gold-pale`,
 `--lit-sky`, `--lit-on-navy`, `--lit-radius`, `--lit-ease`, `--lit-grain`).
 **Each is an existing token, never a computed value** (2026-11-19), so the
-Figma files bind the same variables: `--lit-navy-deep` is palette primary15,
+Figma files bind the same variables: `--lit-navy-deep` is `navy-deep` (GW Navy Yard), `--lit-gold-pale` (the light end of every gold gradient, since gold and gold-light are both Buff) GW Buff 50%,
 `--lit-on-navy` palette primary100, `--lit-ease` emphasized-decelerate. Only
 the grain, a texture, has no token. Lit navy is the GW pin in **both modes**,
 so `--lit-on-navy` is white in both, never dark mode's pale-blue on-brand

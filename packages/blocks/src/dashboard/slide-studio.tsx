@@ -94,7 +94,7 @@ export function SlidePreview({ slide, deck, index }: { slide: DeckSlide; deck: D
       )}
       style={
         gold
-          ? { background: "linear-gradient(150deg, var(--lit-gold-light), var(--lit-gold))", color: "var(--lit-navy)" }
+          ? { background: "linear-gradient(150deg, var(--lit-gold-pale), var(--lit-gold))", color: "var(--lit-navy)" }
           : !navy
             ? { background: "white", color: "var(--gmh-color-navy)" }
             : undefined

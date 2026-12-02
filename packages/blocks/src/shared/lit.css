@@ -15,14 +15,18 @@
    variables (only the grain, a texture, has no token). Lit navy is the GW pin
    in both modes (not dark mode's lighter brand band), so its ink is white in
    both modes: palette primary100, never dark mode's pale-blue on-brand role.
-   The deep end of the navy gradient is palette primary15, the home closing
-   band's navy. Defined on the root so a lit surface works anywhere — inside
+   The deep end of the navy gradient is GW Navy Yard (`navy-deep`), the
+   ground GW pairs with its expressive accents. Defined on the root so a lit surface works anywhere — inside
    the workspace shell or on a public page. */
 :root {
   --lit-navy: var(--gmh-color-navy);
-  --lit-navy-deep: var(--gmh-ref-palette-primary15);
+  --lit-navy-deep: var(--gmh-color-navy-deep);
   --lit-gold: var(--gmh-color-tertiary-container);
   --lit-gold-light: var(--gmh-color-brand-band-accent);
+  /* The light end of every gold gradient: GW Buff 50%. Since the gold moved
+     to Buff, gold-light (Buff on navy) and gold are the same colour, so a
+     gradient between them would be flat. */
+  --lit-gold-pale: var(--gmh-ref-gw-buff-50);
   --lit-sky: var(--gmh-color-inverse-primary);
   --lit-on-navy: var(--gmh-ref-palette-primary100);
   --lit-radius: var(--gmh-shape-corner-extra-large, 28px);
@@ -202,7 +206,7 @@
 .lit-art[data-tone="gold"] {
   background:
     radial-gradient(110% 90% at 15% 90%, color-mix(in srgb, var(--lit-navy) 30%, transparent), transparent 60%),
-    linear-gradient(150deg, var(--lit-gold-light), var(--lit-gold));
+    linear-gradient(150deg, var(--lit-gold-pale), var(--lit-gold));
 }
 .lit-art[data-tone="sky"] {
   background:
@@ -260,7 +264,7 @@
 /* Gold gradient text on navy only (light gold on navy passes contrast;
    never on paper — see the gold contrast rule). */
 .lit-gold-text {
-  background: linear-gradient(90deg, var(--lit-gold-light), color-mix(in srgb, var(--lit-gold-light) 60%, white));
+  background: linear-gradient(90deg, var(--lit-gold), var(--lit-gold-pale));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -410,7 +414,7 @@
   --graphic-ground: var(--lit-navy);
 }
 .lit-art[data-tone="gold"] .lit-lesson-path.graphic {
-  --graphic-ground: color-mix(in srgb, var(--lit-gold-light) 55%, var(--lit-gold));
+  --graphic-ground: color-mix(in srgb, var(--lit-gold-pale) 55%, var(--lit-gold));
 }
 .lit-art[data-tone="sky"] .lit-lesson-path.graphic {
   --graphic-ground: var(--gmh-color-primary-fixed-dim);

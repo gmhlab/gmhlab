@@ -45,12 +45,15 @@ prefix: M3's `--md-sys-X` is `--gmh-X` here and `--md-ref-X` is
 | Elevation, state, motion | `--gmh-elevation-level0…5`, `--gmh-state-*`, `--gmh-motion-*` |
 | Not in M3 | `--gmh-space-*`, `--gmh-stroke-*`, `--gmh-icon-size-*`, `--gmh-responsive-*` |
 
-Colour is GMH Lab's: GW navy `#033C5A` is the light-mode `primary`, GW gold
-`#AA9868` is `tertiary-container` (a fill — gold *text* is `tertiary`). On top
-of M3's roles there are `success`, `warning` and `info` (custom colours in M3's
-four-role shape) and four GMH roles: `brand-band`, `on-brand-band`,
-`brand-band-accent` (the full-width navy band) and `navy` (GW navy that never
-flips).
+Colour is GMH Lab's, on GW's official palette (published as
+`--gmh-ref-gw-*`): GW Blue `#033C5A` is the light-mode `primary`, GW Buff
+`#D6BF91` is `tertiary-container` (a fill — gold *text* is `tertiary`, a gold
+hairline on paper is `gold-rule`). On top of M3's roles there are `success`,
+`warning` and `info` (custom colours in M3's four-role shape; `info` is GW
+Potomac) and the GMH roles: `brand-band`, `on-brand-band`, `brand-band-accent`
+(the full-width navy band), `brand-band-error`, `navy` (GW Blue that never
+flips), `navy-deep` (GW Navy Yard), `gold-rule`, and `mark-gold` (the logo's
+frozen `#AA9868`).
 
 `src/color.css` is generated — run `pnpm --filter @gmhlab/tokens script:color`.
 The script measures every content-on-container pairing and refuses to write a

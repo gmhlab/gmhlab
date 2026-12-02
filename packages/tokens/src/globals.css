@@ -7,7 +7,7 @@
 :root {
   --global-focus-ring-size: var(--gmh-stroke-focus-ring);
   /* Gold, at the text-capable M3 tertiary (6.1:1 light, 10.9:1 dark) — the
-     #AA9868 fill would miss the 3:1 non-text bar. Flips with the scheme. */
+     GW Buff fill would miss the 3:1 non-text bar. Flips with the scheme. */
   --global-focus-ring-color: var(--gmh-color-tertiary);
   --global-line-height-paragraph: 1.4;
   --global-stack-top: 999;
