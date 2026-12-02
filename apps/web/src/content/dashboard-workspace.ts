@@ -50,6 +50,10 @@ const ROOM_DRIVE: Record<string, { folder: string; summary: string }> = {
   reshape: { folder: folder("1J1CgtiU-jHISY8V60VwvisvQk-D7QAtO"), summary: doc("1WXn0VBFaiDH0r1621TGrIpIg1865LkosrAPn6eKYxJA") },
   restore: { folder: folder("1atmFbjNRBfPjjvfDXnwjIp8A7WuOHDlA"), summary: doc("16KScVdXn8pqMxkaTQf_4fyBalH0mbI3ah02TL6ZwE88") },
   standstrong: { folder: folder("1oEKuqsuYuYD6gO4lQr-AyEyyjhF36YQZ"), summary: doc("16BmwRlU5kt--0jGw28b4hHAsuuaoExRf8Lwy36drXng") },
+  idea: { folder: folder("1T-jks5uNvaIkTLm77lHgHHk4Q3TyKgNg"), summary: doc("1iXq9BRAFpdHTa1MK2_LDUlIsWEOjYdXQzpHl3HtO7PI") },
+  "equip-su": { folder: folder("1IL4YXbVP67LnFuj_kqgrJzYUzxtBkuLe"), summary: doc("1RbsnwnjaC4uvWks1RGtc9P8EKOU7PHym0yaHIStgIgc") },
+  hope: { folder: folder("1eLCaagWqcLayoIgUhJB4qG5FzqMhkCIs"), summary: doc("1C1YqHrfHkGV2N6_SpzSCTZEs8s8vs0srbxNXzaHg4bU") },
+  "scape-u": { folder: folder("1DXIy7FPGFVA4rgh7ojARbY2LO7mMc4yn"), summary: doc("1WhpQkGGZp7kPJ2OvanLEdWCTQrxDeDCSCfDE9ic6V4Y") },
 };
 
 export const PROJECT_ROOMS: ProjectRoom[] = PROJECTS.map((project, i) => ({

@@ -6,6 +6,7 @@ import {
   GmhCrestLogo,
   Header,
   UtilityBar,
+  externalLinkProps,
 } from "@gmhlab/ui";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -71,9 +72,9 @@ export function SiteUtilityBar() {
       start="The George Washington University · School of Medicine and Health Sciences"
       end={
         <>
-          <a href="https://smhs.gwu.edu/">GW SMHS</a>
+          <a href="https://smhs.gwu.edu/" {...externalLinkProps("https://smhs.gwu.edu/")}>GW SMHS</a>
           {" · "}
-          <a href="https://www.gwu.edu/">GW</a>
+          <a href="https://www.gwu.edu/" {...externalLinkProps("https://www.gwu.edu/")}>GW</a>
         </>
       }
     />

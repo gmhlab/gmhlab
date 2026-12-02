@@ -1,4 +1,5 @@
 import {
+  externalLinkProps,
   CareRings,
   IconArrowRight,
   ResearchGlyph,
@@ -253,7 +254,9 @@ export function ContactPage({
                   {careNotice.resources.map((resource, i) => (
                     <span key={resource.href}>
                       {i > 0 ? " · " : null}
-                      <a href={resource.href}>{resource.label}</a>
+                      <a href={resource.href} {...externalLinkProps(resource.href)}>
+                        {resource.label}
+                      </a>
                     </span>
                   ))}
                 </p>
@@ -351,7 +354,9 @@ function TopicCard({
         <ul className="contact-route-links">
           {topic.links.map((link) => (
             <li key={link.href}>
-              <a href={link.href}>{link.label}</a>
+              <a href={link.href} {...externalLinkProps(link.href)}>
+                {link.label}
+              </a>
             </li>
           ))}
         </ul>

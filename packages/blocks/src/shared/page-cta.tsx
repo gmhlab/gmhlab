@@ -1,4 +1,5 @@
 import {
+  externalLinkProps,
   Button,
   FigureBand,
   Flex,
@@ -40,7 +41,7 @@ export function PageActions({
               lit ? (primary ? "lit-cta-button lit-shine" : "page-cta-glass") : undefined
             }
             nativeButton={false}
-            render={<a href={action.href} />}
+            render={<a href={action.href} {...externalLinkProps(action.href)} />}
           >
             {action.label}
           </Button>

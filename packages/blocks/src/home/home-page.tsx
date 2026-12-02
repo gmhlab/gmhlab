@@ -1,4 +1,5 @@
 import {
+  externalLinkProps,
   Button,
   CareRings,
   ContourGlobe,
@@ -150,6 +151,7 @@ export function HomePage({ content }: { content: HomeContent }) {
                 <a
                   key={item.heading}
                   href={item.href}
+                  {...externalLinkProps(item.href)}
                   className="home-focus-link group lit-reveal"
                   style={{ "--lit-i": i } as CSSProperties}
                 >
@@ -466,7 +468,7 @@ function ArrowButton({
       ]
         .filter(Boolean)
         .join(" ")}
-      render={<a href={link.href} />}
+      render={<a href={link.href} {...externalLinkProps(link.href)} />}
     >
       {link.label}
       {arrow && <Arrow />}

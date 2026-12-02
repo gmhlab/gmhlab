@@ -1,5 +1,6 @@
 import { type ContactInquiry, isEmailAddress } from "@gmhlab/core";
 import {
+  externalLinkProps,
   Button,
   IconArrowRight,
   Input,
@@ -240,7 +241,7 @@ export function ContactForm({
               <ul>
                 {sentTopic.links.map((link) => (
                   <li key={link.href}>
-                    <a href={link.href}>
+                    <a href={link.href} {...externalLinkProps(link.href)}>
                       {link.label}
                       <IconArrowRight />
                     </a>

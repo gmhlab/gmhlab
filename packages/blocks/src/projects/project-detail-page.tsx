@@ -1,6 +1,7 @@
 import {
   Badge,
   Card,
+  externalLinkProps,
   CardGrid,
   ContourGlobe,
   Flex,
@@ -616,7 +617,11 @@ function FindingCard({
       {source ? (
         <p className="pd-finding-source">
           {source.doi ? (
-            <a className="pd-finding-source-link" href={source.doi}>
+            <a
+              className="pd-finding-source-link"
+              href={source.doi}
+              {...externalLinkProps(source.doi)}
+            >
               <em>{source.journal}</em>, {source.year}
             </a>
           ) : (

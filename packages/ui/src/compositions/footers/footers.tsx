@@ -1,3 +1,4 @@
+import { externalLinkProps } from "../../lib/utils";
 import clsx from "clsx";
 import { useMediaQuery } from "../../hooks";
 import {
@@ -146,7 +147,7 @@ export function SocialButtons({ links }: { links: SocialLink[] }) {
           nativeButton={false}
           aria-label={SOCIAL_NETWORKS[network].label}
           className="rounded-full hover:[--icon-color:var(--gmh-color-on-surface)]"
-          render={<a href={href} />}
+          render={<a href={href} {...externalLinkProps(href)} />}
         >
           {SOCIAL_NETWORKS[network].icon}
         </Button>

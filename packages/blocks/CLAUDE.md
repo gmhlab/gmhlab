@@ -30,6 +30,15 @@ adding a fourth:
 - **Links are prop-driven, not hardcoded** — `ProjectsPage` takes a `basePath`
   so the block travels with whatever site mounts it. If you move a route in
   `apps/web`, update the `basePath` passed at the call site.
+- **Off-site links open in a new tab; nothing bounces a reader off the site**
+  (the user's rule, 2026-12-02). Publication DOIs above all, but also registries,
+  funders, partners and CTAs pointing elsewhere. ui's `TextLink` does this
+  itself for any absolute `http(s)` href. A raw `<a>` (or a `render={<a …/>}`
+  button) must spread ui's `externalLinkProps(href)`, which gives `target="_blank"`
+  and `rel="noopener noreferrer"` for external URLs and nothing for internal
+  paths. Never write a bare `<a href={x.doi}>`. Check a page by grepping its
+  HTML for `href="http` anchors without `_blank`. Internal links (`/projects/…`,
+  `?topic=…`, `#…`) navigate in place as usual.
 - **Copy defaults to the GW Center's, and is always overridable.** This is a
   deliberate attribution choice (2026-10-18): other teams adopt these blocks,
   and they should see whose work they are building on. Structural labels

@@ -1,6 +1,7 @@
 import { clsx } from "clsx";
 import { useMediaQuery } from "../../hooks";
 import { Flex } from "../../layouts";
+import { externalLinkProps } from "../../lib/utils";
 import { ComponentPropsWithoutRef, ReactNode } from "react";
 import {
   Text as RACText,
@@ -130,9 +131,22 @@ export function TextEmphasis({
   );
 }
 export type TextLinkProps = { href: string } & ComponentPropsWithoutRef<"a">;
-export function TextLink({ className, ...props }: TextLinkProps) {
+/**
+ * An inline link. Off-site URLs (absolute http/https: DOIs, partner sites,
+ * registries) open in a new tab with `rel="noopener noreferrer"`, so readers
+ * are never sent away from the site; internal paths navigate as usual. Pass
+ * `target` to override.
+ */
+export function TextLink({ className, href, ...props }: TextLinkProps) {
   const classNames = clsx(className, "text-body-link");
-  return <a className={classNames} {...props} />;
+  return (
+    <a
+      className={classNames}
+      href={href}
+      {...externalLinkProps(href)}
+      {...props}
+    />
+  );
 }
 export type TextCodeProps = RACTextProps;
 export function TextCode({ className, ...props }: TextCodeProps) {
