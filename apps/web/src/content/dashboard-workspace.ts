@@ -21,6 +21,10 @@ import { PROJECTS } from "./projects-data";
  *   not linked yet". Opening a link needs access to the shared drive.
  *   Summaries open as a read-only preview; who may edit is still the
  *   drive's sharing, not this link.
+ *   `protocol` is a "Study Protocol" document in the folder. RESHAPE's
+ *   (2026-12-02) is a **demo**: a marked placeholder built from the Project
+ *   Summary, not the approved protocol; replace its ID when the real one is
+ *   uploaded.
  * - **The handbook is a placeholder outline** written for the 2026-10-31
  *   dashboard build. It states no actual lab policy; the lab manager must
  *   replace it before staff rely on it. The page says so.
@@ -41,13 +45,13 @@ const folder = (id: string) => `https://drive.google.com/drive/folders/${id}`;
 /** Read-only preview: no editing toolbar, even for people who can edit the file. */
 const doc = (id: string) => `https://docs.google.com/document/d/${id}/preview`;
 
-/** Project slug → its shared-drive folder and the Project Summary inside it. */
-const ROOM_DRIVE: Record<string, { folder: string; summary: string }> = {
+/** Project slug → its shared-drive folder and the documents inside it. */
+const ROOM_DRIVE: Record<string, { folder: string; summary: string; protocol?: string }> = {
   alive: { folder: folder("1-UHdrKfkWuMxZoOHB0sNToVLfCW7XjbZ"), summary: doc("1Dkk-cMOvOohEyqSnNH_xMhyL_Jk7fWtx1PxlsU9G358") },
   equip: { folder: folder("1_d8DyCnvNoEkEs7-3zCsvFoxvRdZn0qX"), summary: doc("19qLeAP6AiL_Y0_Swsfk4fTolT79mRD5hQKPifLDmuKw") },
   "recoup-ny": { folder: folder("147ZXVrpNOl0R3QnsSEffQr1_ui1mtaSL"), summary: doc("1AG79Rp3TA4hTK9R3V6h8zxdFaJX8zTVSkEZ-3kYjNpk") },
   "unicef-mmapp": { folder: folder("1Ld0i9OGfFVkO6rnYHo0lp1WmpIq9Rlwn"), summary: doc("1mszKp4gDl6KuNq95UPVSp0SJ1nPVx99PosGay25KObI") },
-  reshape: { folder: folder("1J1CgtiU-jHISY8V60VwvisvQk-D7QAtO"), summary: doc("1WXn0VBFaiDH0r1621TGrIpIg1865LkosrAPn6eKYxJA") },
+  reshape: { folder: folder("1J1CgtiU-jHISY8V60VwvisvQk-D7QAtO"), summary: doc("1WXn0VBFaiDH0r1621TGrIpIg1865LkosrAPn6eKYxJA"), protocol: doc("1S2JFqs-J-f89BXSEqYaZOwiCGmd1VavccqYbqEuc5Hc") },
   restore: { folder: folder("1atmFbjNRBfPjjvfDXnwjIp8A7WuOHDlA"), summary: doc("16KScVdXn8pqMxkaTQf_4fyBalH0mbI3ah02TL6ZwE88") },
   standstrong: { folder: folder("1oEKuqsuYuYD6gO4lQr-AyEyyjhF36YQZ"), summary: doc("16BmwRlU5kt--0jGw28b4hHAsuuaoExRf8Lwy36drXng") },
   idea: { folder: folder("1T-jks5uNvaIkTLm77lHgHHk4Q3TyKgNg"), summary: doc("1iXq9BRAFpdHTa1MK2_LDUlIsWEOjYdXQzpHl3HtO7PI") },
@@ -71,7 +75,12 @@ export const PROJECT_ROOMS: ProjectRoom[] = PROJECTS.map((project, i) => ({
       detail: "The project at a glance: aims, sites, team and timeline.",
       href: ROOM_DRIVE[project.slug]?.summary,
     },
-    { title: "Study protocol", kind: "Protocol", detail: "The current approved protocol and its amendments." },
+    {
+      title: "Study protocol",
+      kind: "Protocol",
+      detail: "The current approved protocol and its amendments.",
+      href: ROOM_DRIVE[project.slug]?.protocol,
+    },
     { title: "Measures and instruments", kind: "Measure", detail: "Outcome measures, translations and scoring guides." },
     { title: "Training materials", kind: "Training", detail: "Facilitator manuals and session slides for partners." },
     { title: "Partner onboarding", kind: "Template", detail: "Agreements, data-sharing forms and contact sheet." },
