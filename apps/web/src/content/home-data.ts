@@ -23,11 +23,13 @@
  *     glyph (`PUBLICATION_THEME_GLYPHS`) rather than photographs.
  *   - The "How we work" section is the live /about page's three pillars —
  *     Areas of Research, Capacity Building, Consultation — with their bullet
- *     lists condensed, and the photo the about page sets beside each. The
- *     photos are the about page's uploads (`/public/home/`, provenance in
- *     `assets/gw-site/about/README.md`); two are Unsplash stock and one is
- *     Wix stock, so they get descriptive alt text and NO caption — the live
- *     alt text names Nepal, which nothing about the photos confirms.
+ *     lists condensed. Research and Capacity building keep the photo the
+ *     about page sets beside them (`/public/home/`, provenance in
+ *     `assets/gw-site/about/README.md`); both are Unsplash stock, so they get
+ *     descriptive alt text and NO caption — the live alt text names Nepal,
+ *     which nothing about the photos confirms. Consultation's is the Center's
+ *     own: Brandon Kohrt at the CUGH 2025 podium (2026-12-03), so its alt
+ *     text names him.
  *   - There is no pull quote. The reference's quote is unattributed design
  *     copy; putting it under a GW role would invent a statement. `HomePage`
  *     renders a `quote` record when there is a real one to give it.
@@ -172,8 +174,8 @@ export const HOME_CONTENT: HomeContent = {
           "Involving people with lived experience in developing interventions",
         ],
         image: {
-          src: "/home/consultation.jpg",
-          alt: "A facilitator at a flip chart presents to colleagues seated around a table.",
+          src: "/home/consultation-cugh-2025.jpg",
+          alt: "Brandon Kohrt speaks from the podium at CUGH 2025, the Consortium of Universities for Global Health conference.",
         },
       },
     ],

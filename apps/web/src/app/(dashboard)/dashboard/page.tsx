@@ -5,7 +5,7 @@ import { useAccount, useCheckout, useLearning, useProducts } from "@gmhlab/data"
 import { planLineId, type PlanSku } from "@gmhlab/core";
 import Link from "next/link";
 import { toast } from "@gmhlab/blocks";
-import { DASHBOARD_FEED, DASHBOARD_MODULES, DASHBOARD_PLANS, STORE_ENABLED } from "@/content/dashboard-modules";
+import { DASHBOARD_FEED, DASHBOARD_MODULES, DASHBOARD_PLANS, EQUIP_ENABLED, STORE_ENABLED } from "@/content/dashboard-modules";
 import { COURSES } from "@/content/equip-training";
 import { WORKSPACE_PHOTOS } from "@/content/workspace-images";
 
@@ -20,7 +20,7 @@ export default function DashboardHomeRoute() {
     <DashboardHome
       account={account}
       modules={DASHBOARD_MODULES}
-      courses={COURSES}
+      courses={EQUIP_ENABLED ? COURSES : []}
       progress={progress}
       coursesPath="/dashboard/equip"
       plans={DASHBOARD_PLANS}

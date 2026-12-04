@@ -5,7 +5,7 @@ import { canAccess } from "@gmhlab/core";
 import { useAccount, useLearning } from "@gmhlab/data";
 import Link from "next/link";
 import { notFound, useParams } from "next/navigation";
-import { DASHBOARD_MODULES } from "@/content/dashboard-modules";
+import { ALL_DASHBOARD_MODULES } from "@/content/dashboard-modules";
 import { EQUIP_DEMO_NOTE } from "@/content/dashboard-notes";
 import { COURSES } from "@/content/equip-training";
 
@@ -20,7 +20,7 @@ export default function CourseRoute() {
   if (!account) return null;
 
   if (!canAccess(account, course)) {
-    const pack = DASHBOARD_MODULES.find((m) => m.id === "equip")!;
+    const pack = ALL_DASHBOARD_MODULES.find((m) => m.id === "equip")!;
     return (
       <LockedModule
         module={{ ...pack, title: course.title, tagline: course.tagline, access: course.access, price: undefined }}

@@ -48,6 +48,8 @@ const PlainLink: DashboardLinkComponent = ({ href, children, ...props }) => (
 export type DashboardHomeProps = {
   account: Account;
   modules: DashboardModule[];
+  /** Pass none to switch learning off: the hero then shows no progress and
+   *  "Continue learning" is hidden. */
   courses: Course[];
   progress: LearningProgress;
   /** Where each course lives: `${coursesPath}/${course.id}`. */
@@ -124,6 +126,18 @@ export function DashboardHome({
   );
 
   const firstName = account.name.split(" ")[0];
+  /* With no courses (the app has switched learning off), the hero drops its
+     progress ring and lesson counts rather than showing zeros. */
+  const learning = courses.length > 0;
+  const tiles = [
+    ...(learning
+      ? [
+          { label: "Lessons done", value: stats.done },
+          { label: "Certificates", value: stats.certificates },
+        ]
+      : []),
+    { label: "Modules open", value: stats.unlocked, suffix: `/${stats.available}` },
+  ];
 
   return (
     <div className="space-y-12">
@@ -184,14 +198,22 @@ export function DashboardHome({
                   {greeting()}, <span className="lit-gold-text">{firstName}</span>.
                 </h1>
                 <p className="mt-1 max-w-xl type-body-large opacity-85">
-                  {stats.done === 0
+                  {!learning
+                    ? "Make something on-brand in the studios, or open your project rooms."
+                    : stats.done === 0
                     ? "Start with the foundations course, or make something on-brand in the studios."
                     : `You've finished ${stats.done} of ${stats.lessons} lessons. Pick up where you left off below.`}
                 </p>
               </div>
             </motion.div>
-            <div className={cn("mt-8 grid max-w-lg grid-cols-3 gap-3", heroPhoto && "max-w-2xl sm:grid-cols-4")}>
-              {heroPhoto && (
+            <div
+              className={cn(
+                "mt-8 grid gap-3",
+                learning ? "max-w-lg grid-cols-3" : "max-w-44 grid-cols-1",
+                learning && heroPhoto && "max-w-2xl sm:grid-cols-4",
+              )}
+            >
+              {learning && heroPhoto && (
                 <motion.div
                   className="col-span-3 flex items-center gap-3 rounded-2xl bg-white/8 p-3 ring-1 ring-white/12 backdrop-blur-sm sm:col-span-1"
                   initial={{ opacity: 0, y: 12 }}
@@ -208,11 +230,7 @@ export function DashboardHome({
                   <div className="text-xs leading-tight opacity-75">of your courses</div>
                 </motion.div>
               )}
-              {[
-                { label: "Lessons done", value: stats.done },
-                { label: "Certificates", value: stats.certificates },
-                { label: "Modules open", value: stats.unlocked, suffix: `/${stats.available}` },
-              ].map((s, i) => (
+              {tiles.map((s, i) => (
                 <motion.div
                   key={s.label}
                   className="rounded-2xl bg-white/8 p-4 ring-1 ring-white/12 backdrop-blur-sm"
@@ -229,7 +247,7 @@ export function DashboardHome({
               ))}
             </div>
           </div>
-          {!heroPhoto && (
+          {learning && !heroPhoto && (
             <div className="mx-auto lg:mx-0">
               <ProgressRing
                 value={stats.completion}

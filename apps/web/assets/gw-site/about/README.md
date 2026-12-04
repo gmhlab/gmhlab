@@ -12,7 +12,13 @@ Wix transform.
 | ----------------------- | ----------------- | ---------------------------------------------- | ------------- |
 | `research.jpg`          | Areas of Research | `nsplsh_d6898d915f964da2bd83cec525cf496a~mv2.jpg` | "People playing carom ball in Nepal" |
 | `capacity-building.jpg` | Capacity Building | `nsplsh_34702587c10e4d77811c44df2c268cda~mv2.jpg` | "Mental health worker dancing in a circle with children in Nepal" |
-| `consultation.jpg`      | Consultation      | `11062b_569d42f6215f4a86a9b15e094153ef07~mv2.jpg` | "Man consulting and presenting to a group of mental health professionals" |
+| ~~`consultation.jpg`~~  | Consultation      | `11062b_569d42f6215f4a86a9b15e094153ef07~mv2.jpg` | "Man consulting and presenting to a group of mental health professionals" |
+
+**Replaced 2026-12-03.** Consultation now shows the Center's own photo,
+`public/home/consultation-cugh-2025.jpg`: Brandon Kohrt at the CUGH 2025
+podium, from an 800 × 533 file (`Kohrt-CUGH-award.jpg`) cropped with `sips`
+to 426 × 533 (x 195–621, full height), so the section's 4:5 crop keeps him
+and the CUGH sign, at JPEG quality 80. The stock file is kept, unserved, in `../../photo-shelf/`.
 
 Each was resized to 1100px on the long edge (JPEG quality 70) with `sips`;
 there is no other edit. The section crops them to 4:5 in CSS.

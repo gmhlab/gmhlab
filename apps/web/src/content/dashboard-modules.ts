@@ -21,7 +21,20 @@ import type { PricingPlans, Product } from "@gmhlab/core";
  */
 export const STORE_ENABLED = false;
 
-export const DASHBOARD_MODULES: DashboardModule[] = [
+/**
+ * The learning switch. Off (2026-12-03): EQUIP Academy and everything under
+ * `/dashboard/equip` (the courses, the practice studio, the rating pack and
+ * Cohort insights) is hidden, not deleted — the sidebar loses its Learn
+ * group, the home its course progress, and the routes redirect to
+ * `/dashboard` (`equip/layout.tsx`). The courses, progress service and
+ * photos stay in place. Set to true to bring them all back.
+ */
+export const EQUIP_ENABLED = false;
+
+const isLearning = (href: string) => href.startsWith("/dashboard/equip");
+
+/** Every module, learning included, whatever `EQUIP_ENABLED` says. */
+export const ALL_DASHBOARD_MODULES: DashboardModule[] = [
   {
     id: "equip",
     icon: "training",
@@ -307,6 +320,11 @@ export const DASHBOARD_PLANS: PricingPlans = {
   ],
 };
 
+/** The modules the workspace shows: learning drops out when it is off. */
+export const DASHBOARD_MODULES: DashboardModule[] = EQUIP_ENABLED
+  ? ALL_DASHBOARD_MODULES
+  : ALL_DASHBOARD_MODULES.filter((m) => !isLearning(m.href));
+
 /**
  * The buyable modules as core `Product`s, so the storefront runs on
  * `@gmhlab/data`'s `ProductsProvider` cart like any other catalogue.
@@ -327,7 +345,7 @@ export const DASHBOARD_PRODUCTS: Product[] = DASHBOARD_MODULES.filter(
 }));
 
 /** The home noticeboard. Invented demo items; replace with real news. */
-export const DASHBOARD_FEED: {
+const ALL_DASHBOARD_FEED: {
   announcements: DashboardAnnouncement[];
   events: DashboardEvent[];
 } = {
@@ -360,3 +378,11 @@ export const DASHBOARD_FEED: {
     { id: "e3", date: "2026-11-20", title: "Writing retreat", detail: "Staff and students · all day" },
   ],
 };
+
+/** The noticeboard as shown: learning items drop out when it is off. */
+export const DASHBOARD_FEED: typeof ALL_DASHBOARD_FEED = EQUIP_ENABLED
+  ? ALL_DASHBOARD_FEED
+  : {
+      announcements: ALL_DASHBOARD_FEED.announcements.filter((a) => !a.href || !isLearning(a.href)),
+      events: ALL_DASHBOARD_FEED.events.filter((e) => e.id !== "e2"),
+    };

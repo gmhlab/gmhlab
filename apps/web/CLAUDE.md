@@ -135,6 +135,11 @@ stock** images (photographer, place and source page for each), shipped from
 caption one as anyone at the Center or as a Center project. **The EQUIP
 courses use the community set** (Brazil helping skills, Nepal group session,
 Nagpur field discussion; the Nepal home visit behind the EQUIP hero) — the
-user's choice after a clinical/training set was tried and reverted; that set
-is kept unused in the same file. No hardship or "traditional dress" imagery.
+user's choice after a clinical/training set was tried and reverted. With
+learning switched off (2026-12-04) those four also back the innovations,
+EQUIP and IDEA heroes (`hero-images.ts`). **Spare photos live in
+`assets/photo-shelf/`** (unserved, each credited in its README): the reverted
+clinical/training set, the RECOUP-NY Drive header and the old Wix
+Consultation photo. Shelve a replaced photo there rather than deleting it. No
+hardship or "traditional dress" imagery.
 Replace them all with the lab's own consented photos when those exist.

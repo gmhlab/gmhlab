@@ -1,7 +1,7 @@
 /**
  * Photographs for the member workspace (dashboard).
  *
- * Provenance: **all nine are Unsplash stock, not the Center's work.** Each is
+ * Provenance: **all five are Unsplash stock, not the Center's work.** Each is
  * free under the Unsplash License (unsplash.com/license), downloaded
  * 2026-10-31 from the Unsplash CDN at 2000px and shipped from
  * `public/workspace/` resized to 1600px wide with `sips` (low JPEG quality —
@@ -9,11 +9,13 @@
  * Picked for dignity: local people leading or taking part, never hardship or
  * "traditional dress" imagery.
  *
- * In use: the community set across the home hero, the module tiles and the
- * EQUIP courses (helpingSkills, groupSession, fieldDiscussion; homeVisit
- * behind the EQUIP hero). The clinical / training set (consultingRoom,
- * clinic, rolePlay, resultsReview) was tried on the courses and reverted at
- * the user's call; it is kept, unused, as an alternative.
+ * In use: `circle` behind the workspace home hero. The other four were the
+ * EQUIP Academy's (helpingSkills, groupSession, fieldDiscussion; homeVisit
+ * behind its hero); with learning switched off (`EQUIP_ENABLED`, 2026-12-03)
+ * they also serve as public-site heroes (`hero-images.ts`). The clinical /
+ * training set that was tried on the courses and reverted (consulting room,
+ * clinic, role play, results review) moved to `assets/photo-shelf/`
+ * (2026-12-04), unserved, with its credits.
  *
  * Rules, the same as the team page's stock photo:
  * - Never caption one as, or place one beside the name of, anyone at the
@@ -69,40 +71,5 @@ export const WORKSPACE_PHOTOS = {
     place: "Nagpur, Maharashtra, India",
     photographer: "EqualStock",
     source: "https://unsplash.com/photos/ZgCKShmRoZM",
-  },
-  /** Foundational helping skills: a clinical consultation. Has a small
-   *  photographer watermark bottom-left — keep it under a fade. */
-  consultingRoom: {
-    src: "/workspace/consulting-room-angola.jpg",
-    scene: "A doctor at her consulting-room desk with a young patient",
-    place: "Angola",
-    photographer: "Francisco Venâncio",
-    source: "https://unsplash.com/photos/M4Xloxsg0Gw",
-  },
-  /** The EQUIP Academy hero. A shirt carries another organisation's logo
-   *  ("Bona Foundation"): hero backdrop only, under the copy fade. */
-  clinic: {
-    src: "/workspace/clinic-consultation-soweto.jpg",
-    scene: "A health worker with a clipboard talking with a client in a clinic",
-    place: "Ukubona Foundation, Klipspruit, Soweto, South Africa",
-    photographer: "Soweto Graphics",
-    source: "https://unsplash.com/photos/dgqFs3LSOSc",
-  },
-  /** Competency-based assessment, and the practice studio hero. A general
-   *  training workshop (the photographer is a coaching firm), not health. */
-  rolePlay: {
-    src: "/workspace/roleplay-workshop-surabaya.jpg",
-    scene: "A facilitator with a microphone questions a participant beside a flipchart",
-    place: "Surabaya, East Java, Indonesia",
-    photographer: "Akeyodia – Business Coaching Firm",
-    source: "https://unsplash.com/photos/zNlmOdJqPWU",
-  },
-  /** Supervisor course. Same workshop as rolePlay. */
-  resultsReview: {
-    src: "/workspace/results-review-surabaya.jpg",
-    scene: "A facilitator reviewing a group's flipchart results with them",
-    place: "Surabaya, East Java, Indonesia",
-    photographer: "Akeyodia – Business Coaching Firm",
-    source: "https://unsplash.com/photos/QWw_bNLBtM8",
   },
 } satisfies Record<string, WorkspacePhoto>;
