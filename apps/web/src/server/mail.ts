@@ -14,7 +14,9 @@
  *   - `MAIL_TO` — optional, defaults to the Center's address below.
  *   - `MAIL_BCC` — optional, comma-separated. Blind copies of every send
  *     (contact and newsletter alike), so a second inbox keeps duplicates
- *     without the Center's recipients seeing it.
+ *     without the Center's recipients seeing it. Best-effort: if Resend
+ *     refuses the copy, the send is retried without it. Copies to anyone but
+ *     the Resend account's owner need a domain verified in Resend first.
  *
  * The inbox is restated here rather than imported from `@gmhlab/blocks`
  * (`GMH_CONTACT_EMAIL`): the blocks bundle is `"use client"`, and a server
@@ -44,21 +46,34 @@ export async function sendMail({ subject, text, replyTo }: Mail): Promise<void> 
     .map((address) => address.trim())
     .filter(Boolean);
 
-  const response = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      from,
-      to: [process.env.MAIL_TO || CENTER_INBOX],
-      ...(bcc.length ? { bcc } : {}),
-      subject,
-      text,
-      ...(replyTo ? { reply_to: replyTo } : {}),
-    }),
-  });
+  const send = (withBcc: boolean) =>
+    fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from,
+        to: [process.env.MAIL_TO || CENTER_INBOX],
+        ...(withBcc && bcc.length ? { bcc } : {}),
+        subject,
+        text,
+        ...(replyTo ? { reply_to: replyTo } : {}),
+      }),
+    });
+
+  let response = await send(true);
+
+  // The copy is best-effort: Resend rejects the whole send when it refuses any
+  // one recipient (an account without a verified domain may only mail its
+  // owner), so a refused BCC must never cost the Center its own copy.
+  if (!response.ok && bcc.length) {
+    console.error(
+      `mail: send with MAIL_BCC failed, retrying without it — Resend ${response.status}: ${await response.text()}`,
+    );
+    response = await send(false);
+  }
 
   if (!response.ok) {
     throw new Error(`Resend ${response.status}: ${await response.text()}`);
