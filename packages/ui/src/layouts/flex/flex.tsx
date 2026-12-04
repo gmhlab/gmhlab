@@ -1,8 +1,10 @@
 import clsx from "clsx";
-import { ComponentPropsWithoutRef } from "react";
+import { ComponentPropsWithRef, ComponentPropsWithoutRef } from "react";
 import "./flex.css";
 
-export type FlexProps = ComponentPropsWithoutRef<"div"> & {
+/* With a ref (React 19 passes it through `...props`), so a composition can
+ * measure its row — the Header does, to decide when to stack. */
+export type FlexProps = ComponentPropsWithRef<"div"> & {
   alignPrimary?: "start" | "end" | "center" | "stretch" | "space-between";
   alignSecondary?: "start" | "end" | "center" | "stretch" | "space-between";
   direction?: "row" | "row-reverse" | "column" | "column-reverse";

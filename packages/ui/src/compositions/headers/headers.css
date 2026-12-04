@@ -50,6 +50,15 @@
   display: flex;
   gap: var(--gmh-space-300);
 }
+/* The brand never gives up width to the row: when the row is too tight it
+ * stacks instead (useStackedRow in headers.tsx), which needs the brand's
+ * width to stay its content width. */
+.header-brand {
+  flex-shrink: 0;
+}
+.header-wordmark-name {
+  white-space: nowrap;
+}
 /* A lockup replaces the mark + wordmark at the same 600px pivot as the rest
  * of the header (see below). Both halves stay in the DOM; display: none takes
  * the hidden one out of the tab order and the accessibility tree. */
@@ -164,8 +173,8 @@
   justify-content: center;
   max-width: none;
 
-  /* Seven items at tablet width would otherwise push the auth buttons off the
-   * row; wrapping is what makes the < 600px hamburger viable. */
+  /* The last resort before the < 600px hamburger: once the row has stacked
+   * (below) and the links alone are wider than the header, they wrap. */
   [data-slot="navigation-menu-list"] {
     flex-wrap: wrap;
 
@@ -211,6 +220,30 @@
     &:hover::after,
     &[data-active]::after {
       transform: scaleX(1);
+    }
+  }
+}
+
+/* Stacked: logo, nav and auth as three centred rows. Header sets
+ * `.is-stacked` when the one-row layout no longer fits its content
+ * (useStackedRow in headers.tsx); below 600px the hamburger takes over, so
+ * the rule is scoped to the desktop variant. */
+@media (min-width: 600px) {
+  .header-row.is-stacked {
+    justify-content: center;
+
+    > .header-brand {
+      flex-basis: 100%;
+      justify-content: center;
+    }
+    > .header-actions {
+      flex-basis: 100%;
+      flex-direction: column;
+      gap: var(--gmh-space-400);
+    }
+    > .header-actions > [data-slot="navigation-menu"] {
+      flex: none;
+      width: 100%;
     }
   }
 }

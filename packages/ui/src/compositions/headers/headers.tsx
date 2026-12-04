@@ -24,7 +24,14 @@ import {
   TextSmall,
   TextStrong,
 } from "../../primitives";
-import { type ReactElement, type ReactNode, useState } from "react";
+import {
+  type ReactElement,
+  type ReactNode,
+  type RefObject,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 import "./headers.css";
 
 export type HeaderNavItem = {
@@ -340,6 +347,95 @@ export type HeaderProps = Omit<SectionProps, "variant" | "padding" | "src"> &
      */
     lockup?: ReactNode;
   };
+/**
+ * Whether the desktop row (logo · nav · auth) has to stack into three rows.
+ *
+ * The order of retreat as the viewport narrows is: one row, then three
+ * stacked rows, and only then the nav wrapping onto a second line (when the
+ * links alone no longer fit), and below 600px the hamburger. Where the row
+ * breaks depends on the consumer's nav items and the brand lockup, so it is
+ * measured rather than set as a breakpoint: every width read here is a
+ * content width that does not change between the two layouts, so stacking
+ * never feeds back into the measurement.
+ *
+ * Until hydration the server HTML shows the one-row layout (whose nav wraps
+ * if it is too tight), so a tablet can see that for a moment on first load.
+ */
+function useStackedRow(rowRef: RefObject<HTMLDivElement | null>) {
+  const [stacked, setStacked] = useState(false);
+
+  useLayoutEffect(() => {
+    const row = rowRef.current;
+    if (!row) return;
+
+    const px = (value: string) => Number.parseFloat(value) || 0;
+    const parts = () => {
+      const brand = row.querySelector<HTMLElement>(":scope > .header-brand");
+      const actions = row.querySelector<HTMLElement>(
+        ":scope > .header-actions",
+      );
+      const list = actions?.querySelector<HTMLElement>(
+        '[data-slot="navigation-menu-list"]',
+      );
+      const auth = actions?.lastElementChild as HTMLElement | null;
+      return { brand, actions, list, auth };
+    };
+
+    const measure = () => {
+      const { brand, actions, list, auth } = parts();
+      /* Below 600px the actions are display: none and the hamburger rules. */
+      if (!brand || !actions || actions.offsetParent === null) {
+        setStacked(false);
+        return;
+      }
+      /* The brand holds the lockup and the compact mark; one is hidden. */
+      const brandWidth = Math.max(
+        0,
+        ...Array.from(brand.children, (el) => (el as HTMLElement).offsetWidth),
+      );
+      let navWidth = 0;
+      if (list && list.children.length > 0) {
+        const style = getComputedStyle(list);
+        const items = Array.from(list.children) as HTMLElement[];
+        navWidth =
+          items.reduce((sum, item) => sum + item.offsetWidth, 0) +
+          px(style.columnGap) * (items.length - 1) +
+          px(style.paddingLeft) +
+          px(style.paddingRight);
+      }
+      const authWidth = auth?.offsetWidth ?? 0;
+      /* The one-row gaps, read from Flex's `--flex-gap` rather than the
+       * computed gap: the stacked rule changes the actions' gap, and reading
+       * that back would flip the layout on every render. */
+      const gap = (el: HTMLElement) => {
+        const value = getComputedStyle(el).getPropertyValue("--flex-gap");
+        return value.trim().endsWith("rem")
+          ? px(value) * px(getComputedStyle(document.documentElement).fontSize)
+          : px(value);
+      };
+      const needed =
+        brandWidth + gap(row) + navWidth + gap(actions) + authWidth;
+      setStacked(Math.ceil(needed) > row.clientWidth);
+    };
+
+    measure();
+    /* The row for the viewport, the parts for late fonts and auth changes. */
+    const observer = new ResizeObserver(measure);
+    observer.observe(row);
+    const { brand, list, auth } = parts();
+    for (const el of [
+      ...(brand ? Array.from(brand.children) : []),
+      ...(list ? Array.from(list.children) : []),
+      ...(auth ? [auth] : []),
+    ]) {
+      observer.observe(el);
+    }
+    return () => observer.disconnect();
+  });
+
+  return stacked;
+}
+
 export function Header({
   className,
   logo = <GmhLogo />,
@@ -355,6 +451,9 @@ export function Header({
   activeHref,
   ...props
 }: HeaderProps) {
+  const rowRef = useRef<HTMLDivElement>(null);
+  const stacked = useStackedRow(rowRef);
+
   return (
     <Section
       className={clsx("header", className)}
@@ -366,6 +465,8 @@ export function Header({
       {/* `wrap` matches the flex-wrap Figma sets on the desktop variant — it
           is what keeps the nav from overflowing at narrow tablet widths. */}
       <Flex
+        ref={rowRef}
+        className={clsx("header-row", stacked && "is-stacked")}
         container
         alignPrimary="space-between"
         alignSecondary="center"
