@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { ReactNode } from "react";
 import { DataProviders } from "../components/data-providers";
+import { SiteAnalytics } from "../components/site-analytics";
 import { ThemeProvider } from "../components/theme-provider";
 import { HOME_DESCRIPTION, HOME_TITLE, SITE_NAME } from "../page-metadata";
 import { SITE_ORIGIN } from "../site-origin";
@@ -77,11 +76,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               in (dashboard)/layout.tsx. */}
           <DataProviders>{children}</DataProviders>
         </ThemeProvider>
-        {/* Vercel Web Analytics and Speed Insights: cookieless, so no consent
-            banner. They report only from Vercel deployments, to the project's
-            Analytics and Speed Insights tabs (enable both there). */}
-        <Analytics />
-        <SpeedInsights />
+        {/* Vercel Web Analytics + Speed Insights, with the team opt-out. */}
+        <SiteAnalytics />
       </body>
     </html>
   );
