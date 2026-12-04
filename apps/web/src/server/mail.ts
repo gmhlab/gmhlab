@@ -12,6 +12,9 @@
  *     e.g. `GW Global Mental Health <website@yourdomain.org>`. It cannot be
  *     a gwu.edu address unless GW verifies that domain with Resend.
  *   - `MAIL_TO` — optional, defaults to the Center's address below.
+ *   - `MAIL_BCC` — optional, comma-separated. Blind copies of every send
+ *     (contact and newsletter alike), so a second inbox keeps duplicates
+ *     without the Center's recipients seeing it.
  *
  * The inbox is restated here rather than imported from `@gmhlab/blocks`
  * (`GMH_CONTACT_EMAIL`): the blocks bundle is `"use client"`, and a server
@@ -36,6 +39,11 @@ export async function sendMail({ subject, text, replyTo }: Mail): Promise<void> 
     throw new MailNotConfiguredError("RESEND_API_KEY and MAIL_FROM must be set");
   }
 
+  const bcc = (process.env.MAIL_BCC ?? "")
+    .split(",")
+    .map((address) => address.trim())
+    .filter(Boolean);
+
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
@@ -45,6 +53,7 @@ export async function sendMail({ subject, text, replyTo }: Mail): Promise<void> 
     body: JSON.stringify({
       from,
       to: [process.env.MAIL_TO || CENTER_INBOX],
+      ...(bcc.length ? { bcc } : {}),
       subject,
       text,
       ...(replyTo ? { reply_to: replyTo } : {}),
