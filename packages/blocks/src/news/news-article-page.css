@@ -1,0 +1,433 @@
+/* One news story (news-article-page.tsx). Scoped under `.news-article`;
+ * every class is `news-`. Cards and bylines are news-parts.css. */
+
+.news-article {
+  width: 100%;
+}
+
+/* ---------------------------------------------------------- reading bar
+ * A gold hairline across the top of the window that fills as the page
+ * scrolls: a scroll-driven animation, so no script. Hidden where the
+ * browser has no scroll timelines, and under reduced motion. */
+.news-progress {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .news-article .news-progress {
+      animation: news-progress linear both;
+      animation-timeline: scroll(root block);
+      background: linear-gradient(90deg, var(--lit-gold), var(--lit-gold-light));
+      box-shadow: 0 0 12px color-mix(in srgb, var(--lit-gold) 70%, transparent);
+      display: block;
+      height: 3px;
+      inset: 0 0 auto;
+      pointer-events: none;
+      position: fixed;
+      transform-origin: 0 50%;
+      z-index: 60;
+    }
+  }
+}
+@keyframes news-progress {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+
+/* ------------------------------------------------------------ header */
+
+/* The breadcrumb sits on the hero stage's ground, so they read as one. */
+.news-article .news-breadcrumb + .news-hero-stage {
+  padding-top: 0;
+}
+.news-article .news-breadcrumb-current {
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  display: -webkit-box;
+  max-width: 40ch;
+  overflow: hidden;
+}
+
+.news-article .news-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  min-height: clamp(26rem, 62vh, 40rem);
+}
+.news-article .news-hero-striations {
+  mask-image: linear-gradient(90deg, #000 0%, #000 40%, transparent 70%);
+  opacity: 0.7;
+}
+.news-article .news-hero-title {
+  max-width: 48rem;
+}
+.news-article .news-hero-title .text-title-page {
+  text-wrap: balance;
+}
+.news-article .news-hero-dek {
+  color: color-mix(in srgb, var(--lit-on-navy) 88%, transparent);
+  font: var(--gmh-typescale-title-large);
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 0;
+  max-width: 40rem;
+}
+.news-article .news-hero-byline .news-byline-name,
+.news-article .news-hero-byline .news-byline-name a {
+  color: var(--lit-on-navy);
+}
+.news-article .news-hero-byline .news-byline-meta {
+  color: color-mix(in srgb, var(--lit-on-navy) 78%, transparent);
+}
+.news-article .news-hero .team-avatar-core,
+.news-article .news-hero .team-avatar-affiliate {
+  background:
+    radial-gradient(
+      closest-side,
+      var(--lit-navy-deep) calc(100% - var(--team-ring-width)),
+      transparent calc(100% - var(--team-ring-width) + 0.5px)
+    ),
+    var(--team-ring);
+}
+.news-article .news-hero .news-hero-kicker .badge,
+.news-article .news-hero-kicker > * {
+  background: color-mix(in srgb, var(--lit-gold) 24%, transparent);
+  color: var(--lit-gold-pale);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------- body
+ * One reading column, about 70 characters wide. Wide figures and the
+ * stats panel break out of it; portraits float beside it on wide screens. */
+
+.news-article .news-prose,
+.news-article .news-after {
+  margin-inline: auto;
+  width: min(100%, 42rem);
+}
+.news-article .news-prose {
+  --news-wide: min(calc(100vw - 2.5rem), 66rem);
+  color: var(--gmh-color-on-surface);
+  display: flow-root;
+  font: var(--gmh-typescale-body-large);
+  font-size: 1.1875rem;
+  line-height: 1.75;
+}
+.news-article .news-prose > * + * {
+  margin-top: 1.4em;
+}
+
+.news-article .news-p {
+  margin-bottom: 0;
+  overflow-wrap: break-word;
+}
+/* The drop cap: the story's first letter in the serif, in gold, three
+   lines deep. */
+.news-article .news-prose > p.news-p:first-of-type::first-letter {
+  color: var(--gmh-color-tertiary);
+  float: left;
+  font-family: var(--gmh-ref-typeface-brand);
+  font-size: 4.4em;
+  font-weight: 400;
+  line-height: 0.82;
+  margin: 0.08em 0.1em 0 0;
+}
+.news-article .news-p a,
+.news-article .news-list-block a {
+  text-decoration-color: var(--gmh-color-gold-rule);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.news-article .news-h2 {
+  font: var(--gmh-typescale-headline-medium);
+  margin-top: 2.2em;
+  text-wrap: balance;
+}
+.news-article .news-h2::before {
+  background: var(--gmh-color-gold-rule);
+  border-radius: 2px;
+  content: "";
+  display: block;
+  height: 3px;
+  margin-bottom: 0.6em;
+  width: 2.5rem;
+}
+.news-article .news-h3 {
+  font: var(--gmh-typescale-title-large);
+  font-weight: 600;
+  margin-top: 1.8em;
+}
+.news-article .news-h2 + *,
+.news-article .news-h3 + * {
+  margin-top: 0.6em;
+}
+
+.news-article .news-list-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75em;
+  list-style: none;
+  padding: 0;
+}
+.news-article .news-list-block li {
+  padding-left: 1.6em;
+  position: relative;
+}
+.news-article .news-list-block li::before {
+  background: var(--lit-gold);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--lit-gold) 22%, transparent);
+  content: "";
+  height: 0.45em;
+  left: 0.35em;
+  position: absolute;
+  top: 0.68em;
+  width: 0.45em;
+}
+.news-article ol.news-list-block {
+  counter-reset: news-item;
+}
+.news-article ol.news-list-block li {
+  counter-increment: news-item;
+}
+.news-article ol.news-list-block li::before {
+  background: none;
+  box-shadow: none;
+  color: var(--gmh-color-tertiary);
+  content: counter(news-item) ".";
+  font-family: var(--gmh-ref-typeface-brand);
+  height: auto;
+  left: 0;
+  top: 0;
+  width: auto;
+}
+
+/* Pull quote: ui's blockquote, larger, with a big serif quotation mark. */
+.news-article .news-quote {
+  margin-block: 2.2em;
+  position: relative;
+}
+.news-article .news-quote blockquote {
+  font-size: clamp(1.5rem, 3.2vw, 2.125rem);
+}
+.news-article .news-quote::before {
+  color: color-mix(in srgb, var(--lit-gold) 45%, transparent);
+  content: "\201C";
+  font-family: var(--gmh-ref-typeface-brand);
+  font-size: 7rem;
+  left: -0.15em;
+  line-height: 1;
+  pointer-events: none;
+  position: absolute;
+  top: -0.42em;
+  z-index: -1;
+}
+
+/* Figures. */
+.news-article .news-figure {
+  margin-inline: 0;
+}
+.news-article .news-figure img {
+  border-radius: var(--gmh-shape-corner-extra-large, 28px);
+  box-shadow: 0 30px 60px -36px color-mix(in srgb, var(--lit-navy-deep) 70%, transparent);
+  display: block;
+  height: auto;
+  width: 100%;
+}
+.news-article .news-figure figcaption {
+  color: var(--gmh-color-on-surface-variant);
+  display: flex;
+  flex-wrap: wrap;
+  font: var(--gmh-typescale-body-small);
+  gap: 0 0.75em;
+  margin-top: 0.75em;
+  padding-left: 0.85em;
+  border-left: 2px solid var(--gmh-color-gold-rule);
+}
+.news-article .news-credit {
+  opacity: 0.8;
+}
+.news-article .news-figure-wide {
+  margin-inline: calc((100% - var(--news-wide)) / 2);
+  margin-block: 2.4em;
+  width: var(--news-wide);
+}
+.news-article .news-figure-portrait {
+  margin-inline: auto;
+  max-width: 18rem;
+}
+@media (min-width: 1100px) {
+  .news-article .news-figure-portrait {
+    float: right;
+    margin: 0.4em -6rem 1em 2rem;
+    width: 17rem;
+  }
+}
+
+/* Stats: a lit navy panel, wider than the column, its figures counting up
+   as it scrolls into view. */
+.news-article .news-stats {
+  --news-stats-width: min(calc(100vw - 2.5rem), 54rem);
+  background:
+    radial-gradient(40rem 18rem at 0% 0%, color-mix(in srgb, var(--lit-gold) 22%, transparent), transparent 60%),
+    linear-gradient(150deg, var(--lit-navy), var(--lit-navy-deep));
+  border-radius: var(--gmh-shape-corner-extra-large, 28px);
+  box-shadow:
+    0 1px 0 color-mix(in srgb, white 16%, transparent) inset,
+    0 40px 70px -40px color-mix(in srgb, var(--lit-navy-deep) 90%, transparent);
+  color: var(--lit-on-navy);
+  isolation: isolate;
+  margin-block: 2.4em;
+  margin-inline: calc((100% - var(--news-stats-width)) / 2);
+  overflow: hidden;
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  position: relative;
+  width: var(--news-stats-width);
+}
+.news-article .news-stats::after {
+  background-image: var(--lit-grain);
+  content: "";
+  inset: 0;
+  mix-blend-mode: overlay;
+  opacity: 0.2;
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+}
+.news-article .news-stats .lit-aurora {
+  opacity: 0.4;
+}
+.news-article .news-stats-heading {
+  color: var(--lit-gold-light);
+  font: var(--gmh-typescale-label-large);
+  letter-spacing: 0.12em;
+  margin: 0 0 1.25rem;
+  text-transform: uppercase;
+}
+.news-article .news-stats-grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  margin: 0;
+}
+.news-article .news-stat {
+  backdrop-filter: blur(4px);
+  background: color-mix(in srgb, white 7%, transparent);
+  border-radius: 1.25rem;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, white 12%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1rem 1.1rem;
+  transition: background-color 300ms, box-shadow 300ms;
+}
+.news-article .news-stat:hover {
+  background: color-mix(in srgb, white 11%, transparent);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--lit-gold-light) 40%, transparent),
+    0 12px 30px -16px color-mix(in srgb, var(--lit-gold) 60%, transparent);
+}
+.news-article .news-stat dd {
+  font-family: var(--gmh-ref-typeface-brand);
+  font-size: clamp(2rem, 4.4vw, 2.75rem);
+  line-height: 1;
+  margin: 0;
+  order: 1;
+}
+.news-article .news-stat dt {
+  font: var(--gmh-typescale-body-small);
+  line-height: 1.4;
+  opacity: 0.8;
+  order: 2;
+}
+
+/* -------------------------------------------------------------- after */
+
+.news-article .news-after {
+  border-top: 1px solid var(--gmh-color-outline-variant);
+  clear: both;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gmh-space-800);
+  margin-top: var(--gmh-space-1200);
+  padding-top: var(--gmh-space-800);
+}
+.news-article .news-tags,
+.news-article .news-share {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gmh-space-200);
+}
+.news-article .news-tags-label,
+.news-article .news-share-label {
+  color: var(--gmh-color-on-surface-variant);
+  font-weight: 600;
+  margin-inline-end: var(--gmh-space-200);
+}
+.news-article .news-tag {
+  background: var(--gmh-color-surface-container-high);
+  border-radius: var(--gmh-shape-corner-full);
+  color: var(--gmh-color-on-surface);
+  font: var(--gmh-typescale-label-large);
+  padding: 0.4rem 0.9rem;
+  text-decoration: none;
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+.news-article a.news-tag:hover {
+  background: color-mix(in srgb, var(--gmh-color-tertiary-container) 45%, var(--gmh-color-surface-container-high));
+  box-shadow: inset 0 0 0 1px var(--gmh-color-gold-rule);
+}
+
+.news-article .news-author {
+  align-items: center;
+  display: flex;
+  gap: var(--gmh-space-600);
+}
+.news-article .news-author-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+.news-article .news-author-eyebrow {
+  color: var(--gmh-color-tertiary);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.news-article .news-author-name {
+  font: var(--gmh-typescale-headline-small);
+  margin: 0;
+}
+.news-article .news-author-role {
+  color: var(--gmh-color-on-surface-variant);
+}
+.news-article .news-author .text-link {
+  margin-top: 0.4rem;
+  width: fit-content;
+}
+
+/* ------------------------------------------------------------- more */
+
+.news-article .news-more-head {
+  align-items: end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gmh-space-400);
+  justify-content: space-between;
+}
+.news-article .news-more-heading {
+  color: var(--lit-on-navy);
+  font: var(--gmh-typescale-headline-large);
+  margin: 0;
+}
+.news-article .news-more .text-link {
+  color: var(--lit-gold-light);
+}

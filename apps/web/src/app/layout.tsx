@@ -8,8 +8,10 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "GW Global Mental Health",
+  // The home page's description (its hero's own line); every other public
+  // page sets its own (src/page-metadata.ts).
   description:
-    "Supporting Wellbeing Worldwide.",
+    "The GW Center for Global Mental Health studies why effective mental health care fails to reach most of the world, and builds, tests and hands over the systems that close that distance.",
   // Absolute URLs (Open Graph images and the like) point at the real domain
   // whichever host served the page. Indexing is decided per host in
   // next.config.ts and app/robots.ts, not here: a <meta> tag that varied by

@@ -18,6 +18,7 @@ import { usePathname, useRouter } from "next/navigation";
  */
 const NAV_ITEMS: HeaderNavItem[] = [
   { label: "Team", href: "/team", render: <Link href="/team" /> },
+  { label: "News", href: "/blog", render: <Link href="/blog" /> },
   { label: "Projects", href: "/projects", render: <Link href="/projects" /> },
   {
     label: "Innovations",

@@ -27,7 +27,7 @@ import { TEAM } from "./team-data";
  * Changing the seed? Bump `SEED_ID`, or browsers keep their stored copy.
  */
 
-const SEED_ID = "gmh-team-profiles-2026-11-20";
+const SEED_ID = "gmh-team-profiles-2026-12-04";
 
 const ADMIN = "brandon-kohrt";
 

@@ -37,6 +37,7 @@ const COLUMNS: FooterColumn[] = [
     title: "The Center",
     links: [
       { label: "Our team", href: "/team" },
+      { label: "News", href: "/blog" },
       { label: "Work with us", href: "/contact" },
     ],
   },

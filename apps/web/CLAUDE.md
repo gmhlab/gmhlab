@@ -110,6 +110,10 @@ and each record's comment says how it follows them.
   that can be included". Without such a note, leave unpublished results off
   and ask. Record the doc in the record's provenance header.
 
+## `news-data.ts` (the News section, served at `/blog`)
+
+The 11 Wix posts, migrated 2026-12-04: Wix slugs kept, text cleaned only mechanically (its header lists what), pull quotes verbatim from the post, stats only where the post states them. Dates are Washington time. **Bylines are team members only** (see `packages/blocks/CLAUDE.md`); the four "Staff Writer" posts are the Center's. Sudhamsu Gautam is in `TEAM` with `unlisted: true` for his post. Images: `public/news/<slug>/` (≤1600px, q70); untouched originals and the shipped/skipped list are in `assets/gw-site/news/`. New stories will come from a dashboard editor after launch — until then, add a record here.
+
 ## Workspace records (`dashboard-*.ts`, `equip-training.ts`)
 
 The member workspace's content (see "The member workspace" in the root

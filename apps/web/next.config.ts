@@ -16,8 +16,65 @@ const workspaceRoot = path.join(
   "../..",
 );
 
+/* The old Wix site's staff profiles (/staff/<id>/profile) → the person's
+   card on /team. Wix ids that differ from our slugs are mapped; anything
+   else lands on the team page. Unlisted people (no card) are left out. */
+const WIX_STAFF: Record<string, string> = {
+  "brandon-kohrt": "brandon-kohrt",
+  bkohrt: "brandon-kohrt",
+  "anna-viduani": "anna-viduani",
+  "chynere-best": "chynere-best",
+  "dristy-gurung": "dristy-gurung",
+  "farhana-alam": "farhana-alam",
+  "georgia-eleftheriou": "georgia-eleftheriou",
+  "jun-shigemura": "jun-shigemura",
+  "kamal-guatam": "kamal-gautam",
+  "laure-experton": "laure-experton",
+  "nagendra-luitel": "nagendra-luitel",
+  "prabin-byanjankar": "prabin-byanjankar",
+  "ritika-singh": "ritika-singh",
+  "ruta-rangel": "ruta-rangel",
+  "ruth-de-jong-montero": "ruth-de-jong-montero",
+  "sauharda-rai": "sauharda-rai",
+  "usman-hamdani": "syed-usman-hamdani",
+  "wilfred-gwaikolo": "wilfred-gwaikolo",
+};
+
 const nextConfig: NextConfig = {
   outputFileTracingRoot: workspaceRoot,
+
+  // The old Wix site's addresses (its sitemap, 2026-12-04), so links and
+  // search results from before the move still land. Pages whose path is
+  // unchanged (/team, /projects/*, /innovations/*, /publications, /contact)
+  // need nothing.
+  async redirects() {
+    return [
+      { source: "/about", destination: "/", permanent: true },
+      // PM+ training for the New York community work: RECOUP-NY.
+      { source: "/pm-plus", destination: "/projects/recoup-ny", permanent: true },
+      // News lives at /blog, the old site's own address (labelled "News"
+      // everywhere a reader sees it); posts kept their slugs.
+      { source: "/post/:slug", destination: "/blog/:slug", permanent: true },
+      { source: "/blog/categories/:rest*", destination: "/blog", permanent: true },
+      { source: "/news", destination: "/blog", permanent: true },
+      { source: "/news/:slug", destination: "/blog/:slug", permanent: true },
+      // Wix gave each publication a page; the bibliography is one page.
+      { source: "/publications/:slug", destination: "/publications", permanent: true },
+      ...Object.entries(WIX_STAFF).map(([id, slug]) => ({
+        source: `/staff/${id}/profile`,
+        destination: `/team#${slug}`,
+        permanent: true,
+      })),
+      // Unlisted on /team: his profile's one post.
+      {
+        source: "/staff/sudhamsu-gautam/profile",
+        destination:
+          "/blog/from-community-to-global-mental-health-experience-of-a-visiting-research-associate",
+        permanent: true,
+      },
+      { source: "/staff/:rest*", destination: "/team", permanent: true },
+    ];
+  },
 
   // Indexing is decided by host (see src/site-origin.ts). A response header
   // covers everything, including responses with no <meta> tag (images, JSON,

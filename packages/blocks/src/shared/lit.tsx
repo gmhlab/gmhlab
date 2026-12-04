@@ -221,7 +221,10 @@ export function CountUp({ to, suffix = "", decimals = 0 }: { to: number; suffix?
   }, [inView, reduce, to]);
   return (
     <span ref={ref} className="tabular-nums">
-      {value.toFixed(decimals)}
+      {value.toLocaleString("en-US", {
+        maximumFractionDigits: decimals,
+        minimumFractionDigits: decimals,
+      })}
       {suffix}
     </span>
   );

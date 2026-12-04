@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { headers } from "next/headers";
-import { PRIVATE_PATHS, SITE_HOST } from "../site-origin";
+import { PRIVATE_PATHS, SITE_HOST, SITE_ORIGIN } from "../site-origin";
 
 // Crawlable only on the real domain. Everywhere else (the .vercel.app address,
 // previews, localhost) the whole site is disallowed, and next.config.ts adds
@@ -14,5 +14,6 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
 
   return {
     rules: { userAgent: "*", allow: "/", disallow: PRIVATE_PATHS },
+    sitemap: `${SITE_ORIGIN}/sitemap.xml`,
   };
 }

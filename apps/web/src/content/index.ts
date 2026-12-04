@@ -15,6 +15,7 @@ export * from "./hero-images";
 export * from "./home-data";
 export * from "./innovation-detail-data";
 export * from "./innovations-data";
+export * from "./news-data";
 export * from "./project-detail-data";
 export * from "./projects-data";
 export * from "./publications-data";

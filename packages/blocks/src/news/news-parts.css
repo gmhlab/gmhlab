@@ -1,0 +1,213 @@
+/* The pieces both news pages share (news-parts.tsx): the story card, the
+ * byline and the organisation's avatar. Every class is `news-`. The avatar's
+ * circle and ring are the team page's (`team-avatar`, team-page.css). */
+
+/* ------------------------------------------------------------------ byline */
+
+.news-byline {
+  align-items: center;
+  display: flex;
+  gap: var(--gmh-space-300);
+  min-width: 0;
+}
+.news-byline-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+.news-byline-name {
+  font: var(--gmh-typescale-label-large);
+  color: var(--gmh-color-on-surface);
+}
+.news-byline-name a {
+  color: inherit;
+  position: relative;
+  text-decoration: none;
+  z-index: 1; /* above a card's stretched link */
+}
+.news-byline-name a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--gmh-color-gold-rule);
+  text-underline-offset: 0.2em;
+}
+.news-byline-meta {
+  color: var(--gmh-color-on-surface-variant);
+  font: var(--gmh-typescale-body-small);
+}
+
+/* The organisation's own byline: the GMH mark on a navy disc, inside the
+   core team's gold ring. */
+.news-org-mark {
+  align-items: center;
+  background: linear-gradient(150deg, var(--lit-navy), var(--lit-navy-deep));
+  display: flex;
+  height: 100%;
+  justify-content: center;
+  width: 100%;
+}
+.news-org-mark .gmh-mark {
+  --logo-mark-ink: var(--lit-on-navy);
+  width: 62%;
+}
+
+/* -------------------------------------------------------------------- card */
+
+.news-grid {
+  display: grid;
+  gap: clamp(1.25rem, 2.4vw, 2rem);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+}
+
+.news-card {
+  background: var(--gmh-color-surface-container-lowest);
+  border-radius: var(--gmh-shape-corner-extra-large, 28px);
+  box-shadow:
+    0 1px 0 color-mix(in srgb, white 60%, transparent) inset,
+    0 0 0 1px color-mix(in srgb, var(--gmh-color-outline-variant) 70%, transparent),
+    0 18px 40px -28px color-mix(in srgb, var(--gmh-color-shadow) 45%, transparent);
+  color: var(--gmh-color-on-surface);
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+  transition:
+    box-shadow 0.4s var(--lit-ease),
+    translate 0.4s var(--lit-ease);
+}
+.news-card:hover,
+.news-card:focus-within {
+  box-shadow:
+    0 0 0 1.5px color-mix(in srgb, var(--lit-gold) 80%, transparent),
+    0 26px 50px -24px color-mix(in srgb, var(--lit-navy-deep) 70%, transparent),
+    0 0 40px -12px color-mix(in srgb, var(--lit-gold) 50%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .news-card:hover {
+    translate: 0 -5px;
+  }
+}
+
+.news-card-photo {
+  aspect-ratio: 16 / 10;
+  background: var(--gmh-color-surface-container-high);
+  overflow: hidden;
+  position: relative;
+}
+.news-card-photo img {
+  height: 100%;
+  object-fit: cover;
+  transition: scale 1.2s var(--lit-ease);
+  width: 100%;
+}
+.news-card:hover .news-card-photo img {
+  scale: 1.06;
+}
+/* A navy fade at the photo's foot, so the card reads as one piece. */
+.news-card-photo::after {
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--lit-navy-deep) 35%, transparent),
+    transparent 45%
+  );
+  content: "";
+  inset: 0;
+  position: absolute;
+}
+/* On a photo the accent wash is unreadable; the Buff fill is solid here. */
+.news-card-category.news-card-category {
+  background: var(--gmh-color-tertiary-container);
+  box-shadow: 0 4px 14px -6px color-mix(in srgb, var(--gmh-color-shadow) 60%, transparent);
+  color: var(--gmh-color-on-tertiary-container);
+  left: var(--gmh-space-400);
+  position: absolute;
+  top: var(--gmh-space-400);
+  z-index: 1;
+}
+
+.news-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--gmh-space-300);
+  padding: var(--gmh-space-600);
+}
+.news-card-title {
+  font: var(--gmh-typescale-headline-small);
+  margin: 0;
+  text-wrap: balance;
+}
+.news-card-link {
+  color: inherit;
+  text-decoration: none;
+}
+/* The headline's link covers the card. */
+.news-card-link::after {
+  content: "";
+  inset: 0;
+  position: absolute;
+  z-index: 0;
+}
+.news-card-link:focus-visible {
+  outline: none;
+}
+.news-card:has(.news-card-link:focus-visible) {
+  outline: 2px solid var(--gmh-color-primary);
+  outline-offset: 3px;
+}
+.news-card:hover .news-card-title {
+  text-decoration: underline;
+  text-decoration-color: var(--gmh-color-gold-rule);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+.news-card-dek {
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  color: var(--gmh-color-on-surface-variant);
+  display: -webkit-box;
+  font: var(--gmh-typescale-body-medium);
+  margin: 0;
+  overflow: hidden;
+}
+.news-card-byline {
+  margin-top: auto;
+  padding-top: var(--gmh-space-300);
+}
+.news-card-byline .team-avatar-small {
+  height: 2.5rem;
+  width: 2.5rem;
+}
+.news-card-byline .team-monogram {
+  font-size: var(--gmh-typescale-body-medium-size);
+}
+.news-card:hover .team-avatar-core,
+.news-card:hover .team-avatar-affiliate {
+  --team-ring-angle: 180deg;
+}
+
+.news-arrow {
+  display: inline-block;
+  transition: translate 0.3s var(--lit-ease);
+}
+:is(a, .news-feature):hover .news-arrow {
+  translate: 0.25rem 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .news-card,
+  .news-card-photo img,
+  .news-arrow {
+    transition: none;
+  }
+}
+
+/* Artwork with lettering, shown whole on navy rather than cropped. */
+.news-card-photo[data-fit="contain"] {
+  background: var(--lit-navy-deep);
+}
+.news-card-photo[data-fit="contain"] img {
+  object-fit: contain;
+}

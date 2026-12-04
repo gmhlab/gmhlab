@@ -246,6 +246,15 @@ New ui pieces it introduced, all reusable: `TextEyebrow`, `TextBlockquote`, the
 `Section variant="tint"`, the restyled `StatsCard`, and the brand-band gold glow
 on every `Section variant="brand"`.
 
+### News (`news/`, 2026-12-04)
+
+`NewsPage` (index: hero with stats, the latest story as a featured lit band, category chips, card grid) and `NewsArticlePage` (photo hero, typed-block body, share, author panel, "More stories"). Records: `NewsArticle` in `news-types.ts`.
+
+- **The body is typed blocks, never HTML** (`paragraph`, `heading` = H2, `subheading` = H3, `quote`, `image` with `size` column/wide/portrait, `list`, `stats`). Inline text knows only `**bold**`, `*italic*`, `[label](href)` and `\n`. The dashboard editor planned after launch writes these same records, so keep the set small and structural.
+- **Bylines are team records only.** `author` is a `Person` slug (listed or `unlisted`), never a registered account; omitted means the organisation's own story (`OrganizationAvatar`, `organizationName`). `Person.unlisted` keeps someone off `/team` and out of `projectPeople` but creditable; their byline does not link to /team. `TeamPage` filters unlisted people itself, and its avatar is exported as `PersonAvatar` for these bylines.
+- `basePath` defaults to `/news`; `apps/web` passes `/blog`. `feature` (optional) replaces the cover in the index's featured slot only (Dr. Best's headshot over her award emblem). `cover.fit: "contain"` shows lettered artwork whole on navy instead of cropping it.
+- Copy defaults: `GMH_NEWS_COPY`. No docs-app demo route yet.
+
 ## The lit language (`shared/lit.{tsx,css}`, `shared/ornaments.tsx`, 2026-11-08)
 
 The workspace's look, pulled out of `dashboard/` so the public pages share

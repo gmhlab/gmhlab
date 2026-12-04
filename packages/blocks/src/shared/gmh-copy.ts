@@ -123,6 +123,24 @@ export const GMH_TEAM_COPY = {
   } satisfies PageCta,
 };
 
+export const GMH_NEWS_COPY = {
+  subtitle:
+    "Events, awards, research and reflections from the Center's team and the partners we work with.",
+  /** Who a story with no author is credited to. */
+  organizationName: "GW Center for Global Mental Health",
+  cta: {
+    heading: "Have news to share?",
+    body: "An event, a new paper, a milestone in the field: team members can send us a story and its photos for the site.",
+    actions: [
+      {
+        label: "Send us a story",
+        href: `mailto:${GMH_CONTACT_EMAIL}?subject=${encodeURIComponent("News story for the website")}`,
+      },
+      { label: "Meet the team", href: "/team", variant: "secondary" },
+    ],
+  } satisfies PageCta,
+};
+
 /**
  * The project detail page's default CTA, built from the record: a "Contact
  * the project" button when the record names a contact, then the Center.

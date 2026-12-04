@@ -298,6 +298,27 @@ export const TEAM: Person[] = [
       "Dr. Experton combines her clinical expertise, cultural sensitivity, and dedication to health equity to address mental health disparities on both local and global scales. She is fluent in English, French, and proficient in Spanish.",
     ],
   },
+  {
+    /* Added 2026-12-04 so his news post is credited to him (bylines are
+       team members only). **Unlisted**: he has a team account and a byline,
+       but no card on /team — the live team page never listed him either.
+       Role and bio are his own Wix staff profile
+       (/staff/sudhamsu-gautam/profile), which has no headshot. "MD" from the
+       profile's "Dr." and "international medical graduate". */
+    slug: "sudhamsu-gautam",
+    name: "Sudhamsu Gautam",
+    group: "affiliate",
+    unlisted: true,
+    credentials: ["MD"],
+    role: "Visiting Research Associate",
+    affiliation: "Health Foundation Nepal",
+    location: "Nepal",
+    bio: [
+      "Sudhamsu Gautam is an international medical graduate from Nepal, currently pursuing the USMLE with aspirations of becoming a psychiatrist. He is actively involved with Health Foundation Nepal, the Nepal Institution of Mental Health, and Konektee, where he contributes to designing and implementing diverse community mental health programs.",
+      "His work spans perinatal mental health, geriatric mental health, disaster-related psychological care, and the mental health needs of migrant populations across clinical and research settings. These experiences have deepened his interest in medical anthropology, especially in exploring cross-cultural perspectives and the non-medical determinants that shape mental health care.",
+      "He currently leads the Collaborative Community Mental Health Program, a longitudinal implementation study carried out by leveraging public-private partnerships and local governance support. Outside of his professional work, Sudhamsu has a deep appreciation for history and enjoys learning about bygone eras through books and visiting museums.",
+    ],
+  },
 
   /* -- Students: the live page gives a field only -------------------------- */
   {

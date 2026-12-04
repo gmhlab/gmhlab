@@ -57,7 +57,8 @@ import "./team-page.css";
 
 /* -- Person pieces -------------------------------------------------------- */
 
-function Avatar({ person, size }: { person: Person; size: "large" | "small" }) {
+/** A person's headshot, or their initials, in the team page's ringed circle. */
+export function PersonAvatar({ person, size }: { person: Person; size: "large" | "small" }) {
   return (
     // `team-avatar-<group>` draws the core (gold) and affiliate (ice) rings —
     // here rather than on the card, so the People strips match the team page.
@@ -185,7 +186,7 @@ function PersonCard({
     >
       <article id={person.slug} className="team-card-body">
         <Flex className="team-card-head" alignSecondary="start" gap="400">
-          <Avatar person={person} size="large" />
+          <PersonAvatar person={person} size="large" />
           <div className="team-card-identity">
             <TextStrong elementType="h3" className="team-name">
               {personDisplayName(person)}
@@ -238,7 +239,7 @@ function StudentRow({ person }: { person: Person }) {
   const detail = [person.degree, person.program].filter(Boolean).join(", ");
   return (
     <li id={person.slug} className="team-row">
-      <Avatar person={person} size="small" />
+      <PersonAvatar person={person} size="small" />
       <div className="team-row-text">
         <TextStrong>{personDisplayName(person)}</TextStrong>
         {detail ? <TextSmall className="team-role">{detail}</TextSmall> : null}
@@ -252,7 +253,7 @@ function AlumniRow({ person }: { person: Person }) {
   return (
     <li id={person.slug} className="team-row">
       {/* Alumni always get the monogram: no headshots in this list. */}
-      <Avatar person={{ ...person, photo: undefined }} size="small" />
+      <PersonAvatar person={{ ...person, photo: undefined }} size="small" />
       <div className="team-row-text">
         <TextStrong>{personDisplayName(person)}</TextStrong>
         <TextSmall className="team-role">
@@ -342,7 +343,7 @@ const GROUPS: { group: TeamGroup; heading: string }[] = [
 ];
 
 export function TeamPage({
-  people,
+  people: everyone,
   projects = [],
   publications = [],
   detailSlugs = [],
@@ -353,6 +354,8 @@ export function TeamPage({
   cta = GMH_TEAM_COPY.cta,
 }: TeamPageProps) {
   const [project, setProject] = useState(ALL);
+  // Unlisted people have accounts but no card on the page.
+  const people = useMemo(() => everyone.filter((p) => !p.unlisted), [everyone]);
 
   // Only projects someone is tagged with become chips, in portfolio order.
   const filterOptions = useMemo(() => {
@@ -497,7 +500,7 @@ export function PeopleSection({
         <ul className="team-rows">
           {people.map((person) => (
             <li key={person.slug} className="team-row">
-              <Avatar person={person} size="small" />
+              <PersonAvatar person={person} size="small" />
               <div className="team-row-text">
                 <TextLink href={`${teamHref}#${person.slug}`}>
                   {personDisplayName(person)}

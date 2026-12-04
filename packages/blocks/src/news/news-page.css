@@ -1,0 +1,209 @@
+/* The news index (news-page.tsx). Scoped under `.news-page`; every class is
+ * `news-`. Cards and bylines are news-parts.css. */
+
+/* ---------------------------------------------------------------- feature
+ * The newest story on a lit band: the photo in full colour beside the copy
+ * on navy, one card, the headline's link stretched over all of it. */
+
+.news-page .news-feature-band .lit-aurora {
+  opacity: 0.4;
+}
+
+.news-feature {
+  background: color-mix(in srgb, var(--lit-navy-deep) 55%, transparent);
+  border-radius: var(--gmh-shape-corner-extra-large, 28px);
+  box-shadow:
+    0 1px 0 color-mix(in srgb, white 14%, transparent) inset,
+    0 0 0 1px color-mix(in srgb, white 10%, transparent),
+    0 40px 80px -40px black;
+  color: var(--lit-on-navy);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+  transition: box-shadow 0.5s var(--lit-ease);
+}
+.news-feature:hover,
+.news-feature:focus-within {
+  box-shadow:
+    0 1px 0 color-mix(in srgb, white 14%, transparent) inset,
+    0 0 0 1.5px color-mix(in srgb, var(--lit-gold) 80%, transparent),
+    0 40px 80px -40px black,
+    0 0 60px -20px color-mix(in srgb, var(--lit-gold) 55%, transparent);
+}
+
+.news-feature-photo {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  position: relative;
+}
+.news-feature-photo img {
+  height: 100%;
+  object-fit: cover;
+  transition: scale 1.6s var(--lit-ease);
+  width: 100%;
+}
+.news-feature:hover .news-feature-photo img {
+  scale: 1.04;
+}
+/* Fade the photo into the copy's navy: down when stacked, right when wide. */
+.news-feature-photo::after {
+  background: linear-gradient(to top, var(--lit-navy-deep), transparent 40%);
+  content: "";
+  inset: 0;
+  position: absolute;
+}
+
+.news-feature-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gmh-space-500);
+  justify-content: center;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+}
+.news-feature-kicker {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gmh-space-300);
+}
+.news-feature-latest {
+  color: var(--lit-gold-light);
+  font: var(--gmh-typescale-label-medium);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.news-feature-latest::before {
+  /* A gold pip that pulses, slowly: the newest story. */
+  animation: news-pip 2.4s ease-in-out infinite;
+  background: var(--lit-gold);
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--lit-gold) 60%, transparent);
+  content: "";
+  display: inline-block;
+  height: 0.5rem;
+  margin-inline-end: 0.5rem;
+  vertical-align: 0.1em;
+  width: 0.5rem;
+}
+@keyframes news-pip {
+  50% {
+    box-shadow: 0 0 0 0.4rem color-mix(in srgb, var(--lit-gold) 0%, transparent);
+  }
+}
+.news-feature .news-feature-category.news-feature-category {
+  background: color-mix(in srgb, var(--lit-gold) 22%, transparent);
+  color: var(--lit-gold-pale);
+}
+.news-feature-title {
+  font: var(--gmh-typescale-display-small);
+  margin: 0;
+  text-wrap: balance;
+}
+.news-feature-title .news-card-link::after {
+  z-index: 0;
+}
+.news-feature:hover .news-feature-title {
+  text-decoration: underline;
+  text-decoration-color: var(--lit-gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.16em;
+}
+.news-feature-dek {
+  color: color-mix(in srgb, var(--lit-on-navy) 84%, transparent);
+  font: var(--gmh-typescale-body-large);
+  margin: 0;
+  max-width: 36rem;
+}
+.news-feature .news-byline-name,
+.news-feature .news-byline-meta {
+  color: var(--lit-on-navy);
+}
+.news-feature .news-byline-meta {
+  opacity: 0.78;
+}
+.news-feature .team-avatar-core,
+.news-feature .team-avatar-affiliate {
+  background:
+    radial-gradient(
+      closest-side,
+      var(--lit-navy-deep) calc(100% - var(--team-ring-width)),
+      transparent calc(100% - var(--team-ring-width) + 0.5px)
+    ),
+    var(--team-ring);
+}
+.news-feature:hover .team-avatar-core,
+.news-feature:hover .team-avatar-affiliate {
+  --team-ring-angle: 180deg;
+}
+.news-feature-more {
+  color: var(--lit-gold-light);
+  font: var(--gmh-typescale-label-large);
+}
+
+@media (min-width: 900px) {
+  .news-feature {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+  .news-feature-photo {
+    aspect-ratio: auto;
+    min-height: 26rem;
+  }
+  .news-feature-photo::after {
+    background: linear-gradient(to left, var(--lit-navy-deep), transparent 35%);
+  }
+}
+
+/* ------------------------------------------------------------------- list */
+
+.news-list-head {
+  align-items: end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gmh-space-400) var(--gmh-space-800);
+  justify-content: space-between;
+}
+.news-list-heading {
+  color: var(--gmh-color-on-surface);
+  font: var(--gmh-typescale-headline-large);
+  margin: 0;
+}
+.news-list-heading::after {
+  background: var(--gmh-color-gold-rule);
+  border-radius: 2px;
+  content: "";
+  display: block;
+  height: 3px;
+  margin-top: var(--gmh-space-300);
+  width: 3rem;
+}
+.news-filter-count {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  border-radius: var(--gmh-shape-corner-full);
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  margin-inline-start: var(--gmh-space-100);
+  padding: 0.1875rem var(--gmh-space-150);
+}
+.news-empty {
+  color: var(--gmh-color-on-surface-variant);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .news-feature-latest::before {
+    animation: none;
+  }
+  .news-feature,
+  .news-feature-photo img {
+    transition: none;
+  }
+}
+
+.news-feature-photo[data-fit="contain"] {
+  background: var(--lit-navy-deep);
+}
+.news-feature-photo[data-fit="contain"] img {
+  object-fit: contain;
+}

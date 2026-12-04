@@ -56,6 +56,12 @@ export type Person = {
   photo?: string;
   /** Bio paragraphs. Present → the card expands to show them. */
   bio?: string[];
+  /**
+   * Has an account (and can be credited, e.g. on a news byline) but is not
+   * shown on the team page or in a project's People strip. A byline names an
+   * unlisted person without linking, since they have no card to link to.
+   */
+  unlisted?: boolean;
   /** Slugs into the project portfolio. */
   projects?: string[];
   /**
@@ -123,6 +129,7 @@ export function projectPeople(projectSlug: string, people: Person[]): Person[] {
   return people
     .filter(
       (person) =>
+        !person.unlisted &&
         order.includes(person.group) &&
         person.projects?.includes(projectSlug),
     )
