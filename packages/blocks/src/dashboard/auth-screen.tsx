@@ -8,7 +8,10 @@ import type { DemoAccountOption } from "./dashboard-shell";
 import { EASE } from "./kit";
 import "./dashboard.css";
 
-export type AuthMode = "signin" | "signup";
+export type AuthMode = "signin" | "signup" | "request";
+
+/** A request for an account, for someone to review — not an account. */
+export type AccountRequest = { name: string; email: string; note: string };
 
 export type AuthScreenProps = {
   mode: AuthMode;
@@ -18,6 +21,11 @@ export type AuthScreenProps = {
   onRegister: (registration: Registration) => Promise<void>;
   /** false closes sign-up: the screen is sign-in only, whatever `mode` says. */
   allowSignUp?: boolean;
+  /**
+   * Turns on "request an account" (mode "request"): a name, email and note
+   * passed here for someone to act on. With sign-up closed, "signup" opens it.
+   */
+  onRequestAccount?: (request: AccountRequest) => Promise<void>;
   /** What the sign-in field asks for. "username" takes any text and passes it as `email`. */
   identifier?: "email" | "username";
   /** One-click demo sign-ins. Omit in production. */
@@ -91,6 +99,7 @@ export function AuthScreen({
   onSignIn,
   onRegister,
   allowSignUp = true,
+  onRequestAccount,
   identifier = "email",
   demoAccounts,
   demoPassword,
@@ -100,10 +109,13 @@ export function AuthScreen({
   highlights = DEFAULT_HIGHLIGHTS,
   footer,
 }: AuthScreenProps) {
-  if (!allowSignUp) mode = "signin";
+  if (mode === "signup" && !allowSignUp) mode = onRequestAccount ? "request" : "signin";
+  if (mode === "request" && !onRequestAccount) mode = "signin";
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [note, setNote] = useState("");
+  const [requested, setRequested] = useState(false);
   const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -121,11 +133,20 @@ export function AuthScreen({
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
+    if (mode === "request" && onRequestAccount) {
+      void run(async () => {
+        await onRequestAccount({ name, email, note });
+        setRequested(true);
+        setBusy(false);
+      });
+      return;
+    }
     void run(() => (mode === "signin" ? onSignIn({ email, password }) : onRegister({ name, email, password })));
   };
 
   const switchTo = (m: AuthMode) => {
     setError(null);
+    setRequested(false);
     onModeChange(m);
   };
 
@@ -224,28 +245,51 @@ export function AuthScreen({
                   transition={{ duration: 0.22, ease: EASE }}
                 >
                   <h2 className="font-serif text-[2rem] leading-tight">
-                    {mode === "signin" ? "Welcome back" : "Create your account"}
+                    {mode === "signin" ? "Welcome back" : mode === "request" ? "Request an account" : "Create your account"}
                   </h2>
-                  {allowSignUp && (
+                  {(allowSignUp || onRequestAccount) && (
                     <p className="mt-2 text-on-surface-variant">
-                      {mode === "signin" ? "New here? " : "Already have an account? "}
+                      {mode !== "signin" ? "Already have an account? " : allowSignUp ? "New here? " : "Need an account? "}
                       <button
                         type="button"
-                        onClick={() => switchTo(mode === "signin" ? "signup" : "signin")}
+                        onClick={() => switchTo(mode !== "signin" ? "signin" : allowSignUp ? "signup" : "request")}
                         className="font-semibold text-primary underline-offset-4 hover:underline"
                       >
-                        {mode === "signin" ? "Create a free account" : "Sign in"}
+                        {mode !== "signin" ? "Sign in" : allowSignUp ? "Create a free account" : "Request one"}
                       </button>
                     </p>
                   )}
 
+                  {mode === "request" && requested ? (
+                    <div className="mt-8 rounded-2xl bg-surface-container-low p-5 ring-1 ring-outline-variant/70" role="status">
+                      <p className="font-semibold">Thanks, {name.trim().split(/\s+/)[0]}. Your request is in.</p>
+                      <p className="mt-1.5 text-sm text-on-surface-variant">
+                        Someone at the Center will review it and write to {email.trim()} with your sign-in details.
+                      </p>
+                    </div>
+                  ) : (
                   <form onSubmit={submit} className="mt-8 space-y-4">
-                    {mode === "signup" && <Field label="Full name" value={name} onChange={setName} autoComplete="name" />}
+                    {mode !== "signin" && <Field label="Full name" value={name} onChange={setName} autoComplete="name" />}
                     {mode === "signin" && identifier === "username" ? (
                       <Field label="Username" value={email} onChange={setEmail} autoComplete="username" />
                     ) : (
                       <Field label="Email" type="email" value={email} onChange={setEmail} autoComplete="email" />
                     )}
+                    {mode === "request" ? (
+                      <label className="block">
+                        <span className="mb-1.5 flex items-baseline justify-between text-sm font-semibold">
+                          What do you need it for?
+                          <span className="text-xs font-normal text-on-surface-variant">Optional</span>
+                        </span>
+                        <textarea
+                          value={note}
+                          rows={4}
+                          maxLength={2000}
+                          onChange={(e) => setNote(e.target.value)}
+                          className="w-full rounded-xl border border-outline-variant bg-surface-container-lowest px-4 py-3 text-base outline-none transition focus:border-primary focus:ring-4 focus:ring-primary/15"
+                        />
+                      </label>
+                    ) : (
                     <Field
                       label="Password"
                       type={show ? "text" : "password"}
@@ -264,6 +308,7 @@ export function AuthScreen({
                         </button>
                       }
                     />
+                    )}
                     <AnimatePresence>
                       {error && (
                         <motion.p
@@ -278,7 +323,13 @@ export function AuthScreen({
                       )}
                     </AnimatePresence>
                     <Button type="submit" size="lg" className="h-12 w-full text-base" disabled={busy}>
-                      {busy ? "One moment…" : mode === "signin" ? "Sign in" : "Create account"}
+                      {busy
+                        ? "One moment…"
+                        : mode === "signin"
+                          ? "Sign in"
+                          : mode === "request"
+                            ? "Send request"
+                            : "Create account"}
                       {!busy && <ArrowRight aria-hidden />}
                     </Button>
                     {mode === "signup" && (
@@ -286,7 +337,13 @@ export function AuthScreen({
                         Every account starts as a member. Partners and staff are approved from your profile.
                       </p>
                     )}
+                    {mode === "request" && (
+                      <p className="text-center text-xs text-on-surface-variant">
+                        The Center reviews each request and replies by email.
+                      </p>
+                    )}
                   </form>
+                  )}
                 </motion.div>
               </AnimatePresence>
 

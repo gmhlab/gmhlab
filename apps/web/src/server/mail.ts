@@ -1,7 +1,7 @@
 /**
  * Server-only mail delivery for the site's forms, through Resend's REST API
- * (no SDK — one `fetch`). Every contact inquiry and newsletter signup lands
- * in one inbox, the Center's.
+ * (no SDK — one `fetch`). Every contact inquiry, newsletter signup and
+ * account request (app/api/auth/request) lands in one inbox, the Center's.
  *
  * Configuration (Vercel project env, or `apps/web/.env.local` in dev):
  *
@@ -13,7 +13,7 @@
  *     a gwu.edu address unless GW verifies that domain with Resend.
  *   - `MAIL_TO` — optional, defaults to the Center's address below.
  *   - `MAIL_BCC` — optional, comma-separated. Blind copies of every send
- *     (contact and newsletter alike), so a second inbox keeps duplicates
+ *     (contact, newsletter and account requests alike), so a second inbox keeps duplicates
  *     without the Center's recipients seeing it. Best-effort: if Resend
  *     refuses the copy, the send is retried without it. Copies to anyone but
  *     the Resend account's owner need a domain verified in Resend first.

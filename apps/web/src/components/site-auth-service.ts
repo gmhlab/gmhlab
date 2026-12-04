@@ -64,7 +64,7 @@ export const siteAuthService: AuthService = {
   },
 
   async register() {
-    throw new Error("Sign-up is closed. Sign in with the workspace password.");
+    throw new Error("Sign-up is closed. Request an account from the sign-in page.");
   },
 
   logout: () => mock.logout(),
