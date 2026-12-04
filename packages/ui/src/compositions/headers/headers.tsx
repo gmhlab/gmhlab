@@ -103,7 +103,13 @@ export function HeaderAuth({
 
   /* Figma only draws a 375 and a 1200 frame, so the switch point is a call:
    * the hamburger is mobile-only (< 600px) and tablet gets the full inline
-   * nav, which it has the width for as long as the row is allowed to wrap. */
+   * nav, which it has the width for as long as the row is allowed to wrap.
+   *
+   * Both trees are always rendered and headers.css picks one at 600px. The
+   * switch used to be `isMobile` from useMediaQuery, whose server snapshot is
+   * false — so a phone got the desktop nav in the SSR HTML (a wrapped stack
+   * of every link) until hydration swapped in the hamburger. The query now
+   * only closes the sheet if the viewport grows past mobile while it is open. */
   const { isMobile } = useMediaQuery();
 
   const userButtons = (
@@ -174,130 +180,131 @@ export function HeaderAuth({
     </NavigationMenu>
   );
 
-  if (isMobile) {
-    return (
-      <Dialog open={open} onOpenChange={setOpen}>
-        <DialogTrigger
-          render={
-            <Button
-              size="icon"
-              variant="ghost"
-              aria-label="Toggle navigation menu"
-            />
-          }
-        >
-          <IconMenu />
-        </DialogTrigger>
-        <DialogContent
-          className="navigation-dialog"
-          aria-label="Site navigation"
-          showCloseButton={false}
-        >
-          <Flex
-            className="navigation-dialog-bar"
-            alignPrimary="space-between"
-            alignSecondary="center"
-          >
-            {logo}
-            <DialogClose
-              render={
-                <Button
-                  size="icon"
-                  variant="ghost"
-                  aria-label="Close navigation menu"
-                />
-              }
-            >
-              <IconX />
-            </DialogClose>
-          </Flex>
-          <div className="navigation-dialog-nav">
-            {renderNavigation({
-              items: navItems.filter((item) => !item.desktopOnly),
-              stacked: true,
-              onNavigate: () => setOpen(false),
-            })}
-          </div>
-          {user ? (
-            <Flex
-              className="navigation-dialog-user"
-              direction="column"
-              alignPrimary="center"
-              alignSecondary="center"
-              gap="200"
-            >
-              <Avatar>
-                {user.avatar && (
-                  <AvatarImage src={user.avatar} alt={user.name} />
-                )}
-                <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
-              </Avatar>
-              <Label>{user.name}</Label>
-              {onProfile && (
-                <Button
-                  size="sm"
-                  onClick={() => {
-                    setOpen(false);
-                    onProfile();
-                  }}
-                >
-                  {profileLabel}
-                </Button>
-              )}
-              <Button variant="ghost" size="sm" onClick={onLogout}>
-                Log out
-              </Button>
-            </Flex>
-          ) : (
-            <Flex
-              className="navigation-dialog-actions"
-              alignSecondary="center"
-              gap="300"
-            >
-              {userButtons}
-            </Flex>
-          )}
-        </DialogContent>
-      </Dialog>
-    );
-  }
-
   return (
-    <Flex className="header-actions" alignSecondary="center" gap="600">
-      {renderNavigation({ items: navItems })}
-      {user ? (
-        <DropdownMenu>
-          <DropdownMenuTrigger className="header-auth-avatar-button">
-            <Avatar>
-              {user.avatar && <AvatarImage src={user.avatar} alt={user.name} />}
-              <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
-            </Avatar>
-            <IconChevronDown />
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuItem onClick={onProfile}>
-              <Flex gap="200" alignSecondary="center">
+    <>
+      <div className="header-mobile">
+        <Dialog open={open && isMobile} onOpenChange={setOpen}>
+          <DialogTrigger
+            render={
+              <Button
+                size="icon"
+                variant="ghost"
+                aria-label="Toggle navigation menu"
+              />
+            }
+          >
+            <IconMenu />
+          </DialogTrigger>
+          <DialogContent
+            className="navigation-dialog"
+            aria-label="Site navigation"
+            showCloseButton={false}
+          >
+            <Flex
+              className="navigation-dialog-bar"
+              alignPrimary="space-between"
+              alignSecondary="center"
+            >
+              {logo}
+              <DialogClose
+                render={
+                  <Button
+                    size="icon"
+                    variant="ghost"
+                    aria-label="Close navigation menu"
+                  />
+                }
+              >
+                <IconX />
+              </DialogClose>
+            </Flex>
+            <div className="navigation-dialog-nav">
+              {renderNavigation({
+                items: navItems.filter((item) => !item.desktopOnly),
+                stacked: true,
+                onNavigate: () => setOpen(false),
+              })}
+            </div>
+            {user ? (
+              <Flex
+                className="navigation-dialog-user"
+                direction="column"
+                alignPrimary="center"
+                alignSecondary="center"
+                gap="200"
+              >
                 <Avatar>
                   {user.avatar && (
                     <AvatarImage src={user.avatar} alt={user.name} />
                   )}
                   <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
                 </Avatar>
-                <Flex direction="column">
-                  <TextStrong>{user.name}</TextStrong>
-                  <TextSmall>{profileLabel}</TextSmall>
-                </Flex>
+                <Label>{user.name}</Label>
+                {onProfile && (
+                  <Button
+                    size="sm"
+                    onClick={() => {
+                      setOpen(false);
+                      onProfile();
+                    }}
+                  >
+                    {profileLabel}
+                  </Button>
+                )}
+                <Button variant="ghost" size="sm" onClick={onLogout}>
+                  Log out
+                </Button>
               </Flex>
-            </DropdownMenuItem>
-            <DropdownMenuItem onClick={onLogout}>Log out</DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      ) : (
-        <Flex className="header-auth" alignSecondary="center" gap="300">
-          {userButtons}
-        </Flex>
-      )}
-    </Flex>
+            ) : (
+              <Flex
+                className="navigation-dialog-actions"
+                alignSecondary="center"
+                gap="300"
+              >
+                {userButtons}
+              </Flex>
+            )}
+          </DialogContent>
+        </Dialog>
+      </div>
+      <Flex className="header-actions" alignSecondary="center" gap="600">
+        {renderNavigation({ items: navItems })}
+        {user ? (
+          <DropdownMenu>
+            <DropdownMenuTrigger className="header-auth-avatar-button">
+              <Avatar>
+                {user.avatar && (
+                  <AvatarImage src={user.avatar} alt={user.name} />
+                )}
+                <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
+              </Avatar>
+              <IconChevronDown />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem onClick={onProfile}>
+                <Flex gap="200" alignSecondary="center">
+                  <Avatar>
+                    {user.avatar && (
+                      <AvatarImage src={user.avatar} alt={user.name} />
+                    )}
+                    <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
+                  </Avatar>
+                  <Flex direction="column">
+                    <TextStrong>{user.name}</TextStrong>
+                    <TextSmall>{profileLabel}</TextSmall>
+                  </Flex>
+                </Flex>
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={onLogout}>Log out</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        ) : (
+          <Flex className="header-auth" alignSecondary="center" gap="300">
+            {userButtons}
+          </Flex>
+        )}
+      </Flex>
+    </>
   );
 }
 
@@ -364,9 +371,7 @@ export function Header({
       >
         <div className="header-brand">
           {lockup && <div className="header-brand-lockup">{lockup}</div>}
-          <div
-            className={clsx("header-brand-compact", lockup && "has-lockup")}
-          >
+          <div className={clsx("header-brand-compact", lockup && "has-lockup")}>
             {logo}
             {wordmark && (
               /* With a logo, the logo is already the home link and its
@@ -405,7 +410,10 @@ export function Header({
   );
 }
 
-export type UtilityBarProps = Omit<SectionProps, "variant" | "padding" | "src"> & {
+export type UtilityBarProps = Omit<
+  SectionProps,
+  "variant" | "padding" | "src"
+> & {
   /** Left slot — typically the parent institution. Hidden below 640px. */
   start?: ReactNode;
   /** Right slot — a few utility links (Give · Contact). */
@@ -416,7 +424,12 @@ export type UtilityBarProps = Omit<SectionProps, "variant" | "padding" | "src"> 
  * line on the left, utility links on the right. It is NOT sticky — render it
  * before `<Header>` and it scrolls away while the header pins.
  */
-export function UtilityBar({ className, start, end, ...props }: UtilityBarProps) {
+export function UtilityBar({
+  className,
+  start,
+  end,
+  ...props
+}: UtilityBarProps) {
   return (
     <Section
       className={clsx("utility-bar", className)}
@@ -426,7 +439,12 @@ export function UtilityBar({ className, start, end, ...props }: UtilityBarProps)
       aria-label="Utility"
       {...props}
     >
-      <Flex container alignPrimary="space-between" alignSecondary="center" gap="400">
+      <Flex
+        container
+        alignPrimary="space-between"
+        alignSecondary="center"
+        gap="400"
+      >
         <span className="utility-bar-start">{start}</span>
         <span className="utility-bar-end">{end}</span>
       </Flex>

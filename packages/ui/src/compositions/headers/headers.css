@@ -117,7 +117,18 @@
  * Figma's Mobile variant (24px padding, 40px mark, hamburger), at or above it
  * the Desktop variant (32px padding, 48px mark, inline nav). It must stay in
  * step with the `isMobile` branch in headers.tsx — the two halves of the same
- * switch. */
+ * switch. Both trees are in the DOM (no SSR flash); these rules pick one. */
+.header .header-mobile {
+  display: none;
+}
+@media (max-width: 599.98px) {
+  .header .header-mobile {
+    display: flex;
+  }
+  .header .header-actions {
+    display: none;
+  }
+}
 
 /* `.section` hard-codes the inline padding to space-600, so the desktop 32px
  * needs `.header.section` to outspecify it. */
