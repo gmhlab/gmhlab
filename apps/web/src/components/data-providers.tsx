@@ -6,9 +6,9 @@ import {
   configureMockWorkspace,
   mockAccountService,
   mockProjectRoomService,
-  mockWorkspaceAuthService,
 } from "@gmhlab/core/mocks";
 import { WORKSPACE_DEMO_SEED } from "@/content/workspace-demo-accounts";
+import { siteAuthService } from "./site-auth-service";
 import {
   siteContactService,
   siteNewsletterService,
@@ -20,9 +20,9 @@ import {
  * The site's backends — swap them here and nothing else changes.
  * Module-level so the reference is stable.
  *
- * Auth is core's demo workspace backend (`@gmhlab/core/mocks`, localStorage):
- * open sign-up and four seeded demo accounts, shared with the workspace
- * services in `workspace-providers.tsx`. A real auth backend replaces it here
+ * Auth is `siteAuthService`: any username with the shared password (checked
+ * server-side), signing into core's demo workspace backend (`@gmhlab/core/mocks`,
+ * localStorage), shared with the workspace services in `workspace-providers.tsx`. A real auth backend replaces it here
  * and the workspace services there. Pricing and products are the workspace
  * storefront's catalogue (`content/dashboard-modules.ts`).
  *
@@ -34,7 +34,7 @@ import {
 configureMockWorkspace(WORKSPACE_DEMO_SEED);
 
 const SERVICES: DataServices = {
-  auth: mockWorkspaceAuthService,
+  auth: siteAuthService,
   pricing: sitePricingService,
   products: siteProductsService,
   // Both email the Center's inbox (globalmh@gwu.edu) through the route

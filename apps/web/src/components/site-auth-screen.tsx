@@ -1,13 +1,9 @@
 "use client";
 
 import { type AuthMode, AuthScreen } from "@gmhlab/blocks";
-import { DEMO_PASSWORD } from "@gmhlab/core/mocks";
 import { useAuth } from "@gmhlab/data";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
-import { WORKSPACE_DEMO_ACCOUNTS } from "@/content/workspace-demo-accounts";
-
-const DEMO_ACCOUNTS = WORKSPACE_DEMO_ACCOUNTS;
 
 /** Only same-site paths, so `?next=` can't bounce someone off-site. */
 function safeNext(next: string | null) {
@@ -19,7 +15,8 @@ export function SiteAuthScreen() {
   const { user, isReady, login, register } = useAuth();
   const params = useSearchParams();
   const router = useRouter();
-  const mode: AuthMode = params.get("mode") === "signup" ? "signup" : "signin";
+  // Sign-up is closed: any username with the workspace password signs in.
+  const mode: AuthMode = "signin";
   const next = safeNext(params.get("next"));
 
   // Already signed in (or just signed in): go on to the workspace.
@@ -30,11 +27,11 @@ export function SiteAuthScreen() {
   return (
     <AuthScreen
       mode={mode}
-      onModeChange={(m) => router.replace(m === "signup" ? `/login?mode=signup` : `/login`, { scroll: false })}
+      onModeChange={() => router.replace("/login", { scroll: false })}
       onSignIn={login}
       onRegister={register}
-      demoAccounts={DEMO_ACCOUNTS}
-      demoPassword={DEMO_PASSWORD}
+      allowSignUp={false}
+      identifier="username"
     />
   );
 }

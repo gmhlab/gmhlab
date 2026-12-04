@@ -61,6 +61,7 @@ export type HeaderAuthProps = {
   /** Signed-in user; omit (or pass null) for the logged-out state. */
   user?: HeaderAuthUser | null;
   onLogin?: () => void;
+  /** Omit to hide the Register button (sign-up closed). */
   onRegister?: () => void;
   onLogout?: () => void;
   /**
@@ -117,9 +118,11 @@ export function HeaderAuth({
       <Button size="sm" onClick={onLogin}>
         Sign in
       </Button>
-      <Button variant="accent" size="sm" onClick={onRegister}>
-        Register
-      </Button>
+      {onRegister && (
+        <Button variant="accent" size="sm" onClick={onRegister}>
+          Register
+        </Button>
+      )}
     </>
   );
 

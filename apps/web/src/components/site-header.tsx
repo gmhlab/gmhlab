@@ -57,7 +57,6 @@ export function SiteHeader() {
       activeHref={activeHref}
       user={user ? { name: user.name, avatar: user.avatar } : null}
       onLogin={() => router.push("/login")}
-      onRegister={() => router.push("/login?mode=signup")}
       onLogout={logout}
       onProfile={() => router.push("/dashboard")}
       profileLabel="Open your dashboard"

@@ -16,6 +16,10 @@ export type AuthScreenProps = {
   /** Resolve on success; reject with a message to show. */
   onSignIn: (credentials: Credentials) => Promise<void>;
   onRegister: (registration: Registration) => Promise<void>;
+  /** false closes sign-up: the screen is sign-in only, whatever `mode` says. */
+  allowSignUp?: boolean;
+  /** What the sign-in field asks for. "username" takes any text and passes it as `email`. */
+  identifier?: "email" | "username";
   /** One-click demo sign-ins. Omit in production. */
   demoAccounts?: DemoAccountOption[];
   demoPassword?: string;
@@ -86,6 +90,8 @@ export function AuthScreen({
   onModeChange,
   onSignIn,
   onRegister,
+  allowSignUp = true,
+  identifier = "email",
   demoAccounts,
   demoPassword,
   siteHref = "/",
@@ -94,6 +100,7 @@ export function AuthScreen({
   highlights = DEFAULT_HIGHLIGHTS,
   footer,
 }: AuthScreenProps) {
+  if (!allowSignUp) mode = "signin";
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -219,20 +226,26 @@ export function AuthScreen({
                   <h2 className="font-serif text-[2rem] leading-tight">
                     {mode === "signin" ? "Welcome back" : "Create your account"}
                   </h2>
-                  <p className="mt-2 text-on-surface-variant">
-                    {mode === "signin" ? "New here? " : "Already have an account? "}
-                    <button
-                      type="button"
-                      onClick={() => switchTo(mode === "signin" ? "signup" : "signin")}
-                      className="font-semibold text-primary underline-offset-4 hover:underline"
-                    >
-                      {mode === "signin" ? "Create a free account" : "Sign in"}
-                    </button>
-                  </p>
+                  {allowSignUp && (
+                    <p className="mt-2 text-on-surface-variant">
+                      {mode === "signin" ? "New here? " : "Already have an account? "}
+                      <button
+                        type="button"
+                        onClick={() => switchTo(mode === "signin" ? "signup" : "signin")}
+                        className="font-semibold text-primary underline-offset-4 hover:underline"
+                      >
+                        {mode === "signin" ? "Create a free account" : "Sign in"}
+                      </button>
+                    </p>
+                  )}
 
                   <form onSubmit={submit} className="mt-8 space-y-4">
                     {mode === "signup" && <Field label="Full name" value={name} onChange={setName} autoComplete="name" />}
-                    <Field label="Email" type="email" value={email} onChange={setEmail} autoComplete="email" />
+                    {mode === "signin" && identifier === "username" ? (
+                      <Field label="Username" value={email} onChange={setEmail} autoComplete="username" />
+                    ) : (
+                      <Field label="Email" type="email" value={email} onChange={setEmail} autoComplete="email" />
+                    )}
                     <Field
                       label="Password"
                       type={show ? "text" : "password"}
