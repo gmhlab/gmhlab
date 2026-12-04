@@ -1,6 +1,6 @@
 import { ContactPage } from "@gmhlab/blocks";
-import type { Metadata } from "next";
 
+import { INDEX_METADATA } from "@/page-metadata";
 import { SiteContactForm } from "@/components/site-contact-form";
 import {
   CENTER_LOCATION,
@@ -9,11 +9,7 @@ import {
   CONTACT_TOPICS,
 } from "@/content";
 
-export const metadata: Metadata = {
-  title: "Contact | GW Global Mental Health",
-  description:
-    "Research partnerships, EQUIP training, students and media — and where to find mental health support, which the Center does not provide.",
-};
+export const metadata = INDEX_METADATA.contact;
 
 /* A server component, unlike the other routes: every prop is data, and the
    form — the one piece that needs a function — arrives as a client element. */

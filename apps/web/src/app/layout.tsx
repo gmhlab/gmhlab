@@ -1,17 +1,26 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { ReactNode } from "react";
 import { DataProviders } from "../components/data-providers";
 import { ThemeProvider } from "../components/theme-provider";
+import { HOME_DESCRIPTION, HOME_TITLE, SITE_NAME } from "../page-metadata";
 import { SITE_ORIGIN } from "../site-origin";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "GW Global Mental Health",
-  // The home page's description (its hero's own line); every other public
-  // page sets its own (src/page-metadata.ts).
-  description:
-    "The GW Center for Global Mental Health studies why effective mental health care fails to reach most of the world, and builds, tests and hands over the systems that close that distance.",
+  // The home page's title and description; every other public page sets its
+  // own. All of them are written in src/page-metadata.ts.
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
+  openGraph: {
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    siteName: SITE_NAME,
+    type: "website",
+    locale: "en_US",
+  },
   // Absolute URLs (Open Graph images and the like) point at the real domain
   // whichever host served the page. Indexing is decided per host in
   // next.config.ts and app/robots.ts, not here: a <meta> tag that varied by
@@ -68,6 +77,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               in (dashboard)/layout.tsx. */}
           <DataProviders>{children}</DataProviders>
         </ThemeProvider>
+        {/* Vercel Web Analytics and Speed Insights: cookieless, so no consent
+            banner. They report only from Vercel deployments, to the project's
+            Analytics and Speed Insights tabs (enable both there). */}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

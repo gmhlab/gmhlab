@@ -26,9 +26,6 @@
  *
  * Open questions for the Center — each one is a guess until confirmed:
  *
- *   - **The Center's name.** Kohrt's bio and the About page say "Center for
- *     Global Mental Health *Equity*"; the crest, the footer © line and the
- *     site title drop "Equity". The address block uses the crest's name.
  *   - **Reply time.** `CONTACT_REPLY_TIME` is a placeholder the Center has
  *     not committed to. It is a promise to every sender — confirm the number
  *     or drop the prop, which removes the line.

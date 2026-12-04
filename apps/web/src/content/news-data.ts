@@ -138,7 +138,7 @@ export const NEWS: NewsArticle[] = [
     body: [
       {
         type: "paragraph",
-        text: "**June 18, 2025** is a day to remember. I walked through the doors of the Center for Global Mental Health Equity for the first time. This wouldn’t have been possible without the invaluable support and guidance of Dr. Sauharda Rai. As an international medical graduate and an aspiring psychiatrist with a deep interest in community psychiatry and medical anthropology, meeting Dr. Kohrt and the incredible team here finally became a dream come true.",
+        text: "**June 18, 2025** is a day to remember. I walked through the doors of the Center for Global Mental Health for the first time. This wouldn’t have been possible without the invaluable support and guidance of Dr. Sauharda Rai. As an international medical graduate and an aspiring psychiatrist with a deep interest in community psychiatry and medical anthropology, meeting Dr. Kohrt and the incredible team here finally became a dream come true.",
       },
       { type: "heading", text: "Day 1: Connecting the CCMHP to the Center" },
       {
@@ -188,7 +188,7 @@ export const NEWS: NewsArticle[] = [
     body: [
       {
         type: "paragraph",
-        text: "As we mark the conclusion of the Nepal Mental Health Research Series (July 2021–March 2025), we extend our sincere gratitude to every participant, speaker, and supporter who made this journey meaningful. This webinar series was conducted by TPO Nepal in close coordination with the Center for Global Mental Health Equity, George Washington University as part of the capacity-building initiative of the [RESHAPE](/projects/reshape) project. The series aimed to build the capacity of early and mid-career mental and behavioral health researchers through sessions led by a diverse group of professionals working on global mental health, offering skill-building, shared experiences, and insights for future directions.",
+        text: "As we mark the conclusion of the Nepal Mental Health Research Series (July 2021–March 2025), we extend our sincere gratitude to every participant, speaker, and supporter who made this journey meaningful. This webinar series was conducted by TPO Nepal in close coordination with the Center for Global Mental Health, George Washington University as part of the capacity-building initiative of the [RESHAPE](/projects/reshape) project. The series aimed to build the capacity of early and mid-career mental and behavioral health researchers through sessions led by a diverse group of professionals working on global mental health, offering skill-building, shared experiences, and insights for future directions.",
       },
       {
         type: "stats",
@@ -253,7 +253,7 @@ export const NEWS: NewsArticle[] = [
       {
         type: "image",
         src: img(SHIGEMURA, "cover"),
-        alt: "Dr. Jun Shigemura beside the Center for Global Mental Health Equity sign",
+        alt: "Dr. Jun Shigemura beside the Center for Global Mental Health sign",
         caption: "Dr. Jun Shigemura at the Center.",
         size: "wide",
       },
@@ -353,7 +353,7 @@ export const NEWS: NewsArticle[] = [
     body: [
       {
         type: "paragraph",
-        text: "I am delighted to join the incredible team at the Centre for Global Mental Health Equity at George Washington University, under the mentorship of Dr. Brandon Kohrt, as a Postdoctoral Associate. This marks an exciting new chapter in my professional journey, building on my experience of implementing and evaluating global mental health programs in Nepal through the Center’s partner organization ([TPO-Nepal](https://www.tponepal.org/)), particularly focused on innovative and collaborative approaches of involving people with lived experiences of mental health conditions in reducing stigma, and improving access to mental health services in low-resourced settings. The Reducing Stigma Among Healthcare Providers ([RESHAPE](/projects/reshape)) and Ensuring Quality in Psychosocial and Mental Healthcare with Service Users ([EQUIP-SU](/projects/equip-su)) projects are examples of initiatives where I have collaborated with the Centre as a co-investigator.",
+        text: "I am delighted to join the incredible team at the Centre for Global Mental Health at George Washington University, under the mentorship of Dr. Brandon Kohrt, as a Postdoctoral Associate. This marks an exciting new chapter in my professional journey, building on my experience of implementing and evaluating global mental health programs in Nepal through the Center’s partner organization ([TPO-Nepal](https://www.tponepal.org/)), particularly focused on innovative and collaborative approaches of involving people with lived experiences of mental health conditions in reducing stigma, and improving access to mental health services in low-resourced settings. The Reducing Stigma Among Healthcare Providers ([RESHAPE](/projects/reshape)) and Ensuring Quality in Psychosocial and Mental Healthcare with Service Users ([EQUIP-SU](/projects/equip-su)) projects are examples of initiatives where I have collaborated with the Centre as a co-investigator.",
       },
       {
         type: "paragraph",
@@ -387,7 +387,7 @@ export const NEWS: NewsArticle[] = [
       },
       {
         type: "paragraph",
-        text: "Dr. Kohrt received the award on February 22, 2025, at the Consortium of Universities for Global Health (CUGH) conference in Atlanta, GA. This prestigious recognition highlights his groundbreaking work in advancing mental health equity, implementing innovative interventions, and advocating for policies that improve mental well-being worldwide.",
+        text: "Dr. Kohrt received the award on February 22, 2025, at the Consortium of Universities for Global Health (CUGH) conference in Atlanta, GA. This prestigious recognition highlights his groundbreaking work in widening access to mental health care, implementing innovative interventions, and advocating for policies that improve mental well-being worldwide.",
       },
       {
         type: "quote",
@@ -610,7 +610,7 @@ export const NEWS: NewsArticle[] = [
     body: [
       {
         type: "paragraph",
-        text: "We are delighted to announce the publication of \"Closing the Healing Gap\" in GW Research Magazine! This insightful article showcases the pioneering work at the GW Center for Global Mental Health Equity, spearheaded by Dr. Brandon Kohrt. His initiatives, deeply inspired by his time in Nepal, emphasize training community members to provide critical mental health support in underserved regions. [Read the full article here.](https://researchmagazine.gwu.edu/closing-healing-gap)",
+        text: "We are delighted to announce the publication of \"Closing the Healing Gap\" in GW Research Magazine! This insightful article showcases the pioneering work at the GW Center for Global Mental Health, spearheaded by Dr. Brandon Kohrt. His initiatives, deeply inspired by his time in Nepal, emphasize training community members to provide critical mental health support in underserved regions. [Read the full article here.](https://researchmagazine.gwu.edu/closing-healing-gap)",
       },
       { type: "heading", text: "Overview of our mission" },
       {
@@ -620,7 +620,7 @@ export const NEWS: NewsArticle[] = [
       { type: "heading", text: "Innovative tools and approaches" },
       {
         type: "paragraph",
-        text: "Central to these efforts is the [EQUIP](/innovations/equip) toolkit, which is designed to reduce stigma and improve access to mental health care on a global scale. This toolkit, along with other related projects, is being implemented both internationally and domestically, demonstrating a comprehensive approach to mental health equity.",
+        text: "Central to these efforts is the [EQUIP](/innovations/equip) toolkit, which is designed to reduce stigma and improve access to mental health care on a global scale. This toolkit, along with other related projects, is being implemented both internationally and domestically, demonstrating a comprehensive approach to fair access to mental health care.",
       },
       { type: "heading", text: "Global and local impact" },
       {
