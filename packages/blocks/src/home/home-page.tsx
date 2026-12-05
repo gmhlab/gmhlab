@@ -416,8 +416,10 @@ function HomeGapSection({ gap }: { gap: NonNullable<HomeContent["gap"]> }) {
                 // exported), so blocks spells the custom property with a cast.
                 style={{ "--cell-index": i } as CSSProperties}
               >
-                <circle cx="7" cy="4.6" r="3.1" />
-                <path d="M1.4 19 C1.4 11.6 12.6 11.6 12.6 19" />
+                {/* ui's Figure, inset by half the 1.4 stroke so the outline's
+                    outer edge is the kit figure's silhouette. */}
+                <circle cx="7" cy="6" r="2.8" />
+                <path d="M2.1 19 C2.1 14.8 3.8 12.3 7 12.3 C10.2 12.3 11.9 14.8 11.9 19" />
               </svg>
             ))}
           </div>

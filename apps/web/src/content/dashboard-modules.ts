@@ -136,20 +136,6 @@ export const ALL_DASHBOARD_MODULES: DashboardModule[] = [
     // No `nav`: it lives inside another module's page.
   },
   {
-    id: "projects",
-    icon: "folder",
-    title: "Project rooms",
-    tagline: "Resources for each project's partners",
-    description:
-      "One room per project you partner on: protocols, training materials, measures and contacts, kept apart so each team sees its own.",
-    href: "/dashboard/projects",
-    category: "Projects",
-    art: { kind: "glyph", name: "community" },
-    access: { kind: "project" },
-    includes: ["Protocols and measures", "Partner contacts", "Shared files"],
-    nav: "Workspace",
-  },
-  {
     id: "photos",
     icon: "images",
     title: "Photo library",
@@ -161,6 +147,20 @@ export const ALL_DASHBOARD_MODULES: DashboardModule[] = [
     art: { kind: "glyph", name: "lived-experience" },
     access: { kind: "project" },
     includes: ["Search by tag", "Credit and consent on every photo", "Field uploads"],
+    nav: "Workspace",
+  },
+  {
+    id: "projects",
+    icon: "folder",
+    title: "Project rooms",
+    tagline: "Resources for each project's partners",
+    description:
+      "One room per project you partner on: protocols, training materials, measures and contacts, kept apart so each team sees its own.",
+    href: "/dashboard/projects",
+    category: "Projects",
+    art: { kind: "glyph", name: "community" },
+    access: { kind: "project" },
+    includes: ["Protocols and measures", "Partner contacts", "Shared files"],
     nav: "Workspace",
   },
   {

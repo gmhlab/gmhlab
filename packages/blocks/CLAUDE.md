@@ -334,6 +334,13 @@ the page shows (`DemoNote`).
 
 - **Access is core's `canAccess`**, never re-derived here. `unlockHint` only
   phrases a rule for the UI.
+- **The home's module grid shows what the account can open, then only the
+  next step** (2026-12-05, the user's call: a wall of padlocks reads as
+  daunting, and the point is that people use these). `isNextStep` ranks a
+  module by the tier that opens it (open → member, project → partner, plan →
+  staff, tier → its own) and keeps locked ones one tier up; with `showStore`
+  on, buyable plan modules count too. Further-off modules stay in the sidebar
+  only, and the hero's "Modules open" has no "/total".
 - **The look is the lit language** (above, `shared/lit.css`): lit heroes
   (`.lit-hero` + `Aurora`), grain, art tiles (`.lit-art`), glass panels
   (`.lit-panel`), the sweep (`.lit-shine`), and the shell's canvas
@@ -350,6 +357,15 @@ the page shows (`DemoNote`).
   sidebar scrolls away. The sidebar `aside` also needs `self-start`.
 - **Logo overrides target `.logo-gmh > svg`** (where `logo.css` sets the roles,
   and again under `.dark`), with a `.dash` prefix to win on specificity.
+- **The graphics kit opens with the logo** (2026-12-05): the crest lockup and
+  both drawings of the mark, each in the designer's two colourways (full
+  colour on white, reversed on navy), as SVG or a 2400px transparent PNG.
+  The colourways are pinned in `dashboard.css` (`.dash-logo-art`), not taken
+  from the theme, so a download is the same file in light and dark mode. No
+  one-colour versions: the designer hasn't drawn any. The ground switcher
+  (paper / navy / gold) paints only the pieces after the logo, so it is not in
+  the hero: `GroundBar` heads those sections, sticky under the top bar, and
+  scrolls away with the last of them.
 - **Exports bake colour.** `bakeSvg` (graphics kit) inlines computed paint so a
   downloaded SVG looks right outside the page; the slide and signature tools
   read hex from the tokens at runtime (`useTokenColors`). Slides are always

@@ -8,6 +8,44 @@
  * Neutral white/black alphas are used for light and shade only.
  * Everything that moves stops under prefers-reduced-motion (bottom of file). */
 
+/* ── Logo downloads (graphics kit) ──
+ * Each tile pins one of the designer's two colourways whatever the theme, so
+ * a download is the same file in light and dark mode: full colour (navy ink)
+ * and reversed (white ink). Gold and the crest's globe detail are the same in
+ * both. logo.css sets the roles on the svg itself (`.dark .logo-gmh-crest >
+ * svg` is 0,2,1), so the doubled class out-ranks it whatever the stylesheet
+ * order; the crest's fixed 4rem height gives way to the tile's width. */
+.dash-logo-art.dash-logo-art[data-colourway] svg {
+  --logo-mark-ink: var(--gmh-color-navy);
+  --logo-crest-ink: var(--gmh-color-navy);
+  --logo-mark-gold: var(--gmh-color-mark-gold);
+  --logo-crest-gold: var(--gmh-color-mark-gold);
+  --logo-crest-detail: var(--gmh-color-navy);
+}
+.dash-logo-art.dash-logo-art[data-colourway="reversed"] svg {
+  --logo-mark-ink: var(--lit-on-navy);
+  --logo-crest-ink: var(--lit-on-navy);
+}
+.dash-logo-art.dash-logo-art[data-colourway] .logo-gmh-crest > svg {
+  height: auto;
+  width: 100%;
+}
+
+/* The graphics kit's ground switcher: a swatch per ground, drawn with the
+ * same fills as the tiles' .lit-art tones so the dot previews the tile. */
+.dash-ground-swatch {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: none;
+  border-radius: 999px;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--gmh-color-on-surface) 18%, transparent),
+    0 0 0 2px color-mix(in srgb, var(--gmh-color-surface) 70%, transparent);
+}
+.dash-ground-swatch[data-ground="paper"] { background: var(--gmh-color-surface); }
+.dash-ground-swatch[data-ground="navy"] { background: linear-gradient(150deg, var(--lit-navy), var(--lit-navy-deep)); }
+.dash-ground-swatch[data-ground="gold"] { background: linear-gradient(150deg, var(--lit-gold-pale), var(--lit-gold)); }
+
 .dash {
   --dash-sidebar-w: 17.5rem;
   --dash-dots: radial-gradient(color-mix(in srgb, var(--gmh-color-on-surface) 14%, transparent) 1px, transparent 1.2px);

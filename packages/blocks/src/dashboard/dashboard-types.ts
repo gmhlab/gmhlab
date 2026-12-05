@@ -1,4 +1,4 @@
-import type { Access, Tier } from "@gmhlab/core";
+import { type Access, type Tier, TIERS } from "@gmhlab/core";
 import type { ResearchGlyphName } from "@gmhlab/ui";
 import type { LitArt } from "../shared/lit";
 import type { ComponentType, ReactNode } from "react";
@@ -99,6 +99,40 @@ export function unlockHint(module: Pick<DashboardModule, "access" | "price">): s
     case "tier":
       return rule.min === "admin" ? "Admins only" : "For staff";
   }
+}
+
+/**
+ * The tier at which a module opens by rank alone: open modules are every
+ * member's, project modules a partner's, plan modules come with staff (or a
+ * purchase), and tier modules name their own.
+ */
+function tierOpening(access: Access): Tier {
+  switch (access.kind) {
+    case "open":
+      return "member";
+    case "project":
+      return "partner";
+    case "plan":
+      return "staff";
+    case "tier":
+      return access.min;
+  }
+}
+
+/**
+ * Whether a locked module is the account's *next step* — opened by the tier
+ * just above theirs (or, with the store on, buyable). The home shows these
+ * with their lock and hides everything further off, so a new member sees
+ * what they have and what comes next, not a wall of padlocks.
+ */
+export function isNextStep(
+  account: { tier: Tier },
+  module: Pick<DashboardModule, "access" | "price" | "soon">,
+  { buyable = false }: { buyable?: boolean } = {},
+): boolean {
+  if (module.soon) return false;
+  if (buyable && module.access.kind === "plan" && module.price !== undefined) return true;
+  return TIERS.indexOf(tierOpening(module.access)) === TIERS.indexOf(account.tier) + 1;
 }
 
 /* ── Home ─────────────────────────────────────────────────────────────── */

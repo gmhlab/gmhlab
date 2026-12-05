@@ -20,6 +20,7 @@ import {
   type DashboardLinkComponent,
   type DashboardModule,
   TIER_LABEL,
+  isNextStep,
   unlockHint,
 } from "./dashboard-types";
 import { ModuleIconGlyph } from "./dashboard-shell";
@@ -80,8 +81,8 @@ function greeting(date = new Date()) {
 
 /**
  * The workspace home: a lit navy hero with the account's learning progress,
- * the courses to continue, every module as a tilt tile (locked ones say what
- * unlocks them) and the storefront — plans and buyable add-ons, off by
+ * the courses to continue, the modules the account can open as tilt tiles
+ * (plus only the next step up, locked, saying what opens it) and the storefront — plans and buyable add-ons, off by
  * default. The noticeboard sits right under the hero.
  */
 export function DashboardHome({
@@ -111,9 +112,19 @@ export function DashboardHome({
       lessons,
       certificates: Object.values(progress).filter((p) => p.certifiedAt).length,
       unlocked: modules.filter((m) => !m.soon && canAccess(account, m)).length,
-      available: modules.filter((m) => !m.soon).length,
     };
   }, [account, courses, modules, progress]);
+
+  /* The home shows what the account can open, then only the next step up,
+     still locked — never every padlock in the workspace. Further-off modules
+     stay in the sidebar. */
+  const shownModules = useMemo(() => {
+    const open = modules.filter((m) => canAccess(account, m));
+    const next = modules.filter(
+      (m) => !canAccess(account, m) && isNextStep(account, m, { buyable: showStore }),
+    );
+    return [...open, ...next];
+  }, [account, modules, showStore]);
 
   const continuing = useMemo(
     () =>
@@ -129,14 +140,14 @@ export function DashboardHome({
   /* With no courses (the app has switched learning off), the hero drops its
      progress ring and lesson counts rather than showing zeros. */
   const learning = courses.length > 0;
-  const tiles = [
+  const tiles: { label: string; value: number; suffix?: string }[] = [
     ...(learning
       ? [
           { label: "Lessons done", value: stats.done },
           { label: "Certificates", value: stats.certificates },
         ]
       : []),
-    { label: "Modules open", value: stats.unlocked, suffix: `/${stats.available}` },
+    { label: "Modules open", value: stats.unlocked },
   ];
 
   return (
@@ -372,9 +383,16 @@ export function DashboardHome({
 
       {/* ── Modules ── */}
       <section>
-        <SectionTitle title="Your modules" description="Everything in the workspace. Locked tiles say what opens them." />
+        <SectionTitle
+          title="Your modules"
+          description={
+            shownModules.some((m) => !canAccess(account, m))
+              ? "Everything open to you, then what comes next. Locked tiles say what opens them."
+              : "Everything open to you."
+          }
+        />
         <Stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
-          {modules.map((m, i) => {
+          {shownModules.map((m, i) => {
             const open = canAccess(account, m) && !m.soon;
             const tile = (
               <TiltCard

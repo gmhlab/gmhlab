@@ -27,16 +27,20 @@ export function useSvgId(prefix: string): string {
 }
 
 /**
- * The kit's person figure — head and shoulders on a 14x20 grid, the same
- * glyph the home page's care-gap field is drawn in. A nested <svg> rather than
- * a <symbol> + <use>, so it needs no id and inherits fill/stroke from its
- * parent group.
+ * The kit's person figure — head and shoulders on a 14x20 grid, drawn to the
+ * logo's proportions: the gap between head and body is 0.3 of the head's
+ * diameter (the mark's people: 39.5 units under a 130-unit head), and the
+ * body's top is rounded to echo the head rather than a flat dome. The home
+ * page's care-gap field draws the same figure as an outline, inset by half
+ * its stroke so the silhouettes match — change both together. A nested <svg>
+ * rather than a <symbol> + <use>, so it needs no id and inherits fill/stroke
+ * from its parent group.
  */
 export function Figure(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 14 20" overflow="visible" {...props}>
-      <circle cx="7" cy="4.6" r="3.1" />
-      <path d="M1.4 19 C1.4 11.6 12.6 11.6 12.6 19 Z" />
+      <circle cx="7" cy="6" r="3.5" />
+      <path d="M1.4 19 C1.4 14.4 3.2 11.6 7 11.6 C10.8 11.6 12.6 14.4 12.6 19 Z" />
     </svg>
   );
 }

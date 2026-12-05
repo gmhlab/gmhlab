@@ -11,6 +11,12 @@ import "./graphics.css";
  * the Center's records need. `publication` (an open book) is the stand-in for
  * a publication with no journal cover.
  *
+ * People are drawn to the logo's proportions, measured on the stroke's outer
+ * edge: the head-to-body gap is 0.3 of the head's width, the body 1.6 heads
+ * wide with a rounded top (see ui's `Figure`). The 1.75 stroke eats into a
+ * gap, so set it on the centre line at 0.6R + 1.75, where R is the head's
+ * outer radius.
+ *
  * Inside a glyph, `ink` and `gold` stand for the two graphic roles.
  */
 const ink = "var(--graphic-ink)";
@@ -30,10 +36,10 @@ const GLYPHS = {
   ),
   "young-people": (
     <>
-      <circle cx="17" cy="12" r="4.5" />
-      <path d="M8 41 C8 25 26 25 26 41" />
-      <circle cx="34" cy="22" r="3.5" stroke={gold} />
-      <path d="M27 41 C27 30 41 30 41 41" stroke={gold} />
+      <circle cx="16" cy="14.48" r="5.5" />
+      <path d="M6.67 41 C6.67 31.42 9.66 25.55 16 25.55 C22.34 25.55 25.33 31.42 25.33 41" />
+      <circle cx="36" cy="22.59" r="4" stroke={gold} />
+      <path d="M29.07 41 C29.07 34.97 31.29 31.27 36 31.27 C40.71 31.27 42.92 34.97 42.92 41" stroke={gold} />
     </>
   ),
   competency: (
@@ -55,10 +61,10 @@ const GLYPHS = {
   ),
   "task-sharing": (
     <>
-      <circle cx="12" cy="13" r="4" />
-      <path d="M5 33 C5 21 19 21 19 33" />
-      <circle cx="36" cy="13" r="4" />
-      <path d="M29 33 C29 21 43 21 43 33" />
+      <circle cx="12" cy="12.36" r="4.5" />
+      <path d="M4.28 33 C4.28 26.08 6.75 21.84 12 21.84 C17.25 21.84 19.73 26.08 19.73 33" />
+      <circle cx="36" cy="12.36" r="4.5" />
+      <path d="M28.27 33 C28.27 26.08 30.75 21.84 36 21.84 C41.25 21.84 43.73 26.08 43.73 33" />
       <path d="M13 39 Q24 46 35 39" stroke={gold} />
       <path d="M31 36.5 L35 39 L32 42.5" stroke={gold} />
     </>
