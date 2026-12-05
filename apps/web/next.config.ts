@@ -59,7 +59,10 @@ const nextConfig: NextConfig = {
       { source: "/news", destination: "/blog", permanent: true },
       { source: "/news/:slug", destination: "/blog/:slug", permanent: true },
       // Wix gave each publication a page; the bibliography is one page.
-      { source: "/publications/:slug", destination: "/publications", permanent: true },
+      // Dot-free slugs only: the journal covers are served from
+      // public/publications/*.jpg, and a bare `:slug` redirected every one of
+      // them to the page, so no cover loaded.
+      { source: "/publications/:slug([^.]+)", destination: "/publications", permanent: true },
       ...Object.entries(WIX_STAFF).map(([id, slug]) => ({
         source: `/staff/${id}/profile`,
         destination: `/team#${slug}`,
