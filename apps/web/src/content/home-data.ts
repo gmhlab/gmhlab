@@ -19,8 +19,9 @@
  *   - The hero has no side `image`, so it draws the contours fading into the
  *     GMH mark (the designer's "Contour hero — logo backdrop"), over a
  *     GW campus photo (Professors Gate) as its `background` (provenance in
- *     `./hero-images`). The research cards draw their theme's graphics-kit
- *     glyph (`PUBLICATION_THEME_GLYPHS`) rather than photographs.
+ *     `./hero-images`). The research cards draw their theme's illustration
+ *     (`THEME_SCENES`, blocks' shared scenes, 2026-12-05) with the heading
+ *     set over it, rather than photographs.
  *   - The "How we work" section is the live /about page's three pillars —
  *     Areas of Research, Capacity Building, Consultation — with their bullet
  *     lists condensed. Research and Capacity building keep the photo the
@@ -39,6 +40,7 @@ import {
   type HomeContent,
   PUBLICATION_THEME_GLYPHS,
   type PublicationTheme,
+  type SceneName,
 } from "@gmhlab/blocks";
 import { HOME_HERO_IMAGE } from "./hero-images";
 import { PROJECTS } from "./projects-data";
@@ -87,6 +89,19 @@ const THEME_COPY: Record<
     heading: "Maternal & perinatal",
     body: "Support for mothers through pregnancy and the first year, where depression is common and care is rare.",
   },
+};
+
+/**
+ * Each research line's illustration (blocks' shared scenes). Every theme has
+ * one, because which four lead is counted from the bibliography.
+ */
+const THEME_SCENES: Record<PublicationTheme, SceneName> = {
+  "Care delivery & systems": "clinic",
+  "Adolescent & child": "youth",
+  "Training & competency": "training",
+  "Measurement & validation": "measure",
+  "Stigma & discrimination": "welcome",
+  "Maternal & perinatal": "mother",
 };
 
 const THEME_COUNTS = Object.entries(
@@ -192,6 +207,7 @@ export const HOME_CONTENT: HomeContent = {
       href: "/publications",
       linkLabel: "Read the work",
       glyph: PUBLICATION_THEME_GLYPHS[theme],
+      scene: THEME_SCENES[theme],
     })),
   },
   partners: {

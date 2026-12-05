@@ -1,6 +1,10 @@
 import { type Access, type Tier, TIERS } from "@gmhlab/core";
 import type { ResearchGlyphName } from "@gmhlab/ui";
 import type { LitArt } from "../shared/lit";
+import type { SceneName } from "../shared/scenes";
+
+/** A module tile's illustration — one of the shared scenes. */
+export type ModuleSceneName = SceneName;
 import type { ComponentType, ReactNode } from "react";
 
 /**
@@ -63,6 +67,13 @@ export type DashboardModule = {
   href: string;
   category: string;
   art: ModuleArt;
+  /**
+   * The tile's illustration (the shared `Scene`): a flat navy-and-Buff scene of
+   * what the module is for, drawn in the fixed palette. With one, the tile
+   * shows the scene with the title set over it; without, the `art` cover.
+   * Give every module in a grid one, or none — one picture language per grid.
+   */
+  scene?: ModuleSceneName;
   icon: ModuleIcon;
   access: Access;
   /** Buyable on its own, in dollars. Only meaningful for `plan` access. */

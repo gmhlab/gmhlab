@@ -4,6 +4,7 @@ import { motion } from "motion/react";
 import { type DashboardLinkComponent, type DashboardModule, unlockHint } from "./dashboard-types";
 import { EASE } from "./kit";
 import { Cover } from "../shared/ornaments";
+import { Scene } from "../shared/scenes";
 
 const PlainLink: DashboardLinkComponent = ({ href, children, ...props }) => (
   <a href={href} {...props}>
@@ -12,7 +13,7 @@ const PlainLink: DashboardLinkComponent = ({ href, children, ...props }) => (
 );
 
 export type LockedModuleProps = {
-  module: Pick<DashboardModule, "title" | "tagline" | "art" | "access" | "price" | "includes">;
+  module: Pick<DashboardModule, "title" | "tagline" | "art" | "scene" | "access" | "price" | "includes">;
   /** The storefront (plans). */
   storeHref: string;
   /** Where access is requested (the profile). */
@@ -46,7 +47,7 @@ export function LockedModule({
         transition={{ duration: 0.6, ease: EASE }}
       >
         <div className="relative">
-          <Cover art={module.art} tone="navy" className="aspect-[21/9] w-full !rounded-none saturate-50" />
+          <Cover art={module.art} illustration={module.scene && <Scene name={module.scene} />} tone="navy" className="aspect-[21/9] w-full !rounded-none saturate-50" />
           <motion.div
             className="absolute inset-0 grid place-items-center"
             initial={{ scale: 0.6, opacity: 0 }}

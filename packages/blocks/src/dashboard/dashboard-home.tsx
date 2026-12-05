@@ -24,6 +24,7 @@ import {
   unlockHint,
 } from "./dashboard-types";
 import { ModuleIconGlyph } from "./dashboard-shell";
+import { Scene } from "../shared/scenes";
 import { Cover, FigureRule, LessonPath, Ornament, WaveRule } from "../shared/ornaments";
 import {
   ArtTile,
@@ -401,6 +402,8 @@ export function DashboardHome({
               >
                 <Cover
                   art={m.art}
+                  illustration={m.scene && <Scene name={m.scene} />}
+                  caption={m.scene ? m.title : undefined}
                   tone={toneAt(i)}
                   badge={<ModuleIconGlyph icon={m.icon} className="size-5" />}
                   className={cn("aspect-[16/10] w-full", !open && "grayscale-[0.45]")}
@@ -604,7 +607,7 @@ function Storefront({
               const inCart = cartIds.includes(m.id);
               return (
                 <TiltCard key={m.id} className="lit-panel flex gap-5 p-5" max={4}>
-                  <Cover art={m.art} tone={toneAt(i + 1)} className="size-28 shrink-0" />
+                  <Cover art={m.art} illustration={m.scene && <Scene name={m.scene} />} tone={toneAt(i + 1)} className="size-28 shrink-0" />
                   <div className="flex min-w-0 flex-1 flex-col">
                     <div className="flex items-start justify-between gap-3">
                       <div>

@@ -64,6 +64,8 @@ export function Cover({
   art,
   tone = "navy",
   photo,
+  illustration,
+  caption,
   badge,
   className,
   children,
@@ -76,10 +78,34 @@ export function Cover({
    * small in the corner.
    */
   photo?: string;
+  /**
+   * Build the cover around an illustration instead — an image URL or a drawn
+   * element (the shared `Scene`): shown as drawn, grain over it, and
+   * `caption` set over a navy foot. Takes precedence over `photo`.
+   */
+  illustration?: ReactNode;
+  /** The words set over an illustration — usually the module's name. */
+  caption?: ReactNode;
   badge?: ReactNode;
   className?: string;
   children?: ReactNode;
 }) {
+  if (illustration) {
+    return (
+      <div className={cn("lit-art lit-cover lit-cover-illustrated", className)} data-tone="navy">
+        <div className="lit-cover-illustration" aria-hidden>
+          {typeof illustration === "string" ? (
+            <img src={illustration} alt="" loading="lazy" decoding="async" />
+          ) : (
+            illustration
+          )}
+        </div>
+        {badge && <div className="lit-cover-badge">{badge}</div>}
+        {caption && <div className="lit-cover-caption">{caption}</div>}
+        {children}
+      </div>
+    );
+  }
   if (photo) {
     return (
       <div className={cn("lit-art lit-cover lit-cover-with-photo", className)} data-tone="navy">

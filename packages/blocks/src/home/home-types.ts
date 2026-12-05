@@ -9,6 +9,7 @@
  */
 
 import type { ResearchGlyphName } from "@gmhlab/ui";
+import type { SceneName } from "../shared/scenes";
 
 export type HomeLink = {
   label: string;
@@ -86,6 +87,12 @@ export type HomeFocusItem = {
    */
   image?: HomeImage;
   glyph?: ResearchGlyphName;
+  /**
+   * An illustration instead (the shared `Scene`), with the heading set over
+   * it. Wins over `image` and `glyph`. Give every card one or none — one
+   * picture language per grid.
+   */
+  scene?: SceneName;
 };
 
 /**

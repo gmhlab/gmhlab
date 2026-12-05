@@ -235,7 +235,9 @@ pre-lit stat band again, a `Section variant="brand"` under the hero with ui's
 tiles; don't move them back into the hero as glass tiles;
 the gap field sits on a glass panel; the research lines are `TiltCard` glass
 panels with `Cover` art on a lit band (graphics only, or photos only); the
-partners are glass tiles; the CTA is a lit card. Motion is progressive and
+partners are glass tiles (since 2026-12-05 a research card can take a
+`scene` — the shared illustrations, heading set over it — and `apps/web` gives
+all six themes one); the CTA is a lit card. Motion is progressive and
 server-safe: the hero rises in through CSS (`lit-enter`), and `useLitReveal`
 marks on-screen elements visible *before* enabling the hidden state.
 Everything is off under `prefers-reduced-motion`.
@@ -403,9 +405,17 @@ the page shows (`DemoNote`).
   paints dark gaps on a gold cover.
 - **Photographs lead where they exist** (2026-10-31). `Course.image` builds
   the course cover around a full-colour photo under a navy fade (`Cover
-  photo`), the glyph moving into the badge. **Module tiles stay graphics
-  only** — no photos in the home module grid (the user's call: one language
-  per grid, not a mix). `DashboardHome heroPhoto` and
+  photo`), the glyph moving into the badge. **Module tiles take no
+  photographs** — one language per grid, not a mix (the user's call). Since
+  2026-12-05 that language is moving to **illustrations** (the graphic
+  covers weren't working): `DashboardModule.scene` makes `Cover
+  illustration` show a flat, grainy navy-and-Buff scene with the module's
+  name set over a navy foot (`caption`). `apps/web` turns them on for every
+  module at once (every record sets `scene`); the reference is in
+  `apps/web/assets/module-art/`. The scenes are `shared/scenes.tsx`
+  (`Scene`), shared with the home research cards, drawn only in the fixed
+  palette (`--gmh-ref-gw-*`, mark gold), bottom third kept quiet for the
+  caption. `DashboardHome heroPhoto` and
   `PageHero backdrop` lay ui's `PhotoBackdrop` across the whole hero, but
   `.lit-hero-photo` overrides it to **full colour under a navy fade from the
   left** — the kit's duotone plus its wash turned a photo in a navy hero into

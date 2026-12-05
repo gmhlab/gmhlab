@@ -448,6 +448,36 @@
     padding: var(--gmh-space-300) var(--gmh-space-400);
   }
 }
+/* Framed (2026-12-05): a gradient frame in the brand's fixed colours —
+   gold (pale Buff to the mark's gold) and navy (Potomac to Navy Yard),
+   alternating gold, navy, gold — drawn as the figure's border-box
+   background under a transparent border, so the photo keeps its clip and
+   the figure keeps its usual lift above. Solid frames, an offset plate and
+   an inner mat line were tried first and read as too busy. */
+.home-approach-figure {
+  --approach-frame: linear-gradient(
+    135deg,
+    var(--gmh-color-fixed-gold-pale),
+    var(--gmh-color-fixed-gold) 45%,
+    var(--gmh-color-fixed-mark-gold)
+  );
+  background: var(--approach-frame) border-box;
+  border: 6px solid transparent;
+}
+.home-approach-item:nth-child(even) .home-approach-figure {
+  --approach-frame: linear-gradient(
+    135deg,
+    var(--gmh-ref-gw-potomac-80),
+    var(--gmh-color-fixed-navy) 50%,
+    var(--gmh-color-fixed-navy-deep)
+  );
+}
+.home-approach-item:nth-child(even) .home-approach-figure .home-approach-index {
+  background: color-mix(in srgb, var(--gmh-color-fixed-gold) 88%, transparent);
+  box-shadow: none;
+  color: var(--gmh-color-fixed-navy-deep);
+}
+
 /* Without a treatment `Image` is the bare img (no wrapper), so it is sized
    and cropped directly. */
 .home-approach-image {

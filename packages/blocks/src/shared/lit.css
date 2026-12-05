@@ -776,3 +776,66 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ── Illustrated covers (Cover illustration=…) ───────────────────────────
+   The module tiles' picture language: flat, grainy navy-and-Buff scenes
+   (shared/scenes.tsx, drawn in the fixed palette). The picture shows as
+   drawn; the kit's contour wash is off, the grain stays, and the caption
+   sits on a navy foot so white type passes contrast over any scene. */
+.lit-cover-illustrated::before {
+  content: none;
+}
+.lit-cover-illustration {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.lit-cover-illustration :is(img, svg) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--gmh-motion-easing-emphasized-decelerate, cubic-bezier(0.22, 1, 0.36, 1));
+}
+.group:hover .lit-cover-illustration :is(img, svg),
+.lit-tilt:hover .lit-cover-illustration :is(img, svg) {
+  transform: scale(1.05);
+}
+.lit-cover-illustration::before,
+.lit-cover-illustration::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+/* A light grain, as in the reference: enough to take the vector sheen off. */
+.lit-cover-illustration::before {
+  z-index: 1;
+  background-image: var(--graphic-grain);
+  mix-blend-mode: overlay;
+  opacity: 0.28;
+}
+.lit-cover-illustration::after {
+  z-index: 1;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--gmh-color-fixed-navy-deep) 88%, transparent) 0%,
+    color-mix(in srgb, var(--gmh-color-fixed-navy-deep) 58%, transparent) 32%,
+    transparent 56%
+  );
+}
+.lit-cover-caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 0.875rem 1rem 0.9rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.6rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: white;
+  text-wrap: balance;
+  text-shadow: 0 1px 12px color-mix(in srgb, var(--gmh-color-fixed-navy-deep) 70%, transparent);
+}
+.lit-cover-illustrated .lit-cover-badge:empty {
+  display: none;
+}

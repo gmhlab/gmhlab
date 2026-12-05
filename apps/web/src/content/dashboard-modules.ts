@@ -45,6 +45,7 @@ export const ALL_DASHBOARD_MODULES: DashboardModule[] = [
     href: "/dashboard/equip",
     category: "Training",
     art: { kind: "glyph", name: "competency" },
+    scene: "conversation",
     access: { kind: "open" },
     includes: ["Foundational helping skills, free", "Practice rating studio", "Certificates of completion"],
     nav: "Learn",
@@ -59,6 +60,7 @@ export const ALL_DASHBOARD_MODULES: DashboardModule[] = [
     href: "/dashboard/graphics",
     category: "Brand",
     art: { kind: "shape", name: "rising-rings" },
+    scene: "cut-paper",
     access: { kind: "open" },
     includes: ["11 research glyphs", "8 brand shapes", "SVG download"],
     nav: "Create",
@@ -73,6 +75,7 @@ export const ALL_DASHBOARD_MODULES: DashboardModule[] = [
     href: "/dashboard/brand",
     category: "Brand",
     art: { kind: "shape", name: "quarter-sun" },
+    scene: "swatches",
     access: { kind: "open" },
     includes: ["Live colour tokens", "Contrast checker", "Do and don't examples"],
     nav: "Create",
@@ -87,6 +90,7 @@ export const ALL_DASHBOARD_MODULES: DashboardModule[] = [
     href: "/dashboard/slides",
     category: "Brand",
     art: { kind: "shape", name: "arch" },
+    scene: "presentation",
     access: { kind: "open" },
     includes: ["PowerPoint export", "Five slide layouts", "PowerPoint tutorial"],
     nav: "Create",
@@ -101,6 +105,7 @@ export const ALL_DASHBOARD_MODULES: DashboardModule[] = [
     href: "/dashboard/signature",
     category: "Brand",
     art: { kind: "shape", name: "pill" },
+    scene: "letter",
     access: { kind: "open" },
     includes: ["Outlook and Gmail ready", "Copies as rich text"],
     nav: "Create",
@@ -115,6 +120,7 @@ export const ALL_DASHBOARD_MODULES: DashboardModule[] = [
     href: "/dashboard/equip/practice",
     category: "Training",
     art: { kind: "glyph", name: "measurement" },
+    scene: "rating",
     access: { kind: "plan", plan: "practitioner" },
     price: 29,
     includes: ["8 competency rating sheets", "6 scripted role plays", "Facilitator's guide"],
@@ -130,6 +136,7 @@ export const ALL_DASHBOARD_MODULES: DashboardModule[] = [
     href: "/dashboard/slides#templates",
     category: "Brand",
     art: { kind: "shape", name: "brackets" },
+    scene: "posters",
     access: { kind: "plan", plan: "practitioner" },
     price: 19,
     includes: ["A0 and 48×36 posters", "Project one-pager", "Report cover"],
@@ -145,6 +152,7 @@ export const ALL_DASHBOARD_MODULES: DashboardModule[] = [
     href: "/dashboard/photos",
     category: "Media",
     art: { kind: "glyph", name: "lived-experience" },
+    scene: "photographs",
     access: { kind: "project" },
     includes: ["Search by tag", "Credit and consent on every photo", "Field uploads"],
     nav: "Workspace",
@@ -159,6 +167,7 @@ export const ALL_DASHBOARD_MODULES: DashboardModule[] = [
     href: "/dashboard/projects",
     category: "Projects",
     art: { kind: "glyph", name: "community" },
+    scene: "village",
     access: { kind: "project" },
     includes: ["Protocols and measures", "Partner contacts", "Shared files"],
     nav: "Workspace",
@@ -173,6 +182,7 @@ export const ALL_DASHBOARD_MODULES: DashboardModule[] = [
     href: "/dashboard/equip",
     category: "Training",
     art: { kind: "glyph", name: "sensing" },
+    scene: "cohort",
     access: { kind: "plan", plan: "institution" },
     includes: ["Team seats", "Before/after comparisons", "Export to CSV"],
     soon: true,
@@ -188,6 +198,7 @@ export const ALL_DASHBOARD_MODULES: DashboardModule[] = [
     href: "/dashboard/handbook",
     category: "Lab",
     art: { kind: "glyph", name: "publication" },
+    scene: "handbook",
     access: { kind: "tier", min: "staff" },
     includes: ["New-starter checklist", "Data handling policy", "Authorship norms"],
     nav: "Lab",
@@ -202,6 +213,7 @@ export const ALL_DASHBOARD_MODULES: DashboardModule[] = [
     href: "/dashboard/admin",
     category: "Lab",
     art: { kind: "shape", name: "held" },
+    scene: "review",
     access: { kind: "tier", min: "admin" },
     includes: ["Bio review with a diff", "Access requests"],
     nav: "Lab",
@@ -216,6 +228,7 @@ export const ALL_DASHBOARD_MODULES: DashboardModule[] = [
     href: "/dashboard/project-admins",
     category: "Lab",
     art: { kind: "glyph", name: "community" },
+    scene: "keys",
     access: { kind: "tier", min: "admin" },
     includes: ["Admins per project", "Message board and featured publications rights"],
     nav: "Lab",
@@ -321,9 +334,8 @@ export const DASHBOARD_PLANS: PricingPlans = {
 };
 
 /** The modules the workspace shows: learning drops out when it is off. */
-export const DASHBOARD_MODULES: DashboardModule[] = EQUIP_ENABLED
-  ? ALL_DASHBOARD_MODULES
-  : ALL_DASHBOARD_MODULES.filter((m) => !isLearning(m.href));
+export const DASHBOARD_MODULES: DashboardModule[] =
+  EQUIP_ENABLED ? ALL_DASHBOARD_MODULES : ALL_DASHBOARD_MODULES.filter((m) => !isLearning(m.href));
 
 /**
  * The buyable modules as core `Product`s, so the storefront runs on

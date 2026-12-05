@@ -16,3 +16,4 @@ export {
   useLitReveal,
 } from "./lit"
 export * from "./ornaments"
+export * from "./scenes"

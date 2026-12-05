@@ -21,6 +21,7 @@ import {
 import { type CSSProperties, type ReactNode, useMemo } from "react";
 import { Aurora, TiltCard, toneAt, useLitReveal } from "../shared/lit";
 import { Cover } from "../shared/ornaments";
+import { Scene } from "../shared/scenes";
 import {
   gapLitCells,
   type HomeContent,
@@ -156,7 +157,14 @@ export function HomePage({ content }: { content: HomeContent }) {
                   style={{ "--lit-i": i } as CSSProperties}
                 >
                   <TiltCard className="home-focus-card lit-panel paper">
-                    {item.image ? (
+                    {item.scene ? (
+                      <Cover
+                        art={{ kind: "glyph", name: item.glyph ?? "publication" }}
+                        illustration={<Scene name={item.scene} />}
+                        caption={item.heading}
+                        className="home-focus-cover"
+                      />
+                    ) : item.image ? (
                       <Cover
                         art={{ kind: "glyph", name: item.glyph ?? "publication" }}
                         photo={item.image.src}
