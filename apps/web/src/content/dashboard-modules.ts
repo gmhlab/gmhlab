@@ -55,7 +55,7 @@ export const ALL_DASHBOARD_MODULES: DashboardModule[] = [
     title: "Brand studio",
     tagline: "Navy, gold and how to use them",
     description:
-      "The GMH palette read live from the design tokens, the rules that keep gold legible, a contrast checker and the type scale — copy any value in one click.",
+      "GW's palette and the navy island, read live from the design tokens: the rules that keep gold and blue legible, a contrast checker for the page or a navy band, and the type, corner and elevation scales — copy any value in one click.",
     href: "/dashboard/brand",
     category: "Brand",
     art: { kind: "shape", name: "quarter-sun" },
