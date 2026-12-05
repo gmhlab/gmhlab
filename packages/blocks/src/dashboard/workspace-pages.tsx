@@ -684,13 +684,50 @@ export type PhotoLibraryProps = {
   onRemove: (id: string) => Promise<unknown>;
   /** Suggested tags (project names, themes). */
   suggestedTags?: string[];
+  /**
+   * The lab's existing images, shown read-only after the uploads. They carry
+   * a licence and where they are used instead of a consent record, so the
+   * lightbox never claims consent for them.
+   */
+  collection?: LibraryPhoto[];
   note?: ReactNode | null;
+};
+
+/** An image the lab already has (a site asset), for the photo library. */
+export type LibraryPhoto = {
+  id: string;
+  src: string;
+  /** Describes the image; decorative uses elsewhere don't make it so here. */
+  alt: string;
+  caption: string;
+  credit: string;
+  licence?: string;
+  /** Where the original came from (opens in a new tab). */
+  source?: string;
+  /** Pages that show it; none means it is kept but unused. */
+  usedOn?: { label: string; href?: string }[];
+  note?: string;
+  tags: string[];
+  /** A logo or cover: drawn whole on a light padded tile, never cropped. */
+  mark?: boolean;
+};
+
+type WallEntry = {
+  id: string;
+  src: string;
+  alt: string;
+  caption: string;
+  credit: string;
+  tags: string[];
+  mark?: boolean;
+  upload?: Photo;
+  asset?: LibraryPhoto;
 };
 
 /**
  * The lab's photo library: a masonry wall with search and tag filters, a
- * lightbox with credit and consent, and an upload sheet that won't submit
- * without recorded consent.
+ * lightbox with credit and consent (uploads) or licence and use (the
+ * collection), and an upload sheet that won't submit without recorded consent.
  */
 export function PhotoLibrary({
   photos,
@@ -700,29 +737,52 @@ export function PhotoLibrary({
   onUpload,
   onRemove,
   suggestedTags = [],
+  collection = [],
   note,
 }: PhotoLibraryProps) {
   const [query, setQuery] = useState("");
   const [tag, setTag] = useState<string | null>(null);
-  const [open, setOpen] = useState<Photo | null>(null);
+  const [open, setOpen] = useState<WallEntry | null>(null);
   const [uploading, setUploading] = useState(false);
 
-  const tags = useMemo(() => [...new Set(photos.flatMap((p) => p.tags))].sort(), [photos]);
+  const entries = useMemo<WallEntry[]>(
+    () => [
+      ...photos.map((p) => ({ id: p.id, src: p.src, alt: p.caption, caption: p.caption, credit: `© ${p.credit}`, tags: p.tags, upload: p })),
+      ...collection.map((a) => ({ id: a.id, src: a.src, alt: a.alt, caption: a.caption, credit: a.credit, tags: a.tags, mark: a.mark, asset: a })),
+    ],
+    [photos, collection],
+  );
+  const tagCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const e of entries) for (const t of e.tags) counts.set(t, (counts.get(t) ?? 0) + 1);
+    return [...counts].sort(([a], [b]) => a.localeCompare(b));
+  }, [entries]);
+  const tags = useMemo(() => tagCounts.map(([t]) => t), [tagCounts]);
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return photos.filter(
-      (p) =>
-        (!tag || p.tags.includes(tag)) &&
-        (!q || `${p.caption} ${p.credit} ${p.tags.join(" ")}`.toLowerCase().includes(q)),
+    return entries.filter(
+      (e) =>
+        (!tag || e.tags.includes(tag)) &&
+        (!q || `${e.caption} ${e.credit} ${e.tags.join(" ")}`.toLowerCase().includes(q)),
     );
-  }, [photos, query, tag]);
+  }, [entries, query, tag]);
+
+  const chip = (active: boolean) =>
+    cn(
+      "rounded-full px-3 py-1.5 text-sm font-semibold transition",
+      active ? "bg-primary text-on-primary" : "bg-surface-container-high hover:bg-surface-container-highest",
+    );
 
   return (
     <div className="space-y-8">
       <PageHero
         eyebrow="Workspace"
         title="Photo library"
-        description="Photographs for lab use, each with its credit and recorded consent. Nothing goes in without consent."
+        description={
+          collection.length > 0
+            ? "Every image the lab has, with its credit, licence and where it is used, plus photographs uploaded for lab use with recorded consent."
+            : "Photographs for lab use, each with its credit and recorded consent. Nothing goes in without consent."
+        }
         art={{ kind: "glyph", name: "lived-experience" }}
         actions={
           canUpload && (
@@ -733,36 +793,39 @@ export function PhotoLibrary({
         }
       />
 
-      <div className="flex flex-wrap items-center gap-3">
-        <label className="relative flex-1 sm:max-w-sm">
-          <Search className="absolute left-4 top-1/2 size-4 -translate-y-1/2 text-on-surface-variant" aria-hidden />
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search captions, credits, tags"
-            aria-label="Search photos"
-            className="h-11 w-full rounded-full border border-outline-variant bg-surface-container-lowest pl-11 pr-4 text-sm outline-none focus:border-primary"
-          />
-        </label>
-        <div className="flex flex-wrap gap-2">
-          {tags.map((t) => (
-            <button
-              key={t}
-              type="button"
-              aria-pressed={tag === t}
-              onClick={() => setTag(tag === t ? null : t)}
-              className={cn(
-                "rounded-full px-3 py-1.5 text-sm font-semibold transition",
-                tag === t ? "bg-primary text-on-primary" : "bg-surface-container-high hover:bg-surface-container-highest",
-              )}
-            >
-              {t}
-            </button>
-          ))}
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <label className="relative flex-1 sm:max-w-sm">
+            <Search className="absolute left-4 top-1/2 size-4 -translate-y-1/2 text-on-surface-variant" aria-hidden />
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search captions, credits, tags"
+              aria-label="Search photos"
+              className="h-11 w-full rounded-full border border-outline-variant bg-surface-container-lowest pl-11 pr-4 text-sm outline-none focus:border-primary"
+            />
+          </label>
+          {entries.length > 0 && (
+            <p className="text-sm text-on-surface-variant" aria-live="polite">
+              {shown.length === entries.length ? `${entries.length} images` : `${shown.length} of ${entries.length} images`}
+            </p>
+          )}
         </div>
+        {tagCounts.length > 0 && (
+          <div className="flex flex-wrap gap-2">
+            <button type="button" aria-pressed={tag === null} onClick={() => setTag(null)} className={chip(tag === null)}>
+              All
+            </button>
+            {tagCounts.map(([t, n]) => (
+              <button key={t} type="button" aria-pressed={tag === t} onClick={() => setTag(tag === t ? null : t)} className={chip(tag === t)}>
+                {t} <span className="opacity-70">{n}</span>
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
-      {photos.length === 0 ? (
+      {entries.length === 0 ? (
         <Panel className="grid place-items-center py-20 text-center">
           <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}>
             <div className="mx-auto mb-8 flex items-end justify-center gap-4" aria-hidden>
@@ -786,22 +849,28 @@ export function PhotoLibrary({
       ) : (
         <motion.div layout className="columns-1 gap-4 sm:columns-2 lg:columns-3 2xl:columns-4">
           <AnimatePresence>
-            {shown.map((p, i) => (
+            {shown.map((e, i) => (
               <motion.button
-                key={p.id}
+                key={e.id}
                 type="button"
                 layout
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.45, ease: EASE, delay: Math.min(i * 0.04, 0.3) }}
-                onClick={() => setOpen(p)}
-                className="group relative mb-4 block w-full overflow-hidden rounded-3xl text-left shadow-level1"
+                onClick={() => setOpen(e)}
+                className="group relative mb-4 block w-full break-inside-avoid overflow-hidden rounded-3xl bg-surface-container-high text-left shadow-level1"
               >
-                <img src={p.src} alt={p.caption} className="w-full transition duration-700 group-hover:scale-105" />
+                {e.mark ? (
+                  <span className="grid aspect-[4/3] place-items-center bg-white p-8">
+                    <img src={e.src} alt={e.alt} loading="lazy" decoding="async" className="max-h-full max-w-full object-contain transition duration-700 group-hover:scale-105" />
+                  </span>
+                ) : (
+                  <img src={e.src} alt={e.alt} loading="lazy" decoding="async" className="w-full transition duration-700 group-hover:scale-105" />
+                )}
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4 pt-12 text-white opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">
-                  <div className="text-sm font-semibold">{p.caption}</div>
-                  <div className="text-xs opacity-80">© {p.credit}</div>
+                  <div className="text-sm font-semibold">{e.caption}</div>
+                  <div className="text-xs opacity-80">{e.credit}</div>
                 </div>
               </motion.button>
             ))}
@@ -827,10 +896,14 @@ export function PhotoLibrary({
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.96, opacity: 0 }}
               transition={{ type: "spring", stiffness: 260, damping: 26 }}
-              onClick={(e) => e.stopPropagation()}
+              onClick={(ev) => ev.stopPropagation()}
             >
-              <img src={open.src} alt={open.caption} className="max-h-[90vh] w-full bg-black object-contain" />
-              <div className="flex flex-col gap-4 p-6">
+              <img
+                src={open.src}
+                alt={open.alt}
+                className={cn("max-h-[90vh] w-full object-contain", open.mark ? "min-h-80 bg-white p-12" : "bg-black")}
+              />
+              <div className="flex flex-col gap-4 overflow-y-auto p-6">
                 <div className="flex justify-end">
                   <button type="button" onClick={() => setOpen(null)} className="rounded-full p-2 hover:bg-surface-container-high" aria-label="Close">
                     <X className="size-5" />
@@ -840,26 +913,72 @@ export function PhotoLibrary({
                 <dl className="space-y-2 text-sm">
                   <div>
                     <dt className="text-on-surface-variant">Credit</dt>
-                    <dd className="font-semibold">© {open.credit}</dd>
+                    <dd className="font-semibold">{open.credit}</dd>
                   </div>
-                  <div>
-                    <dt className="text-on-surface-variant">Uploaded by</dt>
-                    <dd>{open.uploadedBy} · {new Date(open.at).toLocaleDateString()}</dd>
-                  </div>
+                  {open.upload && (
+                    <div>
+                      <dt className="text-on-surface-variant">Uploaded by</dt>
+                      <dd>{open.upload.uploadedBy} · {new Date(open.upload.at).toLocaleDateString()}</dd>
+                    </div>
+                  )}
+                  {open.asset?.licence && (
+                    <div>
+                      <dt className="text-on-surface-variant">Licence</dt>
+                      <dd>{open.asset.licence}</dd>
+                    </div>
+                  )}
+                  {open.asset && (
+                    <div>
+                      <dt className="text-on-surface-variant">Used on</dt>
+                      <dd>
+                        {open.asset.usedOn?.length ? (
+                          <ul className="space-y-0.5">
+                            {open.asset.usedOn.map((u) => (
+                              <li key={u.label}>
+                                {u.href ? (
+                                  <a href={u.href} className="font-semibold text-primary underline-offset-2 hover:underline">
+                                    {u.label}
+                                  </a>
+                                ) : (
+                                  u.label
+                                )}
+                              </li>
+                            ))}
+                          </ul>
+                        ) : (
+                          "Not in use — kept for later"
+                        )}
+                      </dd>
+                    </div>
+                  )}
                 </dl>
-                <div className="flex items-center gap-2 rounded-2xl bg-success-container px-3 py-2 text-sm text-on-success-container">
-                  <ShieldCheck className="size-4" aria-hidden /> Consent recorded
-                </div>
+                {open.asset?.note && <p className="text-sm text-on-surface-variant">{open.asset.note}</p>}
+                {open.upload && (
+                  <div className="flex items-center gap-2 rounded-2xl bg-success-container px-3 py-2 text-sm text-on-success-container">
+                    <ShieldCheck className="size-4" aria-hidden /> Consent recorded
+                  </div>
+                )}
                 <div className="flex flex-wrap gap-1.5">
                   {open.tags.map((t) => (
                     <Chip key={t}>{t}</Chip>
                   ))}
                 </div>
-                <div className="mt-auto flex gap-2">
-                  <a href={open.src} download={`${open.caption || "photo"}.jpg`} className="inline-flex h-9 items-center rounded-md bg-primary px-4 text-sm font-semibold text-on-primary">
+                <div className="mt-auto flex flex-wrap gap-2">
+                  <a href={open.src} download={`${open.caption || "photo"}`} className="inline-flex h-9 items-center rounded-md bg-primary px-4 text-sm font-semibold text-on-primary">
                     Download
                   </a>
-                  {(canModerate || open.uploadedBy === uploaderName) && (
+                  {open.asset?.source && (
+                    <a
+                      href={open.asset.source}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-md px-3 text-sm font-semibold text-primary hover:bg-surface-container-high"
+                    >
+                      Source <ExternalLink className="size-3.5" aria-hidden />
+                      <span className="sr-only">(opens in a new tab)</span>
+                    </a>
+                  )}
+                  {open.upload && (canModerate || open.upload.uploadedBy === uploaderName) && (
                     <Button
                       variant="ghost"
                       className="text-error"

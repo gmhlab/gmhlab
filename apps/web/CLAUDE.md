@@ -147,3 +147,16 @@ clinical/training set, the RECOUP-NY Drive header and the old Wix
 Consultation photo. Shelve a replaced photo there rather than deleting it. No
 hardship or "traditional dress" imagery.
 Replace them all with the lab's own consented photos when those exist.
+
+**`photo-library.ts` (2026-12-05) lists every image for `/dashboard/photos`**:
+heroes, home, news, workspace, EQUIP illustrations, team headshots and the
+shelf (imported from `assets/`, not copied to `public/`), each with credit,
+licence and the pages using it. It is a read-only `collection` on blocks'
+`PhotoLibrary`, behind the demo uploads; its lightbox shows licence and use,
+never "Consent recorded". Logos (project marks, the wide index versions,
+the unshipped partner logos) and every journal cover are in it too, as
+`mark` entries drawn whole on a white tile; covers are derived from
+`PUBLICATIONS`. Importing an `assets/` file gives it an unlinked hashed URL
+on the deployed site; partner logos still need permission before any public
+use. Only the picsum placeholders are left out. A new site image goes in its
+own record, then here.
