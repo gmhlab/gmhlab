@@ -455,7 +455,7 @@
   }
 }
 /* Framed (2026-12-05): a gradient frame in the brand's fixed colours —
-   gold (pale Buff to the mark's gold) and navy (Potomac to Navy Yard),
+   gold (pale Buff to a tertiary T60 ochre) and navy (Potomac to Navy Yard),
    alternating gold, navy, gold — drawn as the figure's border-box
    background under a transparent border, so the photo keeps its clip and
    the figure keeps its usual lift above. Solid frames, an offset plate and
@@ -465,7 +465,7 @@
     135deg,
     var(--gmh-color-fixed-gold-pale),
     var(--gmh-color-fixed-gold) 45%,
-    var(--gmh-color-fixed-mark-gold)
+    var(--gmh-ref-palette-tertiary60)
   );
   background: var(--approach-frame) border-box;
   border: 6px solid transparent;

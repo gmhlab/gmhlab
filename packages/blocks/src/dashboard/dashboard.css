@@ -19,8 +19,8 @@
 .dash-logo-art.dash-logo-art[data-colourway] svg {
   --logo-mark-ink: var(--gmh-color-fixed-navy);
   --logo-crest-ink: var(--gmh-color-fixed-navy);
-  --logo-mark-gold: var(--gmh-color-fixed-mark-gold);
-  --logo-crest-gold: var(--gmh-color-fixed-mark-gold);
+  --logo-mark-gold: var(--gmh-color-fixed-gold);
+  --logo-crest-gold: var(--gmh-color-fixed-gold);
   --logo-crest-detail: var(--gmh-color-fixed-navy);
 }
 .dash-logo-art.dash-logo-art[data-colourway="reversed"] svg {

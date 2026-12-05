@@ -142,7 +142,8 @@ locked, so this is enforced by docs and review.
   `--gmh-color-shadow` mixes.
 - **The colour source is a Material Theme Builder export** seeded with GW Blue
   `#033C5A` and GW Buff `#D6BF91` (2026-12-02; it was the old gold `#AA9868`,
-  which survives only in the logo as `mark-gold`), standard contrast only. The
+  which the logo, crest and favicons kept until 2026-12-05 — they are Buff
+  now, and `mark-gold` is gone), standard contrast only. The
   exact GW colours are pinned inside the M3 roles (the builder's own tone
   mapping shifts navy to `#28638A` and gold to an ochre), and GW's whole
   official palette is published as `--gmh-ref-gw-*`. **Where M3 and old GW behaviour differ,

@@ -40,8 +40,9 @@ alias layer for old names.** The rule is mechanical: M3's `--md-sys-X` is
   3. **Fixed colours, `--gmh-color-fixed-*`**, the same in both modes, for
      artwork and light only (never text or a component's surface):
      `fixed-navy` (GW Blue), `fixed-navy-deep` (Navy Yard), `fixed-gold`
-     (Buff), `fixed-gold-pale` (Buff 50%) and `fixed-mark-gold` (`#AA9868`,
-     the logo and crest only — frozen until GW re-issues the lockup in Buff).
+     (Buff — also the logo and crest's gold, since 2026-12-05) and
+     `fixed-gold-pale` (Buff 50%). `fixed-mark-gold` (the old `#AA9868`,
+     kept frozen for the logo) was retired that day; don't bring it back.
      Sky is M3's own fixed role, `primary-fixed-dim`.
   This replaced `brand-band` / `on-brand-band` / `brand-band-accent` /
   `brand-band-error` / `navy` / `navy-deep` / `mark-gold` and every

@@ -150,7 +150,6 @@
     --color-fixed-navy-deep:            var(--gmh-color-fixed-navy-deep);
     --color-fixed-gold:                 var(--gmh-color-fixed-gold);
     --color-fixed-gold-pale:            var(--gmh-color-fixed-gold-pale);
-    --color-fixed-mark-gold:            var(--gmh-color-fixed-mark-gold);
 
     /* The shadcn radius ramp IS the M3 corner scale, step for step:
        rounded-sm 4 / md 8 / lg 12 / xl 16 / 2xl 28 / 3xl 32 / 4xl 48px.

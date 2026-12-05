@@ -48,7 +48,7 @@ const C = {
   b80: "var(--gmh-ref-gw-buff-80)",
   b50: "var(--gmh-ref-gw-buff-50)",
   b20: "var(--gmh-ref-gw-buff-20)",
-  ochre: "var(--gmh-color-fixed-mark-gold)",
+  ochre: "var(--gmh-ref-palette-tertiary60)",
 } as const;
 
 type Paint = (typeof C)[keyof typeof C];

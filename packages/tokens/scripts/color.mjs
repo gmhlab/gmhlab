@@ -141,10 +141,6 @@ const FIXED = {
   gold: "gw:buff",
   // Buff 50%, the light end of every gold gradient (Buff to Buff would be flat).
   goldPale: "gw:buff-50",
-  // The logo and crest's gold. The Center's lockup was drawn in the old GW
-  // gold, and stays in it until GW re-issues it in Buff: frozen artwork, not
-  // a UI colour.
-  markGold: "#AA9868",
 };
 // Sky, the third pigment, is M3's own fixed role: primary-fixed-dim (T80).
 

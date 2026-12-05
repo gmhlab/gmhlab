@@ -54,8 +54,8 @@ Potomac) and `gold-rule`. Navy surfaces are a scope, not extra roles: set
 `.navy` on a band and every role inside is re-declared for GW Blue (the dark
 scheme on navy, the same in both modes); `.paper` turns a card back. Artwork
 and light that must never flip use `--gmh-color-fixed-*` (`fixed-navy`,
-`fixed-navy-deep`, `fixed-gold`, `fixed-gold-pale`, and `fixed-mark-gold`,
-the logo's frozen `#AA9868`).
+`fixed-navy-deep`, `fixed-gold` — GW Buff, also the logo's gold — and
+`fixed-gold-pale`).
 
 `src/color.css` is generated — run `pnpm --filter @gmhlab/tokens script:color`.
 The script measures every content-on-container pairing and refuses to write a

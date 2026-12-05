@@ -123,7 +123,6 @@ const FIXED: Swatch[] = [
   { token: "--gmh-color-fixed-navy-deep", name: "fixed-navy-deep", role: "Navy Yard", ink: WHITE },
   { token: "--gmh-color-fixed-gold", name: "fixed-gold", role: "GW Buff", ink: NAVY_YARD },
   { token: "--gmh-color-fixed-gold-pale", name: "fixed-gold-pale", role: "Buff 50", ink: NAVY_YARD },
-  { token: "--gmh-color-fixed-mark-gold", name: "fixed-mark-gold", role: "The logo and crest only", ink: NAVY_YARD },
 ];
 
 const ROLES: Swatch[] = [
