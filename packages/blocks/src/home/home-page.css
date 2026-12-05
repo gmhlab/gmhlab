@@ -217,9 +217,11 @@
     translate: none;
     width: min(64%, 17rem);
   }
-  /* A tall crop of a wide photo: slide it to the same open sky. */
+  /* A tall crop of a wide photo: centre it on the subject. For the
+     Professors Gate photo the gate's GW book is 55% across; 56% sets it a
+     little left of centre. */
   .home-hero.lit-hero-photo .graphic-photo {
-    --graphic-photo-position: 88% center;
+    --graphic-photo-position: 56% center;
   }
   .home-hero.lit-hero-photo .graphic-photo::after,
   .home-hero.lit-hero-photo .graphic-photo-wash-start::after {
