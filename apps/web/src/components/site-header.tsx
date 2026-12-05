@@ -61,7 +61,7 @@ export function SiteHeader() {
       onRegister={() => router.push("/login?mode=request")}
       onLogout={logout}
       onProfile={() => router.push("/dashboard")}
-      profileLabel="Open your dashboard"
+      profileLabel="Dashboard"
     />
   );
 }

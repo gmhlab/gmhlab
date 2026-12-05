@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import { useMediaQuery } from "../../hooks";
-import { IconChevronDown, IconMenu, IconX } from "../../icons";
+import { IconMenu, IconX } from "../../icons";
 import { Flex, Section, type SectionProps } from "../../layouts";
 import {
   Avatar,
@@ -11,18 +11,12 @@ import {
   DialogClose,
   DialogContent,
   DialogTrigger,
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
   GmhLogo,
   Label,
   NavigationMenu,
   NavigationMenuItem,
   NavigationMenuLink,
   NavigationMenuList,
-  TextSmall,
-  TextStrong,
 } from "../../primitives";
 import {
   type ReactElement,
@@ -31,6 +25,7 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
 import "./headers.css";
 
@@ -72,11 +67,12 @@ export type HeaderAuthProps = {
   onRegister?: () => void;
   onLogout?: () => void;
   /**
-   * The signed-in user's "View profile" entry (the account menu on desktop,
-   * the user block in the mobile sheet). Without it the entry is inert.
+   * The signed-in user's "View profile" button (beside the avatar on
+   * desktop, in the user block of the mobile sheet). Omit it to hide the
+   * button.
    */
   onProfile?: () => void;
-  /** Label for that entry. Defaults to "View profile". */
+  /** Label for that button. Defaults to "View profile". */
   profileLabel?: string;
 };
 
@@ -243,27 +239,34 @@ export function HeaderAuth({
                 alignSecondary="center"
                 gap="200"
               >
-                <Avatar>
+                <Avatar size="lg" className="header-auth-avatar">
                   {user.avatar && (
                     <AvatarImage src={user.avatar} alt={user.name} />
                   )}
                   <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
                 </Avatar>
                 <Label>{user.name}</Label>
-                {onProfile && (
-                  <Button
-                    size="sm"
-                    onClick={() => {
-                      setOpen(false);
-                      onProfile();
-                    }}
-                  >
-                    {profileLabel}
+                {/* One row, the same pair as Sign in / Register below. */}
+                <Flex
+                  className="navigation-dialog-actions"
+                  alignSecondary="center"
+                  gap="300"
+                >
+                  {onProfile && (
+                    <Button
+                      size="sm"
+                      onClick={() => {
+                        setOpen(false);
+                        onProfile();
+                      }}
+                    >
+                      {profileLabel}
+                    </Button>
+                  )}
+                  <Button variant="accent" size="sm" onClick={onLogout}>
+                    Log out
                   </Button>
-                )}
-                <Button variant="ghost" size="sm" onClick={onLogout}>
-                  Log out
-                </Button>
+                </Flex>
               </Flex>
             ) : (
               <Flex
@@ -280,34 +283,24 @@ export function HeaderAuth({
       <Flex className="header-actions" alignSecondary="center" gap="600">
         {renderNavigation({ items: navItems })}
         {user ? (
-          <DropdownMenu>
-            <DropdownMenuTrigger className="header-auth-avatar-button">
-              <Avatar>
-                {user.avatar && (
-                  <AvatarImage src={user.avatar} alt={user.name} />
-                )}
-                <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
-              </Avatar>
-              <IconChevronDown />
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuItem onClick={onProfile}>
-                <Flex gap="200" alignSecondary="center">
-                  <Avatar>
-                    {user.avatar && (
-                      <AvatarImage src={user.avatar} alt={user.name} />
-                    )}
-                    <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
-                  </Avatar>
-                  <Flex direction="column">
-                    <TextStrong>{user.name}</TextStrong>
-                    <TextSmall>{profileLabel}</TextSmall>
-                  </Flex>
-                </Flex>
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={onLogout}>Log out</DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+          <Flex className="header-auth" alignSecondary="center" gap="300">
+            {onProfile && (
+              <Button size="sm" onClick={onProfile}>
+                {profileLabel}
+              </Button>
+            )}
+            <Button variant="accent" size="sm" onClick={onLogout}>
+              Log out
+            </Button>
+            {/* Last in the row, so the buttons sit beside the nav and the
+                face closes the bar; gold-ringed in headers.css. */}
+            <Avatar size="lg" className="header-auth-avatar" title={user.name}>
+              {user.avatar && (
+                <AvatarImage src={user.avatar} alt={user.name} />
+              )}
+              <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
+            </Avatar>
+          </Flex>
         ) : (
           <Flex className="header-auth" alignSecondary="center" gap="300">
             {userButtons}
@@ -358,82 +351,113 @@ export type HeaderProps = Omit<SectionProps, "variant" | "padding" | "src"> &
  * content width that does not change between the two layouts, so stacking
  * never feeds back into the measurement.
  *
- * Until hydration the server HTML shows the one-row layout (whose nav wraps
- * if it is too tight), so a tablet can see that for a moment on first load.
+ * Self-contained on purpose (only its argument and globals): it is also
+ * serialised into the inline script `Header` renders right after the row, so
+ * the server HTML stacks before first paint rather than after hydration.
+ */
+function measureStackedRow(row: HTMLElement): boolean {
+  const px = (value: string) => Number.parseFloat(value) || 0;
+  const brand = row.querySelector<HTMLElement>(":scope > .header-brand");
+  const actions = row.querySelector<HTMLElement>(":scope > .header-actions");
+  /* Below 600px the actions are display: none and the hamburger rules. */
+  if (!brand || !actions || actions.offsetParent === null) return false;
+  const list = actions.querySelector<HTMLElement>(
+    '[data-slot="navigation-menu-list"]',
+  );
+  const auth = actions.lastElementChild as HTMLElement | null;
+  /* The brand holds the lockup and the compact mark; one is hidden. */
+  const brandWidth = Math.max(
+    0,
+    ...Array.from(brand.children, (el) => (el as HTMLElement).offsetWidth),
+  );
+  let navWidth = 0;
+  if (list && list.children.length > 0) {
+    const style = getComputedStyle(list);
+    const items = Array.from(list.children) as HTMLElement[];
+    navWidth =
+      items.reduce((sum, item) => sum + item.offsetWidth, 0) +
+      px(style.columnGap) * (items.length - 1) +
+      px(style.paddingLeft) +
+      px(style.paddingRight);
+  }
+  const authWidth = auth ? auth.offsetWidth : 0;
+  /* The one-row gaps, read from Flex's `--flex-gap` rather than the computed
+   * gap: the stacked rule changes the actions' gap, and reading that back
+   * would flip the layout on every measurement. */
+  const gap = (el: HTMLElement) => {
+    const value = getComputedStyle(el).getPropertyValue("--flex-gap").trim();
+    return value.endsWith("rem")
+      ? px(value) * px(getComputedStyle(document.documentElement).fontSize)
+      : px(value);
+  };
+  const needed = brandWidth + gap(row) + navWidth + gap(actions) + authWidth;
+  return Math.ceil(needed) > row.clientWidth;
+}
+
+/** Sets `data-stacked` on the row; headers.css lays the stack out from it. */
+function applyStackedRow(row: HTMLElement) {
+  row.toggleAttribute("data-stacked", measureStackedRow(row));
+}
+
+/**
+ * Runs before the parser reaches the rest of the page, so a tablet's first
+ * paint is already the right layout. Fonts may still be loading; the
+ * observers below correct it if their metrics move the break.
+ */
+const STACKED_ROW_SCRIPT = `(function(){var row=document.currentScript&&document.currentScript.previousElementSibling;if(!row)return;var measureStackedRow=${measureStackedRow.toString()};row.toggleAttribute("data-stacked",measureStackedRow(row));})();`;
+
+const noSubscribe = () => () => {};
+/**
+ * True in the server render and while hydrating it, false in any render the
+ * client does on its own. The inline script is needed only in the server
+ * HTML, and React 19 logs an error for every `<script>` it creates on the
+ * client (where it would never run anyway), so it is rendered only here; the
+ * re-render after hydration then drops it from the DOM, its work done.
+ */
+function useIsServerRender() {
+  return useSyncExternalStore(
+    noSubscribe,
+    () => false,
+    () => true,
+  );
+}
+
+/**
+ * Keeps `data-stacked` current. The attribute is written straight to the DOM,
+ * never through React state: a state update from a resize lands a frame after
+ * the browser has painted the old layout, which was the stutter at the break.
+ * The window `resize` event and ResizeObserver callbacks both run before
+ * paint, so the row restacks in the same frame it resizes.
  */
 function useStackedRow(rowRef: RefObject<HTMLDivElement | null>) {
-  const [stacked, setStacked] = useState(false);
-
   useLayoutEffect(() => {
     const row = rowRef.current;
     if (!row) return;
-
-    const px = (value: string) => Number.parseFloat(value) || 0;
-    const parts = () => {
-      const brand = row.querySelector<HTMLElement>(":scope > .header-brand");
-      const actions = row.querySelector<HTMLElement>(
-        ":scope > .header-actions",
-      );
-      const list = actions?.querySelector<HTMLElement>(
-        '[data-slot="navigation-menu-list"]',
-      );
-      const auth = actions?.lastElementChild as HTMLElement | null;
-      return { brand, actions, list, auth };
-    };
-
-    const measure = () => {
-      const { brand, actions, list, auth } = parts();
-      /* Below 600px the actions are display: none and the hamburger rules. */
-      if (!brand || !actions || actions.offsetParent === null) {
-        setStacked(false);
-        return;
-      }
-      /* The brand holds the lockup and the compact mark; one is hidden. */
-      const brandWidth = Math.max(
-        0,
-        ...Array.from(brand.children, (el) => (el as HTMLElement).offsetWidth),
-      );
-      let navWidth = 0;
-      if (list && list.children.length > 0) {
-        const style = getComputedStyle(list);
-        const items = Array.from(list.children) as HTMLElement[];
-        navWidth =
-          items.reduce((sum, item) => sum + item.offsetWidth, 0) +
-          px(style.columnGap) * (items.length - 1) +
-          px(style.paddingLeft) +
-          px(style.paddingRight);
-      }
-      const authWidth = auth?.offsetWidth ?? 0;
-      /* The one-row gaps, read from Flex's `--flex-gap` rather than the
-       * computed gap: the stacked rule changes the actions' gap, and reading
-       * that back would flip the layout on every render. */
-      const gap = (el: HTMLElement) => {
-        const value = getComputedStyle(el).getPropertyValue("--flex-gap");
-        return value.trim().endsWith("rem")
-          ? px(value) * px(getComputedStyle(document.documentElement).fontSize)
-          : px(value);
-      };
-      const needed =
-        brandWidth + gap(row) + navWidth + gap(actions) + authWidth;
-      setStacked(Math.ceil(needed) > row.clientWidth);
-    };
-
+    const measure = () => applyStackedRow(row);
     measure();
-    /* The row for the viewport, the parts for late fonts and auth changes. */
+
+    /* The viewport through `resize`, not by observing the row: stacking
+     * changes the row's own height, which would re-notify an observer of the
+     * row inside the same frame (a ResizeObserver loop error). The parts are
+     * observed for late fonts and auth changes; their widths are content
+     * widths that stacking does not change. */
+    window.addEventListener("resize", measure);
     const observer = new ResizeObserver(measure);
-    observer.observe(row);
-    const { brand, list, auth } = parts();
+    const brand = row.querySelector(":scope > .header-brand");
+    const actions = row.querySelector(":scope > .header-actions");
+    const list = actions?.querySelector('[data-slot="navigation-menu-list"]');
     for (const el of [
       ...(brand ? Array.from(brand.children) : []),
       ...(list ? Array.from(list.children) : []),
-      ...(auth ? [auth] : []),
+      ...(actions?.lastElementChild ? [actions.lastElementChild] : []),
     ]) {
       observer.observe(el);
     }
-    return () => observer.disconnect();
+    return () => {
+      window.removeEventListener("resize", measure);
+      observer.disconnect();
+    };
   });
-
-  return stacked;
 }
 
 export function Header({
@@ -452,7 +476,8 @@ export function Header({
   ...props
 }: HeaderProps) {
   const rowRef = useRef<HTMLDivElement>(null);
-  const stacked = useStackedRow(rowRef);
+  useStackedRow(rowRef);
+  const isServerRender = useIsServerRender();
 
   return (
     <Section
@@ -466,7 +491,9 @@ export function Header({
           is what keeps the nav from overflowing at narrow tablet widths. */}
       <Flex
         ref={rowRef}
-        className={clsx("header-row", stacked && "is-stacked")}
+        className="header-row"
+        /* The inline script below sets `data-stacked` before hydration. */
+        suppressHydrationWarning
         container
         alignPrimary="space-between"
         alignSecondary="center"
@@ -510,6 +537,11 @@ export function Header({
           logo={logo}
         />
       </Flex>
+      {isServerRender && (
+        /* Server HTML only (see useIsServerRender); a client render is
+           measured before paint by the layout effect instead. */
+        <script dangerouslySetInnerHTML={{ __html: STACKED_ROW_SCRIPT }} />
+      )}
     </Section>
   );
 }

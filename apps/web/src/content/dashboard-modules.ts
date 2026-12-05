@@ -50,20 +50,6 @@ export const ALL_DASHBOARD_MODULES: DashboardModule[] = [
     nav: "Learn",
   },
   {
-    id: "brand",
-    icon: "palette",
-    title: "Brand studio",
-    tagline: "Navy, gold and how to use them",
-    description:
-      "GW's palette and the navy island, read live from the design tokens: the rules that keep gold and blue legible, a contrast checker for the page or a navy band, and the type, corner and elevation scales — copy any value in one click.",
-    href: "/dashboard/brand",
-    category: "Brand",
-    art: { kind: "shape", name: "quarter-sun" },
-    access: { kind: "open" },
-    includes: ["Live colour tokens", "Contrast checker", "Do and don't examples"],
-    nav: "Create",
-  },
-  {
     id: "graphics",
     icon: "shapes",
     title: "Graphics kit",
@@ -75,6 +61,20 @@ export const ALL_DASHBOARD_MODULES: DashboardModule[] = [
     art: { kind: "shape", name: "rising-rings" },
     access: { kind: "open" },
     includes: ["11 research glyphs", "8 brand shapes", "SVG download"],
+    nav: "Create",
+  },
+  {
+    id: "brand",
+    icon: "palette",
+    title: "Brand studio",
+    tagline: "Navy, gold and how to use them",
+    description:
+      "GW's palette and the navy island, read live from the design tokens: the rules that keep gold and blue legible, a contrast checker for the page or a navy band, and the type, corner and elevation scales — copy any value in one click.",
+    href: "/dashboard/brand",
+    category: "Brand",
+    art: { kind: "shape", name: "quarter-sun" },
+    access: { kind: "open" },
+    includes: ["Live colour tokens", "Contrast checker", "Do and don't examples"],
     nav: "Create",
   },
   {

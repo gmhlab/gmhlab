@@ -51,7 +51,7 @@
   gap: var(--gmh-space-300);
 }
 /* The brand never gives up width to the row: when the row is too tight it
- * stacks instead (useStackedRow in headers.tsx), which needs the brand's
+ * stacks instead (measureStackedRow in headers.tsx), which needs the brand's
  * width to stay its content width. */
 .header-brand {
   flex-shrink: 0;
@@ -226,11 +226,11 @@
 }
 
 /* Stacked: logo, nav and auth as three centred rows. Header sets
- * `.is-stacked` when the one-row layout no longer fits its content
- * (useStackedRow in headers.tsx); below 600px the hamburger takes over, so
+ * `data-stacked` (before first paint) when the one-row layout no longer fits its content
+ * (measureStackedRow in headers.tsx); below 600px the hamburger takes over, so
  * the rule is scoped to the desktop variant. */
 @media (min-width: 600px) {
-  .header-row.is-stacked {
+  .header-row[data-stacked] {
     justify-content: center;
 
     > .header-brand {
@@ -249,39 +249,18 @@
   }
 }
 
-.header-auth-avatar-button {
-  --border-radius: var(--gmh-shape-corner-small);
-  align-items: center;
-  border-radius: var(--border-radius);
-  cursor: pointer;
-  display: flex;
-  gap: var(--gmh-space-200);
-  padding: var(--gmh-space-100) var(--gmh-space-200);
-  position: relative;
-
-  &[data-hovered] {
-    background-color: color-mix(in srgb, var(--gmh-color-surface), var(--gmh-color-on-surface) calc(var(--gmh-state-hover-state-layer-opacity) * 100%));
-  }
-
-  &[data-focus-visible] {
-    outline: none;
-    --offset: calc(var(--gmh-stroke-border) * 2);
-    &::before {
-      content: "";
-      border-radius: calc(var(--border-radius) + var(--offset));
-      bottom: calc(-1 * var(--offset));
-      box-shadow: 0 0 0 var(--global-focus-ring-size)
-        var(--global-focus-ring-color);
-      left: calc(-1 * var(--offset));
-      position: absolute;
-      right: calc(-1 * var(--offset));
-      top: calc(-1 * var(--offset));
-    }
-  }
-
-  > .logo {
-    --icon-color: var(--gmh-color-on-surface);
-  }
+/* The signed-in avatar, at the end of the desktop row and atop the mobile
+ * sheet's user block: 40px, with a gold ring set off from the photo by a
+ * hairline of the paper behind it. A box-shadow rather than a border, so the
+ * ring adds no width to the row's measurement (measureStackedRow) and the
+ * photo keeps its full 40px. */
+.header-auth-avatar {
+  box-shadow:
+    0 0 0 2px var(--gmh-color-surface),
+    0 0 0 4px var(--gmh-color-gold-rule);
+}
+.header-actions .header-auth-avatar {
+  margin-inline-start: var(--gmh-space-100);
 }
 
 /* Full-bleed override of the shadcn dialog's centered card. Its utilities are
