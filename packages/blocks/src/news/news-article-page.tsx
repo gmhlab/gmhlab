@@ -202,7 +202,7 @@ export function NewsArticlePage({
       </Section>
 
       <div className="lit-stage news-hero-stage" data-ground="neutral">
-        <Section variant="brand" padding="1600" className="news-hero lit-hero lit-hero-photo">
+        <Section variant="brand" padding="1600" className="news-hero navy lit-hero lit-hero-photo">
           <PhotoBackdrop src={article.cover.src} position={article.cover.position} />
           <div className="lit-hero-striations news-hero-striations" aria-hidden>
             <ContourGlobe centerpiece="none" />

@@ -13,8 +13,8 @@
   * { box-sizing: border-box; margin: 0; }
   html, body { width: 100%; height: 100%; overflow: hidden; }
   body {
-    background: var(--gmh-color-navy);
-    color: var(--gmh-color-on-brand-band);
+    background: var(--gmh-color-fixed-navy);
+    color: white;
     font-family: var(--gmh-ref-typeface-plain);
     -webkit-font-smoothing: antialiased;
   }
@@ -37,7 +37,7 @@
   .mark { width: 132px; }
   .eyebrow {
     font-weight: 600; font-size: 26px; letter-spacing: .14em; text-transform: uppercase;
-    color: var(--gmh-color-brand-band-accent);
+    color: var(--gmh-color-fixed-gold);
   }
   h1 {
     font-family: var(--gmh-ref-typeface-brand); font-weight: 400;
@@ -48,7 +48,7 @@
   .facts { display: flex; gap: 14px; flex-wrap: wrap; }
   .facts span {
     font-size: 24px; font-weight: 500; padding: 10px 20px; border-radius: 999px;
-    border: 2px solid color-mix(in srgb, var(--gmh-color-on-brand-band) 35%, transparent);
+    border: 2px solid color-mix(in srgb, white 35%, transparent);
   }
 
   /* A faithful mock of the plugin window (its real ui.html, at 1.75×). */
@@ -155,7 +155,7 @@
         "  " + sw("--gmh-color-primary-container") + P("--gmh-color-primary-container") + ": #CAE6FF;",
         "  " + sw("--gmh-color-tertiary-container") + P("--gmh-color-tertiary-container") + ": #AA9868;",
         "  " + sw("--gmh-color-surface") + P("--gmh-color-surface") + ": #F7F9FF;",
-        "  " + sw("--gmh-color-navy") + P("--gmh-color-brand-band") + ": var(--gmh-color-primary);",
+        "  " + sw("--gmh-color-fixed-navy") + P("--gmh-color-fixed-navy") + ": #033C5A;",
         "}",
         "",
         C("/* Typography */"),

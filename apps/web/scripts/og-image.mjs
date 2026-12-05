@@ -36,7 +36,7 @@ const uiCss = import.meta.resolve("@gmhlab/ui/styles.css");
 const card = renderToStaticMarkup(
   h(
     "div",
-    { className: "section section-variant-brand og-card" },
+    { className: "section section-variant-brand navy og-card" },
     h(ContourGlobe, {
       centerpiece: "mark",
       backdrop: true,
@@ -94,9 +94,9 @@ const html = `<!doctype html>
     font-size: 84px;
     line-height: 1.04;
     letter-spacing: -0.01em;
-    color: var(--gmh-color-on-brand-band);
+    color: var(--gmh-color-on-surface);
   }
-  .og-title em { font-style: italic; color: var(--gmh-color-brand-band-accent); }
+  .og-title em { font-style: italic; color: var(--gmh-color-tertiary); }
   .og-rule { display: block; width: 96px; height: 4px; border-radius: 2px; background: var(--gmh-color-tertiary-container); }
   .og-pillars {
     margin: 0;
@@ -104,7 +104,7 @@ const html = `<!doctype html>
     font-size: 24px;
     font-weight: var(--gmh-ref-typeface-weight-medium);
     letter-spacing: 0.02em;
-    color: color-mix(in srgb, var(--gmh-color-on-brand-band) 82%, transparent);
+    color: color-mix(in srgb, var(--gmh-color-on-surface) 82%, transparent);
   }
   .og-figures { position: absolute; left: 0; right: 0; bottom: 0; }
 </style>

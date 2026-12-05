@@ -5,7 +5,7 @@
  * kit follows the theme and brand bands the way the logo does:
  *
  *   --graphic-ink     line work and navy fills. Navy on paper; pale after
- *                     dark and inside a brand band (the kit's "navy ground"
+ *                     dark and inside a navy island (the kit's "navy ground"
  *                     variant, #d6dfe5 lines on navy).
  *   --graphic-gold    the accent, GW Buff. 1.7:1 on paper, so it is only
  *                     ever a fill or a marker here — never text.
@@ -21,6 +21,9 @@
   /* The kit's contour texture as an alpha mask, so a surface can paint it in
      any token colour (section.css uses it on every brand band). Lines keep a
      1.1px stroke however far the mask is stretched. */
+  /* Film grain, as a background image: lit surfaces lay it over navy with
+     `overlay` and over paper with `multiply`. */
+  --graphic-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --graphic-contour-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 180' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.1'%3E%3Cpath vector-effect='non-scaling-stroke' stroke-opacity='0.14' d='M-20 30 C300 -10 520 70 820 30 S1260 -10 1460 20'/%3E%3Cpath vector-effect='non-scaling-stroke' stroke-opacity='0.2' d='M-20 58 C300 18 520 98 820 58 S1260 18 1460 48'/%3E%3Cpath vector-effect='non-scaling-stroke' stroke-opacity='0.26' d='M-20 86 C300 46 520 126 820 86 S1260 46 1460 76'/%3E%3Cpath vector-effect='non-scaling-stroke' stroke-opacity='0.32' d='M-20 114 C300 74 520 154 820 114 S1260 74 1460 104'/%3E%3Cpath vector-effect='non-scaling-stroke' stroke-opacity='0.2' d='M-20 142 C300 102 520 182 820 142 S1260 102 1460 132'/%3E%3Cpath vector-effect='non-scaling-stroke' stroke-opacity='0.14' d='M-20 170 C300 130 520 210 820 170 S1260 130 1460 160'/%3E%3C/g%3E%3C/svg%3E");
 }
 
@@ -29,7 +32,7 @@
   --graphic-ink: var(--gmh-color-primary);
   --graphic-ink-soft: color-mix(in srgb, var(--graphic-ink) 78%, var(--graphic-ground));
   /* Navy in every context — line work drawn on a gold fill (the seed's veins). */
-  --graphic-ink-fixed: var(--gmh-color-navy);
+  --graphic-ink-fixed: var(--gmh-color-fixed-navy);
   --graphic-gold: var(--gmh-color-tertiary-container);
   --graphic-gold-soft: color-mix(in srgb, var(--graphic-gold) 60%, white);
   --graphic-gold-wash: color-mix(in srgb, var(--graphic-gold) 22%, var(--graphic-ground));
@@ -41,41 +44,34 @@
 .dark .graphic {
   --graphic-ink: var(--gmh-color-on-surface-variant);
 }
-/* After .dark on purpose: a brand band is navy in both modes. */
-.section-variant-brand .graphic,
-.card-variant-brand .graphic,
-.graphic-on-brand .graphic {
-  --graphic-ground: var(--gmh-color-brand-band);
-  --graphic-ink: var(--gmh-color-on-brand-band);
+/* In a navy island (a brand band or card, tokens' .navy) the ground is the
+   island's own surface already; the line work is its white. */
+.navy .graphic,
+.navy.graphic {
+  --graphic-ink: var(--gmh-color-on-surface);
 }
-/* A light card inside a brand band is paper again (cards.css resets its
-   colour the same way). */
-.section-variant-brand .card:not(.card-variant-brand) .graphic {
-  --graphic-ground: var(--gmh-color-surface);
+/* A paper card inside a navy band takes the paper inks back. */
+.navy .paper .graphic {
   --graphic-ink: var(--gmh-color-primary);
 }
-.dark .section-variant-brand .card:not(.card-variant-brand) .graphic {
+.dark .navy .paper .graphic {
   --graphic-ink: var(--gmh-color-on-surface-variant);
 }
 /* …unless the card holds its own navy panel (the home glyph art). */
-.section-variant-brand .card .graphic-on-brand .graphic {
-  --graphic-ground: var(--gmh-color-brand-band);
-  --graphic-ink: var(--gmh-color-on-brand-band);
+.navy .paper .navy .graphic {
+  --graphic-ink: var(--gmh-color-on-surface);
 }
 
 /* The GMH mark inside a graphic (ContourGlobe `centerpiece="mark"`) takes
-   the logo's own roles: navy on paper, white after dark and on a brand band
-   — not --graphic-ink, which is a muted line tone after dark. */
+   the logo's own roles: navy on paper, white after dark and in a navy
+   island — not --graphic-ink, which is a muted line tone after dark. */
 .graphic-mark {
   --logo-mark-ink: var(--gmh-color-primary);
   --logo-mark-gold: var(--graphic-gold);
 }
-.dark .graphic-mark {
+.dark .graphic-mark,
+.navy .graphic-mark {
   --logo-mark-ink: var(--gmh-color-on-surface);
-}
-.section-variant-brand .graphic-mark,
-.graphic-on-brand .graphic-mark {
-  --logo-mark-ink: var(--gmh-color-on-brand-band);
 }
 
 /* ── Backdrops ─────────────────────────────────────────────────────── */
@@ -165,7 +161,7 @@
     width: 100%;
   }
   &::before {
-    background: var(--gmh-color-navy);
+    background: var(--gmh-color-fixed-navy);
     content: "";
     inset: 0;
     mix-blend-mode: lighten;

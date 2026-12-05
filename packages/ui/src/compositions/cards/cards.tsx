@@ -82,6 +82,9 @@ export function Card({
     `card-direction-${isMobile ? "vertical" : direction}`,
     `card-padding-${padding ? padding : "0"}`,
     `card-variant-${variant}`,
+    // A brand card is a navy island; any other card is paper, even on a
+    // navy band (tokens' .navy / .paper re-declare the colour roles).
+    variant === "brand" ? "navy" : "paper",
   );
   return (
     <div className={classNames} {...props}>

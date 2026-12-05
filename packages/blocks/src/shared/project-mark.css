@@ -7,7 +7,7 @@
   border-radius: var(--gmh-shape-corner-medium);
   box-shadow:
     inset 0 0 0 var(--gmh-stroke-border)
-      color-mix(in srgb, var(--gmh-color-navy) 12%, transparent),
+      color-mix(in srgb, var(--gmh-color-fixed-navy) 12%, transparent),
     var(--gmh-elevation-level1);
   box-sizing: border-box;
   display: inline-flex;

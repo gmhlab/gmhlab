@@ -259,15 +259,19 @@ on every `Section variant="brand"`.
 
 The workspace's look, pulled out of `dashboard/` so the public pages share
 it rather than copy it. **One definition, two users**: the dashboard and every
-public page block. Every class is `lit-`; its tokens are `--lit-*` on `:root`
-(`--lit-navy`, `--lit-navy-deep`, `--lit-gold`, `--lit-gold-light`, `--lit-gold-pale`,
-`--lit-sky`, `--lit-on-navy`, `--lit-radius`, `--lit-ease`, `--lit-grain`).
-**Each is an existing token, never a computed value** (2026-11-19), so the
-Figma files bind the same variables: `--lit-navy-deep` is `navy-deep` (GW Navy Yard), `--lit-gold-pale` (the light end of every gold gradient, since gold and gold-light are both Buff) GW Buff 50%,
-`--lit-on-navy` palette primary100, `--lit-ease` emphasized-decelerate. Only
-the grain, a texture, has no token. Lit navy is the GW pin in **both modes**,
-so `--lit-on-navy` is white in both, never dark mode's pale-blue on-brand
-role. Don't add a `color-mix` or literal here; pick the nearest token.
+public page block. Every class is `lit-`. **It has no tokens of its own
+(2026-12-05)**: every lit navy surface (`.lit-hero`, the brand bands, the
+sidebar, the sign-in panel, navy chips and discs) carries `navy` beside its
+class, so the colour roles inside are the tokens' navy island — write
+`text-on-surface`, `text-tertiary` (Buff), `border-outline-variant`, never a
+navy-specific colour. Light and pigment (gradients, aurora, glows, tile
+grounds) use the fixed colours, `--gmh-color-fixed-navy`, `-navy-deep`,
+`-gold`, `-gold-pale`, and `primary-fixed-dim` for sky. Radius is
+`--gmh-shape-corner-extra-large`, the ease `--gmh-motion-easing-emphasized-decelerate`,
+the grain ui's `--graphic-grain`. A paper card inside a navy band takes
+`paper` (ui `Card` does this itself; `home-focus-card` sets it by hand).
+`--lit-i` is not a token: it is the stagger index for `.lit-enter`/`.lit-reveal`.
+Don't add a `color-mix` of a literal here; pick the nearest token.
 
 - **Surfaces**: `.lit-canvas` (a page root: fixed brand lights and grain
   behind paper bands), `.lit-hero` (a lit navy card: gradient, grain,
@@ -377,9 +381,8 @@ the page shows (`DemoNote`).
   a flat colour (depth comes from a vignette *over* the art). The banner is
   placed in container units (`cqw`/`cqh`, not `%` — `top` would resolve a `%`
   against height) to centre the mark, and its edge fade starts after 85.4%
-  of the artwork, where the mark ends. On dashboard navy (the GW pin in both
-  modes) ink is white via `--lit-on-navy`, never dark mode's pale-blue
-  `on-brand-band`.
+  of the artwork, where the mark ends. The panel is a navy island, so the
+  ink is the island's white `on-surface` in both modes.
 - **The kit is used as its file labels it** (`shared/ornaments.tsx`, 2026-10-31; the
   boards are images in `.files/gmh-graphics-kit-v1.html` — render it headless
   to read them). Duotone shapes are **ornaments** (`Ornament`, cropped off a

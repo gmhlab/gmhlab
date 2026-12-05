@@ -227,11 +227,12 @@ function recipeFor(family: string, prominence: Prominence, set: GmhTokenSet): Re
   if (family === "brand") {
     if (prominence !== "loud") return null;
     return {
-      bg: r("brand-band"),
-      bgHover: stateLayer(r("brand-band"), r("on-brand-band")),
-      text: r("on-brand-band"),
-      border: r("brand-band-accent"),
-      icon: r("brand-band-accent"),
+      // A navy island (.navy): fixed GW Blue, white text, Buff accents.
+      bg: r("fixed-navy"),
+      bgHover: stateLayer(r("fixed-navy"), "#FFFFFF"),
+      text: "#FFFFFF",
+      border: r("fixed-gold"),
+      icon: r("fixed-gold"),
     };
   }
   if (!set.has(family)) return null;
@@ -265,7 +266,7 @@ const recipeRoles = (family: string, prominence: Prominence): string => {
       : prominence === "supporting"
         ? "surface-container-high / on-surface"
         : "surface / on-surface";
-  if (family === "brand") return "brand-band / on-brand-band";
+  if (family === "brand") return "fixed-navy / white (a .navy island)";
   return prominence === "loud"
     ? `${family} / on-${family}`
     : prominence === "supporting"
@@ -593,10 +594,10 @@ type LabSlot = "background" | "text" | "border" | "icon";
 export function TokenPairingLab() {
   const { set, copy } = useTg();
   const v = useResolvedVar(set);
-  const [bg, setBg] = useState("brand-band");
-  const [text, setText] = useState("on-brand-band");
-  const [border, setBorder] = useState("brand-band-accent");
-  const [icon, setIcon] = useState("brand-band-accent");
+  const [bg, setBg] = useState("fixed-navy");
+  const [text, setText] = useState("primary-fixed");
+  const [border, setBorder] = useState("fixed-gold");
+  const [icon, setIcon] = useState("fixed-gold");
 
   const pickers: { slot: LabSlot; value: string; set: (n: string) => void; kinds: GmhKind[] }[] = [
     { slot: "background", value: bg, set: setBg, kinds: ["fill"] },

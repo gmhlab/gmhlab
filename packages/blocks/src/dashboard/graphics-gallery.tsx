@@ -136,7 +136,7 @@ function LogoTile({ logo, colourway }: { logo: (typeof LOGOS)[number]; colourway
           className={cn("lit-art grid place-items-center !rounded-none", logo.wide ? "aspect-[2/1] p-8" : "aspect-[4/3] px-10 pb-[3.25rem] pt-9")}
           data-tone={colourway === "reversed" ? "navy" : undefined}
           /* Full colour is shown on white in both themes: it is the light-background artwork. */
-          style={colourway === "full" ? { background: "var(--lit-on-navy)" } : undefined}
+          style={colourway === "full" ? { background: "white" } : undefined}
         >
           {/* `inert`: the crest renders as a button, which must not be a focus stop here. */}
           {/* The marks sit smaller and high in the tile, with room beneath them. */}

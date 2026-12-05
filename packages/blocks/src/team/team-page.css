@@ -211,7 +211,7 @@
 
 .team-avatar-affiliate .team-monogram {
   background: var(--gmh-ref-palette-primary95);
-  color: var(--gmh-color-navy);
+  color: var(--gmh-color-fixed-navy);
 }
 
 .team-card:hover .team-avatar-core,
@@ -417,7 +417,7 @@
  * their text takes the band's on-brand colour rather than the default ink. */
 .team-groups .team-row,
 .team-groups .team-row .team-role {
-  color: var(--gmh-color-on-brand-band);
+  color: var(--gmh-color-on-surface);
 }
 
 .team-cta-copy {

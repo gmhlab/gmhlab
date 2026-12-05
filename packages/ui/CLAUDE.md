@@ -12,8 +12,9 @@ resolves its `var()` at the element, so dark mode flips for free. The file's
 header comment is the reference; the essentials:
 
 - **Colour keys are the M3 role names, verbatim**: `bg-primary-container`,
-  `text-on-surface-variant`, `border-outline-variant`, `bg-success-container`,
-  `bg-brand-band`. Roles already encode surface vs. content, so there is no
+  `text-on-surface-variant`, `border-outline-variant`, `bg-success-container`.
+  On navy, put `navy` on the element (a `.navy` island) and use the same
+  roles; `bg-fixed-navy` and friends are for artwork only. Roles already encode surface vs. content, so there is no
   prefix scheme. Opacity modifiers work (`bg-tertiary-container/25`).
 - **shadcn names are aliases** onto roles (background, foreground, card,
   popover, muted, accent, destructive, border, input, ring, sidebar-*,
@@ -114,9 +115,9 @@ It **defaults `href="/"`**, so a logo in site chrome navigates home without the 
 
 - It is a **near-square** mark (a little wider than tall), so `logo.css` sizes it by *height* via a `.logo-gmh > svg` rule (`height: var(--gmh-icon-size-extra-large)` = 48px, the size Figma specs) that overrides the generic portrait `.logo > svg` rule (which still supplies `--logo-color`) by source order at equal specificity. Reordering those two rules silently shrinks it. `icons.css` maps `.icon-size-48` to the same token.
 - **Its width must stay explicit** — `calc(var(--logo-gmh-height) * 1144.11 / 945)`, not `auto`. The `AnchorOrButton` wrapper renders a `<button>`, which clips its content, and an auto-width replaced element gives that button an unreliable shrink-to-fit width; the result was the mark's right edge being sliced off in the header and footer. For the same reason `.logo-gmh` sets `flex-shrink: 0` (it is a flex item in both rows) and the svg sets `overflow: visible` (the heads touch the viewBox's top edge). If you restyle this, keep all three.
-- Its colours are two roles, like the crest's: `--logo-mark-ink` (navy; on-surface after `.dark`; on-brand inside a brand section) and `--logo-mark-gold` (`mark-gold`: always `#AA9868`, the old GW gold the lockup was drawn in, frozen until GW re-issues it in Buff; a fill). In both drawings the land is left open, so the continents show the surface behind.
+- Its colours are two roles, like the crest's: `--logo-mark-ink` (navy; on-surface after `.dark` and inside a `.navy` island) and `--logo-mark-gold` (`mark-gold`: always `#AA9868`, the old GW gold the lockup was drawn in, frozen until GW re-issues it in Buff; a fill). In both drawings the land is left open, so the continents show the surface behind.
 
-`section.css` overrides `--logo-mark-ink`, `--logo-crest-ink` and the generic `--logo-color` (for a consumer's own single-colour mark) to `--gmh-color-on-brand-band` inside `.section-variant-brand` — that is what re-colours the footer logo. `apps/web/src/app/icon.svg` and `apps/docs/public/favicon.svg` are the light colourway with a `prefers-color-scheme: dark` style that turns the ink white. `apps/web/src/app/apple-icon.png` (180×180, the simple mark on opaque light-surface paper — iOS ignores SVG icons and rounds the corners itself) is rendered from `source/gmh-mark-simple-light.svg`; re-render it if the mark changes rather than editing pixels.
+`section.css` overrides `--logo-mark-ink`, `--logo-crest-ink` and the generic `--logo-color` (for a consumer's own single-colour mark) to `--gmh-color-on-surface` inside `.section-variant-brand` (a `.navy` island: `Section variant="brand"` adds the class, as do a brand `Card`, `UtilityBar` and `NewsletterSignup`; every other `Card` adds `.paper`) — that is what re-colours the footer logo. `apps/web/src/app/icon.svg` and `apps/docs/public/favicon.svg` are the light colourway with a `prefers-color-scheme: dark` style that turns the ink white. `apps/web/src/app/apple-icon.png` (180×180, the simple mark on opaque light-surface paper — iOS ignores SVG icons and rounds the corners itself) is rendered from `source/gmh-mark-simple-light.svg`; re-render it if the mark changes rather than editing pixels.
 
 **`GmhMark`** (in `gmh-logo.tsx`) is the mark as artwork: a bare `aria-hidden` svg that fills its container, defaulting to the `detailed` drawing, for showing it large inside a composition. `GmhLogo` always renders a link or button, which would put a stray focus stop mid-hero. Same colour roles; override `--logo-mark-ink` on `.gmh-mark`.
 

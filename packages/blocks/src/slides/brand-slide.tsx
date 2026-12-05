@@ -48,7 +48,7 @@ export function BrandSlide({
   children,
   ...props
 }: BrandSlideProps) {
-  const classNames = ["brand-slide", `brand-slide-variant-${variant}`, className]
+  const classNames = ["brand-slide", `brand-slide-variant-${variant}`, variant === "brand" && "navy", className]
     .filter(Boolean)
     .join(" ");
 

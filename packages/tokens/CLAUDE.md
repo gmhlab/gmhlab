@@ -21,15 +21,33 @@ alias layer for old names.** The rule is mechanical: M3's `--md-sys-X` is
   **State** `--gmh-state-*-opacity`. **Motion** `--gmh-motion-*`.
 - **GMH additions, in M3's shape**: custom colours `success` / `warning` /
   `info` (x, on-x, x-container, on-x-container, generated from seeds);
-  `brand-band` / `on-brand-band` (the full-width navy band: `primary` in light,
-  `primary-container` after dark, because M3's dark `primary` is a light blue
-  for controls), `brand-band-accent` (gold for text and rules on the band,
-  GW Buff), `navy` (GW Blue in both modes — marks, duotones, fixed artwork;
-  not a surface), `navy-deep` (GW Navy Yard in both modes — lit gradients,
-  the utility bar), `gold-rule` (a gold hairline that shows on paper:
-  tertiary T60 in light, 3.0:1; Buff after dark) and `mark-gold` (`#AA9868`,
-  the logo and crest only — frozen until GW re-issues the lockup in Buff;
-  point it at `tertiaryContainer` in `GMH_ROLES` to move the marks).
+  and `gold-rule` (a gold hairline that shows on paper: tertiary T60 in light,
+  3.0:1; Buff after dark).
+- **Navy is a scope, not a set of colours (2026-12-05).** Three layers, and
+  only three:
+  1. **The M3 roles**, flipping with `.dark`.
+  2. **The navy island, `.navy`**: the dark scheme on a GW Blue surface,
+     the same in both modes (surface GW Blue, on-surface white, containers
+     white lifts of GW Blue at 4–13%, outlines white at 18/40%, `tertiary`
+     and `gold-rule` GW Buff, primary/status/error at their dark tones). A
+     navy band, hero, card or sidebar sets the class and everything inside
+     uses the ordinary roles — `text-on-surface`, `text-tertiary`,
+     `border-outline-variant` — with no navy variants. `.paper` turns an
+     element back to the page's scheme inside an island (ui's `Card` sets it
+     on every non-brand card). **Aliases resolve where they are declared**,
+     so anything that aliases a colour role on `:root` must be re-declared on
+     `:root, .navy, .paper` — `globals.css` and ui's shadcn block do this.
+  3. **Fixed colours, `--gmh-color-fixed-*`**, the same in both modes, for
+     artwork and light only (never text or a component's surface):
+     `fixed-navy` (GW Blue), `fixed-navy-deep` (Navy Yard), `fixed-gold`
+     (Buff), `fixed-gold-pale` (Buff 50%) and `fixed-mark-gold` (`#AA9868`,
+     the logo and crest only — frozen until GW re-issues the lockup in Buff).
+     Sky is M3's own fixed role, `primary-fixed-dim`.
+  This replaced `brand-band` / `on-brand-band` / `brand-band-accent` /
+  `brand-band-error` / `navy` / `navy-deep` / `mark-gold` and every
+  `--lit-*` colour in blocks. One visible change: a navy band is GW Blue in
+  dark mode too (it was `primary-container`, `#1B4B69`). The script measures
+  every pairing in all three schemes.
 - **GW's official palette** (communications.gwu.edu/brand-guidelines/color-palette,
   reconciled 2026-12-02) is `--gmh-ref-gw-*`: core Blue and Buff, Potomac and
   Navy Yard, their listed tints (`buff-80/50/20`, `potomac-80/50/20`), and the
@@ -50,7 +68,7 @@ Mapping old intent onto roles, for reading old code or designs: page surface →
 `surface`; tinted band → `surface-container-low`; muted text →
 `on-surface-variant`; hairline → `outline-variant`; stronger edge / tertiary
 text tone → `outline` (~4.2:1, **not body text**); brand text/icons →
-`primary`; brand band → `brand-band`; tonal brand tint → `secondary-container`;
+`primary`; brand band → a `.navy` island; tonal brand tint → `secondary-container`;
 neutral slab → `inverse-surface`; gold fill → `tertiary-container`; gold text →
 `tertiary`. Hovers are M3 state layers, written in place:
 `color-mix(in srgb, var(--gmh-color-X), var(--gmh-color-on-X) calc(var(--gmh-state-hover-state-layer-opacity) * 100%))`.
@@ -118,7 +136,7 @@ Muted text is `on-surface-variant` (8.9:1 on the light surface). `outline`
 Gold is the one live trap: GW Buff (`tertiary-container`) is 1.7:1 on a
 light surface — fills, grounds and solid buttons only (navy text on it, 9.5:1);
 gold text is `tertiary`, a gold hairline on paper is `gold-rule`, and gold on
-a brand band is `brand-band-accent` (Buff, 6.5:1 on GW Blue). Potomac
+navy is `tertiary` inside the `.navy` island (Buff, 6.5:1 on GW Blue). Potomac
 (`info`) is the other: fine on white (4.6:1), never on GW Blue. Light mode is still where
 contrast breaks; never verify in dark alone. Measure rather than eyeball,
 converting `lab()`/`oklch()` through a canvas 2d `fillStyle` first.

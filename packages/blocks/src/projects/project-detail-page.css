@@ -88,11 +88,11 @@
 /* Hero -------------------------------------------------------------------- */
 
 .project-detail-page .pd-expanded-name {
-  color: color-mix(in srgb, var(--lit-on-navy) 86%, transparent);
+  color: color-mix(in srgb, var(--gmh-color-on-surface) 86%, transparent);
 }
 
 .project-detail-page .pd-lede {
-  color: color-mix(in srgb, var(--lit-on-navy) 92%, transparent);
+  color: color-mix(in srgb, var(--gmh-color-on-surface) 92%, transparent);
   font-size: var(--gmh-typescale-title-large-size);
   line-height: 1.55;
   max-width: 42rem;
@@ -103,7 +103,7 @@
    big numbers would overstate them. */
 .project-detail-page .pd-facts {
   backdrop-filter: blur(14px) saturate(1.2);
-  background: color-mix(in srgb, var(--lit-navy-deep) 45%, transparent);
+  background: color-mix(in srgb, var(--gmh-color-fixed-navy-deep) 45%, transparent);
   border-radius: 1.5rem;
   box-shadow:
     inset 0 0 0 1px color-mix(in srgb, white 16%, transparent),
@@ -132,14 +132,14 @@
 }
 
 .project-detail-page .pd-fact-term {
-  color: var(--lit-gold-light);
+  color: var(--gmh-color-fixed-gold);
   font-size: var(--gmh-typescale-label-medium-size);
   letter-spacing: 0.0625rem;
   text-transform: uppercase;
 }
 
 .project-detail-page .pd-fact-detail {
-  color: var(--lit-on-navy);
+  color: var(--gmh-color-on-surface);
   font-weight: var(--gmh-ref-typeface-weight-semibold);
   margin: 0;
 }
@@ -169,7 +169,7 @@
 }
 
 .project-detail-page .pd-figure-value {
-  color: var(--lit-on-navy);
+  color: var(--gmh-color-on-surface);
   font-family: var(--gmh-ref-typeface-brand);
   font-size: var(--gmh-typescale-display-small-size);
   font-variant-numeric: tabular-nums;
@@ -178,12 +178,12 @@
 }
 
 .project-detail-page .pd-figure-label {
-  color: var(--lit-on-navy);
+  color: var(--gmh-color-on-surface);
   font-weight: var(--gmh-ref-typeface-weight-medium);
 }
 
 .project-detail-page .pd-figure-note {
-  color: color-mix(in srgb, var(--lit-on-navy) 72%, transparent);
+  color: color-mix(in srgb, var(--gmh-color-on-surface) 72%, transparent);
   font-size: var(--gmh-typescale-label-medium-size);
 }
 
@@ -322,8 +322,8 @@
    it. */
 .project-detail-page .pd-objective-rank-primary {
   --text-heading-color: currentColor; /* brand panel: headings follow on-brand */
-  background: var(--gmh-color-brand-band);
-  color: var(--gmh-color-on-brand-band);
+  background: var(--gmh-color-surface);
+  color: var(--gmh-color-on-surface);
 }
 
 .project-detail-page .pd-objective-rank-secondary {
@@ -445,8 +445,8 @@
    `provider`/`patient`, and every other record's timeline silently lost its
    colours and collapsed to one side. */
 .project-detail-page .pd-tl-track-1 {
-  --pd-track-color: var(--gmh-color-brand-band);
-  --pd-track-text: var(--gmh-color-on-brand-band);
+  --pd-track-color: var(--gmh-color-fixed-navy);
+  --pd-track-text: white;
 }
 
 .project-detail-page .pd-tl-track-2 {
@@ -608,8 +608,8 @@
 
 /* Published results on the brand band. The Section variant resets the
    heading colour to currentColor; everything here paints from the band's own
-   roles — on-brand-band for text, brand-band-accent (gold T80) for the
-   numbers, translucent on-brand-band for card edges — so it holds in both
+   roles, as a navy island — on-surface for text, tertiary (Buff) for the
+   numbers, translucent on-surface for card edges — so it holds in both
    themes, where the band stays navy. Mixes are sRGB: one side is
    transparent. */
 /* Two columns, never three: a finding carries up to four numbers, which need
@@ -630,12 +630,12 @@
 .project-detail-page .pd-finding {
   background: color-mix(
     in srgb,
-    var(--gmh-color-on-brand-band) 6%,
-    var(--gmh-color-brand-band)
+    var(--gmh-color-on-surface) 6%,
+    var(--gmh-color-surface)
   );
   border-radius: var(--gmh-shape-corner-large);
   box-shadow: inset 0 0 0 var(--gmh-stroke-border)
-    color-mix(in srgb, var(--gmh-color-on-brand-band) 22%, transparent);
+    color-mix(in srgb, var(--gmh-color-on-surface) 22%, transparent);
   container-type: inline-size;
   display: flex;
   flex-direction: column;
@@ -657,7 +657,7 @@
 }
 
 .project-detail-page .pd-finding-context {
-  color: color-mix(in srgb, var(--gmh-color-on-brand-band) 80%, transparent);
+  color: color-mix(in srgb, var(--gmh-color-on-surface) 80%, transparent);
   font: var(--gmh-typescale-body-medium);
 }
 
@@ -665,7 +665,7 @@
    label above it in small caps, so the eye lands on the figure first. */
 .project-detail-page .pd-finding-stats {
   border-block: var(--gmh-stroke-border) solid
-    color-mix(in srgb, var(--gmh-color-brand-band-accent) 45%, transparent);
+    color-mix(in srgb, var(--gmh-color-tertiary) 45%, transparent);
   display: grid;
   gap: var(--gmh-space-400) var(--gmh-space-600);
   /* Two to a row in a narrow card, so four numbers make a square rather than
@@ -699,7 +699,7 @@
 }
 
 .project-detail-page .pd-finding-stat-value {
-  color: var(--gmh-color-brand-band-accent);
+  color: var(--gmh-color-tertiary);
   font-family: var(--gmh-typescale-headline-large-font);
   font-size: var(--gmh-typescale-headline-large-size);
   font-variant-numeric: lining-nums tabular-nums;
@@ -708,7 +708,7 @@
 }
 
 .project-detail-page .pd-finding-stat-label {
-  color: color-mix(in srgb, var(--gmh-color-on-brand-band) 85%, transparent);
+  color: color-mix(in srgb, var(--gmh-color-on-surface) 85%, transparent);
   font-size: var(--gmh-typescale-label-medium-size);
   font-weight: var(--gmh-ref-typeface-weight-semibold);
   letter-spacing: 0.03125rem;
@@ -724,7 +724,7 @@
 
 /* The citation sits at the card's foot whatever the takeaway's length. */
 .project-detail-page .pd-finding-source {
-  color: color-mix(in srgb, var(--gmh-color-on-brand-band) 80%, transparent);
+  color: color-mix(in srgb, var(--gmh-color-on-surface) 80%, transparent);
   font: var(--gmh-typescale-body-medium);
   margin: auto 0 0;
 }
@@ -734,20 +734,20 @@
   text-decoration: underline;
   text-decoration-color: color-mix(
     in srgb,
-    var(--gmh-color-brand-band-accent) 70%,
+    var(--gmh-color-tertiary) 70%,
     transparent
   );
   text-decoration-thickness: 1px;
   text-underline-offset: 0.25em;
 
   &:hover {
-    color: var(--gmh-color-on-brand-band);
-    text-decoration-color: var(--gmh-color-brand-band-accent);
+    color: var(--gmh-color-on-surface);
+    text-decoration-color: var(--gmh-color-tertiary);
     text-decoration-thickness: 2px;
   }
 
   &:focus-visible {
-    outline: 2px solid var(--gmh-color-brand-band-accent);
+    outline: 2px solid var(--gmh-color-tertiary);
     outline-offset: 3px;
   }
 }

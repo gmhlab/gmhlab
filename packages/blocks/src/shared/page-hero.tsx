@@ -63,7 +63,7 @@ export function PageHero({
         className={[
           "page-hero",
           `page-hero-${motif}`,
-          "lit-hero",
+          "navy lit-hero",
           image ? "lit-hero-photo" : null,
         ]
           .filter(Boolean)

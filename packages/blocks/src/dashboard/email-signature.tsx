@@ -72,10 +72,10 @@ export function EmailSignatureBuilder({
   });
   const [copied, setCopied] = useState<"rich" | "html" | null>(null);
   const [dark, setDark] = useState(false);
-  const tokens = useTokenColors(["--gmh-color-navy", "--gmh-color-tertiary-container"]);
+  const tokens = useTokenColors(["--gmh-color-fixed-navy", "--gmh-color-tertiary-container"]);
   const colors = useMemo(
     () => ({
-      navy: tokens["--gmh-color-navy"] ? toHex(tokens["--gmh-color-navy"]!) : "",
+      navy: tokens["--gmh-color-fixed-navy"] ? toHex(tokens["--gmh-color-fixed-navy"]!) : "",
       gold: tokens["--gmh-color-tertiary-container"] ? toHex(tokens["--gmh-color-tertiary-container"]!) : "",
     }),
     [tokens],

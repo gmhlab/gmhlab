@@ -37,6 +37,9 @@ export function Section({
     className,
     "section",
     `section-variant-${props.variant}`,
+    // A brand band is a navy island: every colour role inside it is
+    // re-declared for GW Blue (tokens' .navy), in both modes.
+    props.variant === "brand" && "navy",
     `section-padding-top-${paddingTop || padding || "600"}`,
     `section-padding-bottom-${paddingBottom || padding || "600"}`,
   );

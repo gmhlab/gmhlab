@@ -30,7 +30,8 @@ export const FAMILY_ORDER = [
 const ACCENTS = ["primary", "secondary", "tertiary", "error", "success", "warning", "info"];
 
 function familyOf(role: string): string | null {
-  if (role.startsWith("brand-band") || role === "on-brand-band" || role === "navy") return "brand";
+  // The fixed colours (the same in both themes) are the brand family.
+  if (role.startsWith("fixed-")) return "brand";
   if (role === "inverse-primary") return "surface";
   const bare = role.replace(/^on-/, "");
   const accent = ACCENTS.find((a) => bare === a || bare.startsWith(`${a}-`));
@@ -41,7 +42,7 @@ function familyOf(role: string): string | null {
 
 function kindOf(role: string): GmhKind {
   if (role.startsWith("outline")) return "line";
-  if (role.startsWith("on-") || role === "inverse-on-surface" || role === "brand-band-accent") return "on";
+  if (role.startsWith("on-") || role === "inverse-on-surface") return "on";
   return "fill";
 }
 
@@ -49,7 +50,6 @@ const SKIP = new Set(["background", "on-background", "shadow", "surface-tint"]);
 
 /** For a content role, the fill it was minted for. */
 export function backdropFor(role: string): string {
-  if (role === "brand-band-accent" || role === "on-brand-band") return "brand-band";
   if (role === "inverse-on-surface" || role === "inverse-primary") return "inverse-surface";
   if (role === "on-surface" || role === "on-surface-variant") return "surface";
   if (role.endsWith("-fixed-variant")) return role.replace(/^on-/, "").replace(/-variant$/, "");
@@ -58,7 +58,7 @@ export function backdropFor(role: string): string {
 
 /** For a fill, the content role that sits on it (if it has one). */
 export function contentFor(role: string, has: (role: string) => boolean): string | null {
-  const candidates = [`on-${role}`, role === "brand-band" ? "on-brand-band" : "", role === "inverse-surface" ? "inverse-on-surface" : ""];
+  const candidates = [`on-${role}`, role === "inverse-surface" ? "inverse-on-surface" : ""];
   if (role.startsWith("surface")) candidates.push("on-surface");
   return candidates.find((c) => c && has(c)) ?? null;
 }

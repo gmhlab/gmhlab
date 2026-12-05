@@ -536,7 +536,7 @@ export function UtilityBar({
 }: UtilityBarProps) {
   return (
     <Section
-      className={clsx("utility-bar", className)}
+      className={clsx("utility-bar navy", className)}
       elementType="section"
       variant="subtle"
       padding="0"

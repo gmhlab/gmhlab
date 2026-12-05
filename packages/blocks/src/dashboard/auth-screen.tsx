@@ -154,7 +154,7 @@ export function AuthScreen({
     <div className="dash-sidebar-brand flex items-center gap-3">
       <GmhLogo href={siteHref} />
       <span className="flex flex-col gap-0.5 leading-none">
-        <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-band-accent">
+        <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-tertiary">
           {GMH_DASHBOARD_COPY.workspaceEyebrow}
         </span>
         <span className="font-serif text-lg leading-none">{GMH_DASHBOARD_COPY.workspaceName}</span>
@@ -166,7 +166,7 @@ export function AuthScreen({
     <MotionConfig reducedMotion="user">
       <div className="dash lit-canvas grid min-h-screen lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
         {/* ── Brand panel (desktop) ── */}
-        <aside className="dash-auth-art dash-auth-panel sticky top-0 hidden h-screen flex-col overflow-hidden lg:flex">
+        <aside className="navy dash-auth-art dash-auth-panel sticky top-0 hidden h-screen flex-col overflow-hidden lg:flex">
           <div className="relative z-10 flex items-center justify-between px-12 pt-10">
             {wordmark}
             <a
@@ -189,7 +189,7 @@ export function AuthScreen({
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 1.2, ease: EASE }}
             >
-              <ContourGlobe centerpiece="mark" className="graphic-on-brand" />
+              <ContourGlobe centerpiece="mark" />
             </motion.div>
           </div>
 
@@ -210,7 +210,7 @@ export function AuthScreen({
                       key={h.label}
                       className="inline-flex items-center gap-2 rounded-full bg-white/8 px-3.5 py-2 text-sm ring-1 ring-white/15"
                     >
-                      <Icon className="size-4 text-brand-band-accent" aria-hidden />
+                      <Icon className="size-4 text-tertiary" aria-hidden />
                       {h.label}
                     </li>
                   );
@@ -222,7 +222,7 @@ export function AuthScreen({
 
         {/* ── Form ── */}
         <main className="flex flex-col">
-          <header className="dash-auth-art flex items-center justify-between px-6 py-5 lg:hidden">
+          <header className="navy dash-auth-art flex items-center justify-between px-6 py-5 lg:hidden">
             {wordmark}
             <a href={siteHref} className="text-sm font-semibold opacity-85 hover:opacity-100">
               Back to the site

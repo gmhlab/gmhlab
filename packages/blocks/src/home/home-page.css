@@ -126,10 +126,10 @@
   text-transform: uppercase;
 }
 .home-hero-chip-dot {
-  background: var(--lit-gold-light);
+  background: var(--gmh-color-fixed-gold);
   border-radius: 50%;
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--lit-gold) 30%, transparent),
-    0 0 14px var(--lit-gold);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--gmh-color-fixed-gold) 30%, transparent),
+    0 0 14px var(--gmh-color-fixed-gold);
   height: 0.5rem;
   width: 0.5rem;
 }
@@ -141,7 +141,7 @@
   padding-right: 0.06em;
 }
 .home-hero-lede {
-  color: color-mix(in srgb, var(--lit-on-navy) 88%, transparent);
+  color: color-mix(in srgb, var(--gmh-color-on-surface) 88%, transparent);
 }
 
 .home-hero-actions {
@@ -157,12 +157,12 @@
   backdrop-filter: blur(6px);
   background: color-mix(in srgb, white 8%, transparent);
   border-color: color-mix(in srgb, white 28%, transparent);
-  color: var(--lit-on-navy);
+  color: var(--gmh-color-on-surface);
 }
 .home-page .home-glass-button:hover {
   background: color-mix(in srgb, white 16%, transparent);
-  border-color: color-mix(in srgb, var(--lit-gold-light) 60%, transparent);
-  color: var(--lit-on-navy);
+  border-color: color-mix(in srgb, var(--gmh-color-fixed-gold) 60%, transparent);
+  color: var(--gmh-color-on-surface);
 }
 
 /* The photo is the hero's picture, so it gets more room than the shared lit
@@ -173,11 +173,11 @@
 .home-hero.lit-hero-photo .graphic-photo-wash-start::after {
   background:
     linear-gradient(90deg,
-      color-mix(in srgb, var(--lit-navy-deep) 96%, transparent) 0%,
-      color-mix(in srgb, var(--lit-navy-deep) 86%, transparent) 30%,
-      color-mix(in srgb, var(--lit-navy-deep) 36%, transparent) 54%,
-      color-mix(in srgb, var(--lit-navy-deep) 26%, transparent) 100%),
-    linear-gradient(to top, color-mix(in srgb, var(--lit-navy-deep) 50%, transparent) 0%, transparent 26%);
+      color-mix(in srgb, var(--gmh-color-fixed-navy-deep) 96%, transparent) 0%,
+      color-mix(in srgb, var(--gmh-color-fixed-navy-deep) 86%, transparent) 30%,
+      color-mix(in srgb, var(--gmh-color-fixed-navy-deep) 36%, transparent) 54%,
+      color-mix(in srgb, var(--gmh-color-fixed-navy-deep) 26%, transparent) 100%),
+    linear-gradient(to top, color-mix(in srgb, var(--gmh-color-fixed-navy-deep) 50%, transparent) 0%, transparent 26%);
 }
 /* The aurora's gold turns the photo's colours muddy at full strength. */
 .home-hero.lit-hero-photo .lit-aurora {
@@ -198,7 +198,7 @@
   width: min(100%, 22rem);
 
   .gmh-mark {
-    --logo-mark-ink: var(--lit-on-navy);
+    --logo-mark-ink: var(--gmh-color-on-surface);
     filter:
       drop-shadow(0 1px 2px color-mix(in srgb, black 55%, transparent))
       drop-shadow(0 12px 28px color-mix(in srgb, black 45%, transparent));
@@ -224,10 +224,10 @@
   .home-hero.lit-hero-photo .graphic-photo::after,
   .home-hero.lit-hero-photo .graphic-photo-wash-start::after {
     background: linear-gradient(180deg,
-      color-mix(in srgb, var(--lit-navy-deep) 22%, transparent) 0,
-      color-mix(in srgb, var(--lit-navy-deep) 30%, transparent) 14rem,
-      color-mix(in srgb, var(--lit-navy-deep) 90%, transparent) 25rem,
-      var(--lit-navy-deep) 100%);
+      color-mix(in srgb, var(--gmh-color-fixed-navy-deep) 22%, transparent) 0,
+      color-mix(in srgb, var(--gmh-color-fixed-navy-deep) 30%, transparent) 14rem,
+      color-mix(in srgb, var(--gmh-color-fixed-navy-deep) 90%, transparent) 25rem,
+      var(--gmh-color-fixed-navy-deep) 100%);
   }
 }
 
@@ -238,11 +238,11 @@
   margin: 0;
 }
 .home-hero-frame {
-  border-radius: var(--lit-radius);
+  border-radius: var(--gmh-shape-corner-extra-large);
   box-shadow:
     0 0 0 1px color-mix(in srgb, white 16%, transparent),
     0 30px 60px -24px color-mix(in srgb, black 55%, transparent),
-    0 0 80px -20px color-mix(in srgb, var(--lit-gold) 60%, transparent);
+    0 0 80px -20px color-mix(in srgb, var(--gmh-color-fixed-gold) 60%, transparent);
   overflow: hidden;
 }
 .home-hero-image {
@@ -253,7 +253,7 @@
   width: 100%;
 }
 .home-hero-figure .home-caption {
-  color: color-mix(in srgb, var(--lit-on-navy) 75%, transparent);
+  color: color-mix(in srgb, var(--gmh-color-on-surface) 75%, transparent);
   margin-top: var(--gmh-space-300);
 }
 @media (max-width: 939.98px) {
@@ -296,7 +296,7 @@
       transparent 45%,
       color-mix(in srgb, var(--gmh-ref-palette-primary10) 80%, transparent)
     ),
-    var(--gmh-color-brand-band);
+    var(--gmh-color-surface);
   /* Below the wave (the same path as ui's WaveDivider, stretched the same
      way), then everything under it. */
   mask:
@@ -306,7 +306,7 @@
 }
 .home-stats-band .graphic-wave-echo {
   opacity: 0.18;
-  stroke: var(--lit-on-navy);
+  stroke: var(--gmh-color-on-surface);
 }
 
 .home-stats {
@@ -357,7 +357,7 @@
 
   &.is-lit {
     fill: var(--gmh-color-tertiary-container);
-    filter: drop-shadow(0 0 5px color-mix(in srgb, var(--lit-gold) 55%, transparent));
+    filter: drop-shadow(0 0 5px color-mix(in srgb, var(--gmh-color-fixed-gold) 55%, transparent));
     opacity: 1;
     stroke: var(--gmh-color-tertiary-container);
   }
@@ -401,7 +401,7 @@
 .home-gap-key-lit {
   background: var(--gmh-color-tertiary-container);
   border-color: var(--gmh-color-tertiary-container);
-  box-shadow: 0 0 6px color-mix(in srgb, var(--lit-gold) 60%, transparent);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--gmh-color-fixed-gold) 60%, transparent);
   opacity: 1;
 }
 
@@ -433,7 +433,7 @@
 /* The workspace's corner and lift; the index sits on the photo as a glass
    chip. */
 .home-approach-figure {
-  border-radius: var(--lit-radius);
+  border-radius: var(--gmh-shape-corner-extra-large);
   box-shadow:
     0 1px 0 color-mix(in srgb, white 50%, transparent) inset,
     0 24px 48px -28px color-mix(in srgb, var(--gmh-color-shadow, black) 55%, transparent);
@@ -454,7 +454,7 @@
   display: block;
   height: auto;
   object-fit: cover;
-  transition: scale 1.2s var(--lit-ease);
+  transition: scale 1.2s var(--gmh-motion-easing-emphasized-decelerate);
   width: 100%;
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -479,7 +479,7 @@
 }
 .home-approach-figure .home-approach-index {
   backdrop-filter: blur(8px);
-  background: color-mix(in srgb, var(--lit-navy-deep) 55%, transparent);
+  background: color-mix(in srgb, var(--gmh-color-fixed-navy-deep) 55%, transparent);
   border-radius: 999px;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, white 30%, transparent);
   color: white;
@@ -530,13 +530,13 @@
   }
 }
 .home-focus-link {
-  border-radius: var(--lit-radius);
+  border-radius: var(--gmh-shape-corner-extra-large);
   color: var(--gmh-color-on-surface);
   display: block;
   text-decoration: none;
 }
 .home-focus-link:focus-visible {
-  outline: 2px solid var(--lit-gold-light);
+  outline: 2px solid var(--gmh-color-fixed-gold);
   outline-offset: 4px;
 }
 .home-focus-card {
@@ -545,8 +545,9 @@
   height: 100%;
   padding: var(--gmh-space-400);
 }
-/* On navy the glass panel is a near-solid card, so its copy keeps paper's
-   contrast in both modes. */
+/* On navy the glass panel is a near-solid paper card (`paper`, so its
+   roles are the page's again, not the band's), keeping paper's contrast in
+   both modes. */
 .home-focus-band .home-focus-card.lit-panel {
   background: color-mix(in srgb, var(--gmh-color-surface-container-lowest) 94%, transparent);
   border-color: color-mix(in srgb, white 20%, transparent);
@@ -628,13 +629,13 @@
   transition:
     border-color 0.3s ease,
     box-shadow 0.3s ease,
-    translate 0.4s var(--lit-ease);
+    translate 0.4s var(--gmh-motion-easing-emphasized-decelerate);
 
   &:hover {
-    border-color: color-mix(in srgb, var(--lit-gold) 70%, transparent);
+    border-color: color-mix(in srgb, var(--gmh-color-fixed-gold) 70%, transparent);
     box-shadow:
       0 1px 0 color-mix(in srgb, white 60%, transparent) inset,
-      0 18px 36px -22px color-mix(in srgb, var(--lit-gold) 80%, transparent);
+      0 18px 36px -22px color-mix(in srgb, var(--gmh-color-fixed-gold) 80%, transparent);
     translate: 0 -2px;
   }
 
@@ -661,8 +662,8 @@
   opacity: 0.45;
 }
 .home-cta .graphic {
-  --graphic-ink: color-mix(in srgb, white 85%, var(--lit-sky));
-  --graphic-ground: var(--lit-navy-deep);
+  --graphic-ink: color-mix(in srgb, white 85%, var(--gmh-color-primary-fixed-dim));
+  --graphic-ground: var(--gmh-color-fixed-navy-deep);
 }
 /* The care rings radiate from behind the right edge — the page closes on
    reach. Faded under the centred copy on narrow screens. */
@@ -679,6 +680,6 @@
   }
 }
 .home-cta-body {
-  color: var(--lit-gold-light);
+  color: var(--gmh-color-fixed-gold);
   max-width: 52ch;
 }

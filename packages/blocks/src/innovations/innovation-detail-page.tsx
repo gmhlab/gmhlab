@@ -128,8 +128,8 @@ function Hero({ detail }: { detail: InnovationDetail }) {
         padding="1600"
         className={
           detail.heroImage
-            ? "innovation-detail-hero lit-hero lit-hero-photo"
-            : "innovation-detail-hero lit-hero"
+            ? "innovation-detail-hero navy lit-hero lit-hero-photo"
+            : "innovation-detail-hero navy lit-hero"
         }
       >
         {detail.heroImage ? <PhotoBackdrop src={detail.heroImage} /> : null}
@@ -285,7 +285,7 @@ function HowItWorks({ detail }: { detail: InnovationDetail }) {
                 gap="300"
               >
                 <span
-                  className="innovation-detail-step-number"
+                  className="innovation-detail-step-number navy"
                   aria-hidden="true"
                 >
                   {index + 1}

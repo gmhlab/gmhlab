@@ -84,7 +84,7 @@ export function PageCtaSection({
   const { heading, body, actions = [] } = cta;
   return (
     <div className="lit-stage page-cta-stage" data-ground={variant ?? "paper"}>
-      <Section variant="brand" padding="1600" className="page-cta lit-hero">
+      <Section variant="brand" padding="1600" className="page-cta navy lit-hero">
         <Aurora />
         <Flex
           container

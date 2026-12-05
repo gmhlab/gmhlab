@@ -154,7 +154,7 @@ export function DashboardHome({
     <div className="space-y-12">
       {/* ── Hero ── */}
       <motion.section
-        className={cn("lit-hero px-6 py-8 sm:px-10 sm:py-12", heroPhoto && "lit-hero-photo sm:py-16")}
+        className={cn("navy lit-hero px-6 py-8 sm:px-10 sm:py-12", heroPhoto && "lit-hero-photo sm:py-16")}
         initial={{ opacity: 0, y: 16, scale: 0.99 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.7, ease: EASE }}
@@ -314,9 +314,9 @@ export function DashboardHome({
                   const d = new Date(`${e.date}T12:00:00`);
                   return (
                     <div key={e.id} className="flex items-center gap-4 rounded-2xl p-2 hover:bg-surface-container">
-                      <div className="grid size-14 shrink-0 place-items-center rounded-2xl bg-brand-band text-on-brand-band">
+                      <div className="grid size-14 shrink-0 place-items-center navy rounded-2xl bg-surface text-on-surface">
                         <div className="text-center leading-none">
-                          <div className="text-[10px] font-bold uppercase tracking-wider text-brand-band-accent">
+                          <div className="text-[10px] font-bold uppercase tracking-wider text-tertiary">
                             {d.toLocaleDateString("en-US", { month: "short" })}
                           </div>
                           <div className="font-serif text-xl">{d.getDate()}</div>
@@ -540,7 +540,7 @@ function Storefront({
               transition={{ delay: i * 0.08, duration: 0.55, ease: EASE }}
               className={cn(
                 "relative flex flex-col p-7",
-                featured ? "lit-hero lg:-my-3 lg:py-10" : "lit-panel",
+                featured ? "navy lit-hero lg:-my-3 lg:py-10" : "lit-panel",
               )}
             >
               {featured && (
@@ -573,7 +573,7 @@ function Storefront({
               <ul className="mt-6 space-y-2.5 text-sm">
                 {plan.features.map((f) => (
                   <li key={f} className="flex gap-2.5">
-                    <Check className={cn("mt-0.5 size-4 shrink-0", featured ? "text-brand-band-accent" : "text-primary")} aria-hidden />
+                    <Check className={cn("mt-0.5 size-4 shrink-0", featured ? "text-tertiary" : "text-primary")} aria-hidden />
                     {f}
                   </li>
                 ))}

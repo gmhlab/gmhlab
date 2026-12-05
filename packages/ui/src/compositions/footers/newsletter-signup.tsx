@@ -146,7 +146,7 @@ export function NewsletterSignup({
   return (
     <section
       className={clsx(
-        "newsletter graphic-on-brand",
+        "newsletter navy",
         done && "newsletter-is-done",
         className,
       )}

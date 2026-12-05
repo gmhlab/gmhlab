@@ -1,4 +1,6 @@
-@custom-variant dark (&:is(.dark *));
+/* `dark:` also applies inside a navy island (.navy, the dark scheme on GW
+   Blue), but not inside a .paper card that a light page put back in one. */
+@custom-variant dark (&:is(.dark *, .navy, .navy *):not(:root:not(.dark) .paper, :root:not(.dark) .paper *));
 
 /* Tailwind's view of @gmhlab/tokens.
  *
@@ -141,13 +143,14 @@
     --color-on-info:                    var(--gmh-color-on-info);
     --color-info-container:             var(--gmh-color-info-container);
     --color-on-info-container:          var(--gmh-color-on-info-container);
-    --color-brand-band:                 var(--gmh-color-brand-band);
-    --color-on-brand-band:              var(--gmh-color-on-brand-band);
-    --color-brand-band-accent:          var(--gmh-color-brand-band-accent);
-    --color-brand-band-error:           var(--gmh-color-brand-band-error);
-    --color-navy:                       var(--gmh-color-navy);
-    --color-navy-deep:                  var(--gmh-color-navy-deep);
     --color-gold-rule:                  var(--gmh-color-gold-rule);
+    /* Fixed: the same in both modes, for artwork and light only. Text and
+       surfaces on navy use the ordinary roles inside a .navy island. */
+    --color-fixed-navy:                 var(--gmh-color-fixed-navy);
+    --color-fixed-navy-deep:            var(--gmh-color-fixed-navy-deep);
+    --color-fixed-gold:                 var(--gmh-color-fixed-gold);
+    --color-fixed-gold-pale:            var(--gmh-color-fixed-gold-pale);
+    --color-fixed-mark-gold:            var(--gmh-color-fixed-mark-gold);
 
     /* The shadcn radius ramp IS the M3 corner scale, step for step:
        rounded-sm 4 / md 8 / lg 12 / xl 16 / 2xl 28 / 3xl 32 / 4xl 48px.
@@ -173,8 +176,13 @@
    light/dark values, so .dark here only sets what has no role (charts).
    Mapping follows M3's component guidance: --primary is the filled button,
    --secondary the tonal button, --popover a menu surface, --input a text
-   field's outline. */
-:root {
+   field's outline.
+   Re-declared on .navy and .paper: an alias resolves where it is declared,
+   so one declared only on :root would keep the page's colours inside an
+   island. */
+:root,
+.navy,
+.paper {
     /* M3 corner-small (8px). The rounded-* ramp does not derive from this
        (see @theme inline above); kept for shadcn code that reads it directly. */
     --radius: var(--gmh-shape-corner-small);
@@ -218,7 +226,9 @@
     --sidebar-ring: var(--gmh-color-tertiary);
 }
 
-.dark {
+.dark,
+.dark .paper,
+.navy {
     --chart-1: oklch(0.488 0.243 264.376);
     --chart-2: oklch(0.696 0.17 162.48);
     --chart-3: oklch(0.769 0.188 70.08);

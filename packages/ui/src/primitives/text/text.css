@@ -106,8 +106,8 @@
 /* Italic accent inside a display title: `<TextTitleHero>Care that reaches
    <em>the people</em></TextTitleHero>`. Gold text is `tertiary`, never the
    GW Buff fill (tertiary-container), which is 1.7:1 on paper and misses even
-   the 3:1 large-text bar. Brand surfaces set --text-heading-em-color to
-   brand-band-accent. `tertiary` flips to light gold after dark on its own. */
+   the 3:1 large-text bar. `tertiary` flips to light gold after dark, and is
+   GW Buff inside a navy island, on its own. */
 :is(.text-title-hero, .text-title-page, .text-heading) em {
   color: var(--text-heading-em-color, var(--gmh-color-tertiary));
   font-style: italic;

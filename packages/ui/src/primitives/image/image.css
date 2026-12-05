@@ -83,7 +83,7 @@ img.image-loading {
   width: 100%;
 
   &::after {
-    background: var(--gmh-color-navy);
+    background: var(--gmh-color-fixed-navy);
     content: "";
     inset: 0;
     mix-blend-mode: lighten;

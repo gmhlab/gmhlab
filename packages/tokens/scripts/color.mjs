@@ -32,13 +32,21 @@
 //     its seed (the seed's hue, chroma capped to the sRGB gamut at each tone)
 //     and the four roles M3 gives a custom colour — x, on-x, x-container,
 //     on-x-container — at the same tones the export uses for `error`.
-//   - GMH roles. brand-band / on-brand-band / brand-band-accent /
-//     brand-band-error: a full-width
-//     navy band is `primary` in light, but M3's dark `primary` is a light blue
-//     meant for controls, so after dark the band is `primary-container`
-//     instead. navy: GW Blue in both modes, for artwork that must not flip.
-//     navy-deep: GW Navy Yard. gold-rule: a gold hairline that still shows
-//     on paper. mark-gold: the logo's frozen gold.
+//   - GMH roles. gold-rule: a gold hairline that still shows on paper.
+//
+// Two layers M3 does not ship, for the brand's navy:
+//
+//   - FIXED colours (--gmh-color-fixed-*): the same in both modes, for
+//     artwork, light and pigment that must not flip — the navy hero
+//     gradient, the gold and sky tile grounds, the logo's gold. Never text
+//     or a surface a component sits on: put those in a navy island.
+//   - The NAVY island (`.navy`): the dark scheme on a GW Blue surface. A navy
+//     band, hero or sidebar sets the class and every role inside it is
+//     re-declared — surface GW Blue, on-surface white, containers white lifts
+//     of navy, accents and statuses at their dark-scheme tones, tertiary GW
+//     Buff — so components inside use the ordinary roles and need no navy
+//     variants. It is the same in light and dark mode. Do not nest paper
+//     inside an island: close it instead.
 //
 // And GW's official palette itself, as reference swatches --gmh-ref-gw-*
 // (communications.gwu.edu/brand-guidelines/color-palette, read 2026-12-02).
@@ -115,31 +123,55 @@ const CUSTOM_PINS = {
 
 /* GMH roles, as [light, dark] references to scheme roles. */
 const GMH_ROLES = {
-  brandBand: ["primary", "primaryContainer"],
-  onBrandBand: ["onPrimary", "onPrimaryContainer"],
-  // Gold for rules and display type ON a brand band: GW Buff in both modes
-  // (6.5:1 on GW Blue, 5.2:1 on the dark band), since the band is dark in
-  // both. GW lists Buff and its tints as readable on Navy Yard and Blue.
-  brandBandAccent: ["gw:buff", "gw:buff"],
-  // Error text ON a brand band (form validation in the footer): M3's error
-  // T80 — the export's dark `error` — in both modes, for the same reason as
-  // the accent: light `error` is a dark red that vanishes on navy. A literal,
-  // because the export ships no error palette.
-  brandBandError: ["#FFB4AB", "#FFB4AB"],
-  // GW Blue in both modes, for marks, duotones and fixed artwork that must
-  // not flip with the scheme. Not a surface role: use brand-band for bands.
-  navy: ["gw:blue", "gw:blue"],
-  // GW Navy Yard in both modes: the deep end of the lit navy gradients, the
-  // utility bar, and the ground GW pairs the expressive accents with.
-  navyDeep: ["gw:navy-yard", "gw:navy-yard"],
   // A gold hairline (link underlines, nav underlines, card and quote rules)
   // that still shows on paper, where Buff is 1.7:1: tertiary T60, about the
   // old #AA9868. After dark, Buff itself (10:1 on the dark surface).
   goldRule: ["palette:tertiary:60", "tertiaryContainer"],
+};
+
+/* Fixed colours: one value in both modes, emitted on :root only. */
+const FIXED = {
+  // GW Blue: the navy island's surface, and the light end of every navy
+  // gradient (heroes, bands, the sidebar, navy tiles).
+  navy: "gw:blue",
+  // GW Navy Yard: the deep end of those gradients, the utility bar, photo
+  // washes, and the ground GW pairs its expressive accents with.
+  navyDeep: "gw:navy-yard",
+  // GW Buff as light and pigment: the aurora, glows, gold tiles.
+  gold: "gw:buff",
+  // Buff 50%, the light end of every gold gradient (Buff to Buff would be flat).
+  goldPale: "gw:buff-50",
   // The logo and crest's gold. The Center's lockup was drawn in the old GW
   // gold, and stays in it until GW re-issues it in Buff: frozen artwork, not
-  // a UI colour. Point this at tertiaryContainer to move the marks to Buff.
-  markGold: ["#AA9868", "#AA9868"],
+  // a UI colour.
+  markGold: "#AA9868",
+};
+// Sky, the third pigment, is M3's own fixed role: primary-fixed-dim (T80).
+
+/* The navy island: the dark scheme with its surfaces moved onto GW Blue.
+   Lifts are white mixed into GW Blue in sRGB, as color-mix() would. */
+const NAVY_LIFT = {
+  surfaceContainerLowest: "gw:navy-yard",
+  surfaceDim: "gw:navy-yard",
+  surface: 0,
+  background: 0,
+  surfaceContainerLow: 4,
+  surfaceContainer: 7,
+  surfaceContainerHigh: 10,
+  surfaceContainerHighest: 13,
+  surfaceVariant: 13,
+  surfaceBright: 13,
+  outlineVariant: 18,
+  outline: 40,
+  onSurfaceVariant: 78,
+};
+const NAVY_PINS = {
+  onSurface: "#FFFFFF",
+  onBackground: "#FFFFFF",
+  // Gold text and rules on navy are GW Buff itself (6.5:1 on GW Blue). GW
+  // lists Buff and its tints as readable on Navy Yard and Blue.
+  tertiary: "gw:buff",
+  goldRule: "gw:buff",
 };
 
 const FAMILY = (role) =>
@@ -315,6 +347,22 @@ for (const [index, mode] of ["light", "dark"].entries()) {
   }
 }
 
+const mix = (a, b, pct) => {
+  const [x, y] = [hexToRgb(a), hexToRgb(b)];
+  return rgbToHex(x.map((v, i) => v * (1 - pct / 100) + y[i] * (pct / 100)));
+};
+schemes.navy = { ...schemes.dark };
+provenance.navy = Object.fromEntries(Object.keys(schemes.dark).map((r) => [r, `= dark`]));
+for (const [role, lift] of Object.entries(NAVY_LIFT)) {
+  schemes.navy[role] = typeof lift === "string" ? resolve(lift) : mix(GW.blue, "#FFFFFF", lift);
+  provenance.navy[role] = typeof lift === "string" ? `gw ${lift.slice(3)}` : lift ? `gw blue + white ${lift}%` : "gw blue";
+}
+for (const [role, pin] of Object.entries(NAVY_PINS)) {
+  schemes.navy[role] = resolve(pin);
+  provenance.navy[role] = pin.startsWith("gw:") ? `gw ${pin.slice(3)}` : "pin";
+}
+const fixed = Object.fromEntries(Object.entries(FIXED).map(([k, v]) => [k, resolve(v)]));
+
 /* [foreground, background, minimum] — M3's content/container pairings, plus
    the accent text and outline uses the design system relies on. */
 const PAIRS = [
@@ -345,9 +393,6 @@ const PAIRS = [
       [name, "surface", 3],
     ];
   }),
-  ["onBrandBand", "brandBand", 4.5],
-  ["brandBandAccent", "brandBand", 4.5],
-  ["brandBandError", "brandBand", 4.5],
   ["onInfo", "info", 4.5],
   // A rule is non-text: WCAG's 3:1 for a meaningful graphic.
   ["goldRule", "surface", 3],
@@ -355,7 +400,7 @@ const PAIRS = [
 
 let failed = 0;
 const report = [];
-for (const mode of ["light", "dark"]) {
+for (const mode of ["light", "dark", "navy"]) {
   for (const [fg, bg, min] of PAIRS) {
     const ratio = contrast(schemes[mode][fg], schemes[mode][bg]);
     const ok = ratio >= min;
@@ -383,7 +428,13 @@ lines.push(
   " *                        warning and info generated from their seeds).",
   " *   --gmh-color-*        the standard-contrast light (:root) and dark",
   " *                        (.dark) schemes, M3 role names unchanged, plus the",
-  " *                        custom status roles and the brand-band roles.",
+  " *                        custom status roles and gold-rule.",
+  " *   --gmh-color-fixed-*  the same in both modes: pigment for artwork and",
+  " *                        light, never text or a component's surface.",
+  " *   .navy                the navy island: the dark scheme on GW Blue, the",
+  " *                        same in both modes. Set it on a navy band.",
+  " *   .paper               back to the page's own scheme inside an island",
+  " *                        (a light card on a navy band).",
   " * The comment on each role says where its value came from. */",
   "",
   ":root {",
@@ -394,13 +445,19 @@ for (const [name, palette] of Object.entries(palettes)) {
   for (const tone of TONES) lines.push(`  --gmh-ref-palette-${name}${tone}: ${palette[tone].toUpperCase()};`);
   lines.push("");
 }
-lines.push("  /* light */");
+lines.push("  /* fixed: both modes */");
+for (const [name, value] of Object.entries(fixed)) lines.push(`  --gmh-color-fixed-${kebab(name)}: ${value};`);
+lines.push("}", "", "/* light; .paper turns a card back to paper inside a navy island */", ":root,", ".paper {");
 for (const [role, value] of Object.entries(schemes.light)) {
   lines.push(`  --gmh-color-${kebab(role)}: ${value}; /* ${provenance.light[role]} */`);
 }
-lines.push("}", "", ".dark {");
+lines.push("}", "", ".dark,", ".dark .paper {");
 for (const [role, value] of Object.entries(schemes.dark)) {
   lines.push(`  --gmh-color-${kebab(role)}: ${value}; /* ${provenance.dark[role]} */`);
+}
+lines.push("}", "", ".navy {", "  color-scheme: dark;", "  color: var(--gmh-color-on-surface);");
+for (const [role, value] of Object.entries(schemes.navy)) {
+  lines.push(`  --gmh-color-${kebab(role)}: ${value}; /* ${provenance.navy[role]} */`);
 }
 lines.push("}", "");
 fs.writeFileSync(OUT, lines.join("\n"));

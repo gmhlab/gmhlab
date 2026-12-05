@@ -52,7 +52,7 @@
      navy on paper and white reversed; gold is the same in both: `mark-gold`, the old GW gold #AA9868 the
      lockup was drawn in, frozen until GW re-issues it in Buff. */
   --logo-mark-ink: var(--gmh-color-primary);
-  --logo-mark-gold: var(--gmh-color-mark-gold);
+  --logo-mark-gold: var(--gmh-color-fixed-mark-gold);
   display: block;
   height: var(--logo-gmh-height);
   /* The mark's native aspect: 1144.11 / 945. */
@@ -63,7 +63,8 @@
 }
 /* Not `primary`: M3's dark primary is a light blue meant for controls, and
    the designer's reversed colourway is white. */
-.dark .logo-gmh > svg {
+.dark .logo-gmh > svg,
+.navy .logo-gmh > svg {
   --logo-mark-ink: var(--gmh-color-on-surface);
 }
 
@@ -71,13 +72,14 @@
    heads touch the viewBox's top edge. */
 .gmh-mark {
   --logo-mark-ink: var(--gmh-color-primary);
-  --logo-mark-gold: var(--gmh-color-mark-gold);
+  --logo-mark-gold: var(--gmh-color-fixed-mark-gold);
   display: block;
   height: auto;
   overflow: visible;
   width: 100%;
 }
-.dark .gmh-mark {
+.dark .gmh-mark,
+.navy .gmh-mark {
   --logo-mark-ink: var(--gmh-color-on-surface);
 }
 
@@ -95,8 +97,8 @@
      detail are the same in both. Gold here is a fill (the figures and
      rules), in `mark-gold` like the mark's. */
   --logo-crest-ink: var(--gmh-color-primary);
-  --logo-crest-gold: var(--gmh-color-mark-gold);
-  --logo-crest-detail: var(--gmh-color-navy);
+  --logo-crest-gold: var(--gmh-color-fixed-mark-gold);
+  --logo-crest-detail: var(--gmh-color-fixed-navy);
   display: block;
   height: var(--logo-gmh-crest-height);
   width: calc(var(--logo-gmh-crest-height) * 595 / 144);
@@ -104,6 +106,7 @@
 }
 /* Not `primary`: M3's dark primary is a light blue meant for controls, and
    the designer's dark colourway is white. */
-.dark .logo-gmh-crest > svg {
+.dark .logo-gmh-crest > svg,
+.navy .logo-gmh-crest > svg {
   --logo-crest-ink: var(--gmh-color-on-surface);
 }

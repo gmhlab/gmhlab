@@ -18,7 +18,7 @@
  * capped so it reads as a footnote to the numbers, at the lit hero's
  * reading strength. */
 .publications-note {
-  color: color-mix(in srgb, var(--lit-on-navy) 80%, transparent);
+  color: color-mix(in srgb, var(--gmh-color-on-surface) 80%, transparent);
   max-width: 46rem;
 }
 

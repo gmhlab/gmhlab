@@ -6,7 +6,8 @@
  *
  * Contrast (light): card copy on-surface-variant 8.9:1 · route links and
  * the care resources primary on paper 11:1 · on the brand band, the aside's
- * kickers brand-band-accent 6.5:1, its notes on-brand-band at 80% 8:1. */
+ * kickers tertiary (Buff) 6.5:1, its notes on-surface at 80% 8:1 — roles of
+ * the navy island the band is. */
 
 .contact-page {
   width: 100%;
@@ -420,7 +421,7 @@
 }
 
 .contact-aside {
-  color: var(--gmh-color-on-brand-band);
+  color: var(--gmh-color-on-surface);
   display: flex;
   flex-direction: column;
   gap: var(--gmh-space-1200);
@@ -429,7 +430,7 @@
 
 .contact-aside-heading {
   align-items: center;
-  color: var(--gmh-color-brand-band-accent);
+  color: var(--gmh-color-tertiary);
   display: flex;
   font: var(--gmh-typescale-label-medium);
   gap: var(--gmh-space-300);
@@ -455,24 +456,24 @@
   text-decoration: underline;
   text-decoration-color: color-mix(
     in srgb,
-    var(--gmh-color-brand-band-accent) 70%,
+    var(--gmh-color-tertiary) 70%,
     transparent
   );
   text-decoration-thickness: 1px;
   text-underline-offset: 0.3em;
 
   &:hover {
-    text-decoration-color: var(--gmh-color-brand-band-accent);
+    text-decoration-color: var(--gmh-color-tertiary);
     text-decoration-thickness: 2px;
   }
   &:focus-visible {
-    outline: 2px solid var(--gmh-color-brand-band-accent);
+    outline: 2px solid var(--gmh-color-tertiary);
     outline-offset: 4px;
   }
 }
 
 .contact-aside-note {
-  color: color-mix(in srgb, var(--gmh-color-on-brand-band) 80%, transparent);
+  color: color-mix(in srgb, var(--gmh-color-on-surface) 80%, transparent);
   font: var(--gmh-typescale-body-small);
   margin: var(--gmh-space-300) 0 0;
 }
@@ -491,7 +492,7 @@
 }
 
 .contact-address-affiliation {
-  color: color-mix(in srgb, var(--gmh-color-on-brand-band) 80%, transparent);
+  color: color-mix(in srgb, var(--gmh-color-on-surface) 80%, transparent);
   font: var(--gmh-typescale-body-medium);
 }
 
@@ -503,7 +504,7 @@
 
 .contact-aside-link {
   align-items: center;
-  color: var(--gmh-color-brand-band-accent);
+  color: var(--gmh-color-tertiary);
   display: inline-flex;
   font: var(--gmh-typescale-label-large);
   gap: var(--gmh-space-150);
@@ -521,14 +522,14 @@
 
 .contact-aside-care {
   border-top: var(--gmh-stroke-border) solid
-    color-mix(in srgb, var(--gmh-color-on-brand-band) 22%, transparent);
-  color: color-mix(in srgb, var(--gmh-color-on-brand-band) 80%, transparent);
+    color-mix(in srgb, var(--gmh-color-on-surface) 22%, transparent);
+  color: color-mix(in srgb, var(--gmh-color-on-surface) 80%, transparent);
   font: var(--gmh-typescale-body-small);
   margin: 0;
   padding-top: var(--gmh-space-500);
 
   a {
-    color: var(--gmh-color-on-brand-band);
+    color: var(--gmh-color-on-surface);
     font-weight: 600;
     text-decoration: underline;
     text-underline-offset: 0.2em;

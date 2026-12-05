@@ -78,10 +78,10 @@ function useCopy() {
 type Swatch = { token: string; name: string; role: string; ink: string };
 
 const CORE: Swatch[] = [
-  { token: "--gmh-color-navy", name: "GW Blue", role: "The brand. Bands, the sidebar, headings on paper.", ink: "--gmh-ref-palette-primary100" },
+  { token: "--gmh-color-fixed-navy", name: "GW Blue", role: "The brand. Bands, the sidebar, headings on paper.", ink: "--gmh-ref-palette-primary100" },
   { token: "--gmh-color-tertiary-container", name: "GW Buff", role: "Fills, grounds and gold on navy — never text on paper.", ink: "--gmh-color-on-tertiary-container" },
   { token: "--gmh-ref-gw-potomac", name: "Potomac", role: "The bright blue. Info, on white or light grounds only.", ink: "--gmh-ref-palette-primary100" },
-  { token: "--gmh-color-navy-deep", name: "Navy Yard", role: "The deep end of every lit gradient; the ground for accents.", ink: "--gmh-ref-gw-buff" },
+  { token: "--gmh-color-fixed-navy-deep", name: "Navy Yard", role: "The deep end of every lit gradient; the ground for accents.", ink: "--gmh-ref-gw-buff" },
 ];
 
 const ROLES: Swatch[] = [
@@ -117,14 +117,14 @@ const RULES = [
     title: "Buff on navy",
     body: "On navy, Buff reads clearly (6.5:1) for eyebrows and highlights.",
     sample: (
-      <span className="rounded-xl bg-brand-band px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-brand-band-accent">Our work</span>
+      <span className="navy rounded-xl bg-surface px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-tertiary">Our work</span>
     ),
   },
   {
     good: false,
     title: "Retinting the brand",
     body: "No new blues or golds. Tint from a token instead: navy at 9% over paper.",
-    sample: <span className="rounded-xl px-4 py-2 text-sm font-semibold text-white" style={{ background: "color-mix(in srgb, var(--gmh-color-navy) 55%, var(--gmh-color-error))" }}>Off-brand</span>,
+    sample: <span className="rounded-xl px-4 py-2 text-sm font-semibold text-white" style={{ background: "color-mix(in srgb, var(--gmh-color-fixed-navy) 55%, var(--gmh-color-error))" }}>Off-brand</span>,
   },
 ];
 

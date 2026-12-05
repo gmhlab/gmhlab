@@ -10,7 +10,7 @@
  * `.brand-slide-variant-*` classes below (each only overrides the fg/bg custom
  * properties). Individual colours and spacing can still be overridden per
  * instance via the `--brand-slide-*` custom properties, e.g.
- *   <BrandSlide style={{ "--brand-slide-bg": "var(--gmh-color-navy)" }} />
+ *   <BrandSlide style={{ "--brand-slide-bg": "var(--gmh-color-fixed-navy)" }} />
  */
 .brand-slide {
   /* Fallback colours; the .brand-slide-variant-* classes set the real values. */
@@ -59,9 +59,9 @@
 /* Colour treatments — each variant only remaps the fg/bg tokens. */
 .brand-slide-variant-brand {
   /* The Figma frame is a raw cyan fill. */
-  --brand-slide-bg: var(--gmh-color-brand-band);
-  --brand-slide-bg-hover: color-mix(in srgb, var(--gmh-color-brand-band), var(--gmh-color-on-brand-band) calc(var(--gmh-state-hover-state-layer-opacity) * 100%));
-  --brand-slide-fg: var(--gmh-color-on-brand-band);
+  --brand-slide-bg: var(--gmh-color-surface);
+  --brand-slide-bg-hover: color-mix(in srgb, var(--gmh-color-surface), var(--gmh-color-on-surface) calc(var(--gmh-state-hover-state-layer-opacity) * 100%));
+  --brand-slide-fg: var(--gmh-color-on-surface);
   --brand-slide-border-size: var(--gmh-stroke-border);
   --brand-slide-border-color: var(--gmh-color-primary);
 }

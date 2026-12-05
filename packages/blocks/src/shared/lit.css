@@ -11,28 +11,15 @@
  * Neutral white/black alphas are used for light and shade only. Everything
  * that moves stops under prefers-reduced-motion (bottom of file). */
 
-/* Every --lit-* value is an existing token, so Figma binds the same
-   variables (only the grain, a texture, has no token). Lit navy is the GW pin
-   in both modes (not dark mode's lighter brand band), so its ink is white in
-   both modes: palette primary100, never dark mode's pale-blue on-brand role.
-   The deep end of the navy gradient is GW Navy Yard (`navy-deep`), the
-   ground GW pairs with its expressive accents. Defined on the root so a lit surface works anywhere — inside
-   the workspace shell or on a public page. */
-:root {
-  --lit-navy: var(--gmh-color-navy);
-  --lit-navy-deep: var(--gmh-color-navy-deep);
-  --lit-gold: var(--gmh-color-tertiary-container);
-  --lit-gold-light: var(--gmh-color-brand-band-accent);
-  /* The light end of every gold gradient: GW Buff 50%. Since the gold moved
-     to Buff, gold-light (Buff on navy) and gold are the same colour, so a
-     gradient between them would be flat. */
-  --lit-gold-pale: var(--gmh-ref-gw-buff-50);
-  --lit-sky: var(--gmh-color-inverse-primary);
-  --lit-on-navy: var(--gmh-ref-palette-primary100);
-  --lit-radius: var(--gmh-shape-corner-extra-large, 28px);
-  --lit-ease: var(--gmh-motion-easing-emphasized-decelerate);
-  --lit-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
+/* Colour comes from two places, both in @gmhlab/tokens:
+   - Navy surfaces (.lit-hero, the brand bands, the sidebar) are navy islands:
+     the component sets `navy` beside the lit class, and every role inside is
+     re-declared for GW Blue (the dark scheme on navy, the same in both
+     modes). Text, panels and rules on navy use the ordinary roles there.
+   - Light and pigment — gradients, the aurora, glows, tile grounds — use the
+     fixed colours (--gmh-color-fixed-navy, -navy-deep, -gold, -gold-pale,
+     and M3's primary-fixed-dim for sky), which never flip.
+   The grain texture is the graphics kit's (--graphic-grain, ui graphics.css). */
 
 /* ── The canvas ───────────────────────────────────────────────────────── */
 
@@ -49,9 +36,9 @@
   z-index: -2;
   pointer-events: none;
   background:
-    radial-gradient(55rem 38rem at 92% -8%, color-mix(in srgb, var(--lit-gold) 20%, transparent), transparent 62%),
-    radial-gradient(48rem 42rem at 18% 12%, color-mix(in srgb, var(--lit-navy) 11%, transparent), transparent 65%),
-    radial-gradient(40rem 30rem at 60% 110%, color-mix(in srgb, var(--lit-sky) 14%, transparent), transparent 70%);
+    radial-gradient(55rem 38rem at 92% -8%, color-mix(in srgb, var(--gmh-color-fixed-gold) 20%, transparent), transparent 62%),
+    radial-gradient(48rem 42rem at 18% 12%, color-mix(in srgb, var(--gmh-color-fixed-navy) 11%, transparent), transparent 65%),
+    radial-gradient(40rem 30rem at 60% 110%, color-mix(in srgb, var(--gmh-color-primary-fixed-dim) 14%, transparent), transparent 70%);
 }
 .lit-canvas::after {
   content: "";
@@ -59,7 +46,7 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image: var(--lit-grain);
+  background-image: var(--graphic-grain);
   opacity: 0.09;
   mix-blend-mode: multiply;
 }
@@ -74,26 +61,26 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  border-radius: var(--lit-radius);
-  color: var(--lit-on-navy);
-  background: linear-gradient(125deg, var(--lit-navy) 0%, var(--lit-navy-deep) 70%);
+  border-radius: var(--gmh-shape-corner-extra-large);
+  color: var(--gmh-color-on-surface);
+  background: linear-gradient(125deg, var(--gmh-color-fixed-navy) 0%, var(--gmh-color-fixed-navy-deep) 70%);
   box-shadow:
     0 1px 0 color-mix(in srgb, white 18%, transparent) inset,
-    0 30px 60px -30px color-mix(in srgb, var(--lit-navy) 70%, transparent);
+    0 30px 60px -30px color-mix(in srgb, var(--gmh-color-fixed-navy) 70%, transparent);
 }
 .lit-hero::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-image: var(--lit-grain);
+  background-image: var(--graphic-grain);
   opacity: 0.2;
   mix-blend-mode: overlay;
   pointer-events: none;
 }
 .lit-hero .graphic {
-  --graphic-ink: color-mix(in srgb, white 85%, var(--lit-sky));
-  --graphic-ground: var(--lit-navy);
+  --graphic-ink: color-mix(in srgb, white 85%, var(--gmh-color-primary-fixed-dim));
+  --graphic-ground: var(--gmh-color-fixed-navy);
 }
 
 /* Slow aurora: three blurred brand lights orbiting behind the copy. */
@@ -114,7 +101,7 @@
   height: 60%;
   left: 52%;
   top: 0%;
-  background: color-mix(in srgb, var(--lit-gold) 75%, transparent);
+  background: color-mix(in srgb, var(--gmh-color-fixed-gold) 75%, transparent);
   animation: lit-orbit-a 22s ease-in-out infinite alternate;
 }
 .lit-aurora span:nth-child(2) {
@@ -122,7 +109,7 @@
   height: 55%;
   left: 20%;
   top: 40%;
-  background: color-mix(in srgb, var(--lit-sky) 55%, transparent);
+  background: color-mix(in srgb, var(--gmh-color-primary-fixed-dim) 55%, transparent);
   animation: lit-orbit-b 26s ease-in-out infinite alternate;
 }
 .lit-aurora span:nth-child(3) {
@@ -130,7 +117,7 @@
   height: 40%;
   left: 70%;
   top: 55%;
-  background: color-mix(in srgb, var(--lit-gold-light) 45%, transparent);
+  background: color-mix(in srgb, var(--gmh-color-fixed-gold) 45%, transparent);
   animation: lit-orbit-c 30s ease-in-out infinite alternate;
 }
 
@@ -154,7 +141,7 @@
   }
 }
 .lit-panel {
-  border-radius: var(--lit-radius);
+  border-radius: var(--gmh-shape-corner-extra-large);
   background: color-mix(in srgb, var(--gmh-color-surface-container-lowest) 82%, transparent);
   border: 1px solid color-mix(in srgb, var(--gmh-color-outline-variant) 70%, transparent);
   box-shadow:
@@ -162,7 +149,8 @@
     0 18px 40px -28px color-mix(in srgb, var(--gmh-color-shadow, black) 45%, transparent);
   backdrop-filter: blur(14px) saturate(1.2);
 }
-.dark .lit-panel {
+.dark .lit-panel,
+.navy .lit-panel {
   background: color-mix(in srgb, var(--gmh-color-surface-container) 78%, transparent);
   box-shadow:
     0 1px 0 color-mix(in srgb, white 7%, transparent) inset,
@@ -196,17 +184,17 @@
   overflow: hidden;
   display: grid;
   place-items: center;
-  border-radius: calc(var(--lit-radius) - 8px);
+  border-radius: calc(var(--gmh-shape-corner-extra-large) - 8px);
 }
 .lit-art[data-tone="navy"] {
   background:
-    radial-gradient(120% 90% at 85% 10%, color-mix(in srgb, var(--lit-gold) 45%, transparent), transparent 55%),
-    linear-gradient(150deg, var(--lit-navy), var(--lit-navy-deep));
+    radial-gradient(120% 90% at 85% 10%, color-mix(in srgb, var(--gmh-color-fixed-gold) 45%, transparent), transparent 55%),
+    linear-gradient(150deg, var(--gmh-color-fixed-navy), var(--gmh-color-fixed-navy-deep));
 }
 .lit-art[data-tone="gold"] {
   background:
-    radial-gradient(110% 90% at 15% 90%, color-mix(in srgb, var(--lit-navy) 30%, transparent), transparent 60%),
-    linear-gradient(150deg, var(--lit-gold-pale), var(--lit-gold));
+    radial-gradient(110% 90% at 15% 90%, color-mix(in srgb, var(--gmh-color-fixed-navy) 30%, transparent), transparent 60%),
+    linear-gradient(150deg, var(--gmh-color-fixed-gold-pale), var(--gmh-color-fixed-gold));
 }
 .lit-art[data-tone="sky"] {
   background:
@@ -225,18 +213,18 @@
 }
 .lit-art[data-tone="gold"]::before,
 .lit-art[data-tone="sky"]::before {
-  background: var(--lit-navy);
+  background: var(--gmh-color-fixed-navy);
   opacity: 0.22;
 }
 .lit-art[data-tone="navy"] .graphic {
-  --graphic-ink: color-mix(in srgb, white 88%, var(--lit-sky));
-  --graphic-ground: var(--lit-navy);
+  --graphic-ink: color-mix(in srgb, white 88%, var(--gmh-color-primary-fixed-dim));
+  --graphic-ground: var(--gmh-color-fixed-navy);
 }
 .lit-art[data-tone="gold"] .graphic,
 .lit-art[data-tone="sky"] .graphic {
-  --graphic-ink: var(--lit-navy);
-  --graphic-ground: var(--lit-gold-light);
-  --graphic-gold: color-mix(in srgb, white 70%, var(--lit-gold));
+  --graphic-ink: var(--gmh-color-fixed-navy);
+  --graphic-ground: var(--gmh-color-fixed-gold);
+  --graphic-gold: color-mix(in srgb, white 70%, var(--gmh-color-fixed-gold));
 }
 .lit-art .graphic {
   filter: drop-shadow(0 10px 18px color-mix(in srgb, black 25%, transparent));
@@ -264,7 +252,7 @@
 /* Gold gradient text on navy only (light gold on navy passes contrast;
    never on paper — see the gold contrast rule). */
 .lit-gold-text {
-  background: linear-gradient(90deg, var(--lit-gold), var(--lit-gold-pale));
+  background: linear-gradient(90deg, var(--gmh-color-fixed-gold), var(--gmh-color-fixed-gold-pale));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -330,7 +318,7 @@
 }
 .lit-cover:is([data-tone="gold"], [data-tone="sky"]) .lit-cover-badge {
   background: color-mix(in srgb, white 45%, transparent);
-  color: var(--lit-navy);
+  color: var(--gmh-color-fixed-navy);
 }
 
 /* Ornaments sit behind their siblings; on navy they take the light ink. */
@@ -343,11 +331,11 @@
   color: var(--gmh-color-on-surface-variant);
   background:
     radial-gradient(color-mix(in srgb, var(--gmh-color-on-surface) 16%, transparent) 1px, transparent 1.3px) 0 0 / 14px 14px,
-    color-mix(in srgb, var(--lit-navy) 7%, var(--gmh-color-surface-container-low));
+    color-mix(in srgb, var(--gmh-color-fixed-navy) 7%, var(--gmh-color-surface-container-low));
   box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--gmh-color-outline) 45%, transparent);
 }
 .lit-hero .lit-photo-placeholder {
-  color: color-mix(in srgb, var(--lit-on-navy) 80%, transparent);
+  color: color-mix(in srgb, var(--gmh-color-on-surface) 80%, transparent);
   background:
     radial-gradient(color-mix(in srgb, white 22%, transparent) 1px, transparent 1.3px) 0 0 / 14px 14px,
     color-mix(in srgb, white 7%, transparent);
@@ -357,12 +345,12 @@
   position: absolute;
   width: 1.5rem;
   height: 1.5rem;
-  border-color: var(--lit-gold);
+  border-color: var(--gmh-color-fixed-gold);
 }
 
 /* Dividers. */
 .lit-wave-edge {
-  stroke: var(--lit-gold);
+  stroke: var(--gmh-color-fixed-gold);
   stroke-width: 2.5;
 }
 .lit-wave-echo {
@@ -370,7 +358,8 @@
   stroke-width: 1.25;
   opacity: 0.28;
 }
-.dark .lit-wave-echo {
+.dark .lit-wave-echo,
+.navy .lit-wave-echo {
   stroke: var(--gmh-color-on-surface-variant);
 }
 .lit-figure-rule {
@@ -387,7 +376,7 @@
   --graphic-ground: var(--gmh-color-surface-container);
 }
 .lit-hero .lit-lesson-path.graphic {
-  --graphic-ground: var(--lit-navy-deep);
+  --graphic-ground: var(--gmh-color-fixed-navy-deep);
   --graphic-ink: white;
 }
 .lit-lesson-path .graphic-pathway-node {
@@ -411,10 +400,10 @@
 /* On a cover the path's gaps take the cover's own ground, in either mode
    (a bare .dark rule would otherwise paint dark gaps on a gold cover). */
 .lit-art[data-tone="navy"] .lit-lesson-path.graphic {
-  --graphic-ground: var(--lit-navy);
+  --graphic-ground: var(--gmh-color-fixed-navy);
 }
 .lit-art[data-tone="gold"] .lit-lesson-path.graphic {
-  --graphic-ground: color-mix(in srgb, var(--lit-gold-pale) 55%, var(--lit-gold));
+  --graphic-ground: color-mix(in srgb, var(--gmh-color-fixed-gold-pale) 55%, var(--gmh-color-fixed-gold));
 }
 .lit-art[data-tone="sky"] .lit-lesson-path.graphic {
   --graphic-ground: var(--gmh-color-primary-fixed-dim);
@@ -422,7 +411,7 @@
 .lit-art:is([data-tone="gold"], [data-tone="sky"]) .lit-lesson-path .lit-path-todo {
   box-shadow:
     0 0 0 0.25rem var(--graphic-ground),
-    0 0 0 0.34rem color-mix(in srgb, var(--lit-navy) 45%, transparent);
+    0 0 0 0.34rem color-mix(in srgb, var(--gmh-color-fixed-navy) 45%, transparent);
 }
 
 /* ── Photographs ─────────────────────────────────────────────────────── */
@@ -431,7 +420,7 @@
    deep navy, so the hero stays a navy band with a place in it. The aurora is
    quieter over a photo. */
 .lit-hero-photo .graphic-photo {
-  --graphic-photo-wash: var(--lit-navy-deep);
+  --graphic-photo-wash: var(--gmh-color-fixed-navy-deep);
   z-index: -3;
 }
 .lit-hero-photo .lit-aurora {
@@ -463,8 +452,8 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(to top, var(--lit-navy-deep) 0%, color-mix(in srgb, var(--lit-navy-deep) 60%, transparent) 26%, transparent 58%),
-    linear-gradient(to bottom, color-mix(in srgb, var(--lit-navy-deep) 45%, transparent) 0%, transparent 30%);
+    linear-gradient(to top, var(--gmh-color-fixed-navy-deep) 0%, color-mix(in srgb, var(--gmh-color-fixed-navy-deep) 60%, transparent) 26%, transparent 58%),
+    linear-gradient(to bottom, color-mix(in srgb, var(--gmh-color-fixed-navy-deep) 45%, transparent) 0%, transparent 30%);
 }
 .lit-cover-with-photo .lit-cover-badge:empty {
   display: none;
@@ -483,7 +472,7 @@
   opacity: 0.9;
 }
 .lit-cover-with-photo .lit-lesson-path.graphic {
-  --graphic-ground: var(--lit-navy-deep);
+  --graphic-ground: var(--gmh-color-fixed-navy-deep);
   --graphic-ink: white;
 }
 
@@ -492,7 +481,7 @@
    under the copy on the left, opening to the photo on the right, and a
    foot of navy so the hero's edge stays clean. */
 .lit-hero-photo .graphic-photo {
-  background: var(--lit-navy-deep);
+  background: var(--gmh-color-fixed-navy-deep);
 }
 .lit-hero-photo .graphic-photo img {
   filter: saturate(0.92) contrast(1.02);
@@ -505,23 +494,23 @@
 .lit-hero-photo .graphic-photo-wash-start::after {
   background:
     linear-gradient(90deg,
-      var(--lit-navy-deep) 0%,
-      color-mix(in srgb, var(--lit-navy-deep) 92%, transparent) 28%,
-      color-mix(in srgb, var(--lit-navy-deep) 55%, transparent) 52%,
-      color-mix(in srgb, var(--lit-navy-deep) 10%, transparent) 78%,
+      var(--gmh-color-fixed-navy-deep) 0%,
+      color-mix(in srgb, var(--gmh-color-fixed-navy-deep) 92%, transparent) 28%,
+      color-mix(in srgb, var(--gmh-color-fixed-navy-deep) 55%, transparent) 52%,
+      color-mix(in srgb, var(--gmh-color-fixed-navy-deep) 10%, transparent) 78%,
       transparent 100%),
-    linear-gradient(to top, color-mix(in srgb, var(--lit-navy-deep) 70%, transparent) 0%, transparent 40%);
+    linear-gradient(to top, color-mix(in srgb, var(--gmh-color-fixed-navy-deep) 70%, transparent) 0%, transparent 40%);
 }
 @media (max-width: 899.98px) {
   .lit-hero-photo .graphic-photo::after,
   .lit-hero-photo .graphic-photo-wash-start::after {
-    background: color-mix(in srgb, var(--lit-navy-deep) 78%, transparent);
+    background: color-mix(in srgb, var(--gmh-color-fixed-navy-deep) 78%, transparent);
   }
 }
 .lit-cover-with-photo .lit-cover-badge {
   width: 2.75rem;
   height: 2.75rem;
-  background: color-mix(in srgb, var(--lit-navy-deep) 55%, transparent);
+  background: color-mix(in srgb, var(--gmh-color-fixed-navy-deep) 55%, transparent);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, white 30%, transparent);
 }
 .lit-cover-with-photo .lit-cover-badge .graphic {
@@ -557,8 +546,8 @@
 .lit-hero .lit-hero-lockup .logo-gmh > svg {
   /* Tall enough to stand beside the three-line stack it heads. */
   --logo-gmh-height: 6rem;
-  --logo-mark-ink: var(--lit-on-navy);
-  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--lit-gold) 35%, transparent));
+  --logo-mark-ink: var(--gmh-color-on-surface);
+  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--gmh-color-fixed-gold) 35%, transparent));
 }
 
 /* The home hero's striations: ContourGlobe (no centrepiece) laid across the
@@ -572,8 +561,8 @@
   mask-image: linear-gradient(90deg, #000 0%, #000 42%, transparent 64%);
 }
 .lit-hero-striations .graphic {
-  --graphic-ink: var(--lit-on-navy);
-  --graphic-ground: var(--lit-navy-deep);
+  --graphic-ink: var(--gmh-color-on-surface);
+  --graphic-ground: var(--gmh-color-fixed-navy-deep);
   width: 100%;
   height: 100%;
   /* Quiet enough that a line crossing the headline never competes with it. */
@@ -597,14 +586,14 @@
 .lit-stage > .lit-hero {
   box-shadow:
     0 1px 0 color-mix(in srgb, white 18%, transparent) inset,
-    0 40px 80px -40px color-mix(in srgb, var(--lit-navy) 75%, transparent);
+    0 40px 80px -40px color-mix(in srgb, var(--gmh-color-fixed-navy) 75%, transparent);
 }
 
 /* A lit hero built on a brand Section: the lit gradient replaces the band's
    bloom, and the aurora and the kit graphics replace its contour texture. */
 .lit-hero.section-variant-brand {
-  background: linear-gradient(125deg, var(--lit-navy) 0%, var(--lit-navy-deep) 70%);
-  color: var(--lit-on-navy);
+  background: linear-gradient(125deg, var(--gmh-color-fixed-navy) 0%, var(--gmh-color-fixed-navy-deep) 70%);
+  color: var(--gmh-color-on-surface);
 }
 .lit-hero.section-variant-brand::before {
   content: none;
@@ -613,21 +602,21 @@
    reversed white rather than dark mode's pale-blue on-brand role. */
 .lit-hero .logo svg,
 .lit-hero .logo-gmh > svg {
-  --logo-color: var(--lit-on-navy);
-  --logo-crest-ink: var(--lit-on-navy);
-  --logo-mark-ink: var(--lit-on-navy);
+  --logo-color: var(--gmh-color-on-surface);
+  --logo-crest-ink: var(--gmh-color-on-surface);
+  --logo-mark-ink: var(--gmh-color-on-surface);
 }
 .lit-hero .icon {
-  --icon-color: var(--lit-on-navy);
+  --icon-color: var(--gmh-color-on-surface);
 }
 
 /* A full-bleed lit band: the hero's light and grain across a whole
    section, for the navy bands between paper ones. */
 .lit-band.section-variant-brand {
   background:
-    radial-gradient(70rem 30rem at 10% 0%, color-mix(in srgb, var(--lit-gold) 22%, transparent), transparent 60%),
-    linear-gradient(160deg, var(--lit-navy) 0%, var(--lit-navy-deep) 100%);
-  color: var(--lit-on-navy);
+    radial-gradient(70rem 30rem at 10% 0%, color-mix(in srgb, var(--gmh-color-fixed-gold) 22%, transparent), transparent 60%),
+    linear-gradient(160deg, var(--gmh-color-fixed-navy) 0%, var(--gmh-color-fixed-navy-deep) 100%);
+  color: var(--gmh-color-on-surface);
   overflow: hidden;
 }
 .lit-band::after,
@@ -636,7 +625,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-image: var(--lit-grain);
+  background-image: var(--graphic-grain);
   opacity: 0.2;
   mix-blend-mode: overlay;
   pointer-events: none;
@@ -656,8 +645,8 @@
     0 0 0 1px color-mix(in srgb, var(--gmh-color-outline-variant) 70%, transparent),
     0 18px 40px -28px color-mix(in srgb, var(--gmh-color-shadow, black) 45%, transparent);
   transition:
-    box-shadow 0.4s var(--lit-ease),
-    translate 0.4s var(--lit-ease);
+    box-shadow 0.4s var(--gmh-motion-easing-emphasized-decelerate),
+    translate 0.4s var(--gmh-motion-easing-emphasized-decelerate);
 }
 .lit-band.lit-cards .card {
   box-shadow:
@@ -667,9 +656,9 @@
 .lit-cards .card:has(.card-interaction[data-hovered]:not([data-focus-visible])),
 .lit-cards .card:has(.card-interaction):hover {
   box-shadow:
-    0 0 0 1.5px color-mix(in srgb, var(--lit-gold) 80%, transparent),
-    0 26px 50px -24px color-mix(in srgb, var(--lit-navy-deep) 70%, transparent),
-    0 0 40px -12px color-mix(in srgb, var(--lit-gold) 50%, transparent);
+    0 0 0 1.5px color-mix(in srgb, var(--gmh-color-fixed-gold) 80%, transparent),
+    0 26px 50px -24px color-mix(in srgb, var(--gmh-color-fixed-navy-deep) 70%, transparent),
+    0 0 40px -12px color-mix(in srgb, var(--gmh-color-fixed-gold) 50%, transparent);
 }
 @media (prefers-reduced-motion: no-preference) {
   .lit-cards .card:has(.card-interaction):hover {
@@ -702,8 +691,8 @@
 .lit-stat:hover {
   background: color-mix(in srgb, white 12%, transparent);
   box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--lit-gold-light) 40%, transparent),
-    0 12px 30px -16px color-mix(in srgb, var(--lit-gold) 60%, transparent);
+    inset 0 0 0 1px color-mix(in srgb, var(--gmh-color-fixed-gold) 40%, transparent),
+    0 12px 30px -16px color-mix(in srgb, var(--gmh-color-fixed-gold) 60%, transparent);
 }
 .lit-stat dt {
   font: var(--gmh-typescale-body-small);
@@ -725,11 +714,11 @@
    HTML, before hydration, and never hides anything from a no-JS reader. */
 @media (prefers-reduced-motion: no-preference) {
   .lit-enter {
-    animation: lit-rise 0.9s var(--lit-ease) both;
+    animation: lit-rise 0.9s var(--gmh-motion-easing-emphasized-decelerate) both;
     animation-delay: calc(var(--lit-i, 0) * 90ms + 60ms);
   }
   .lit-stage > .lit-hero {
-    animation: lit-hero-in 0.9s var(--lit-ease) both;
+    animation: lit-hero-in 0.9s var(--gmh-motion-easing-emphasized-decelerate) both;
   }
 }
 @keyframes lit-rise {
@@ -753,7 +742,7 @@
   [data-lit-reveal] .lit-reveal {
     transition:
       opacity 0.7s ease,
-      translate 0.9s var(--lit-ease),
+      translate 0.9s var(--gmh-motion-easing-emphasized-decelerate),
       filter 0.7s ease;
     transition-delay: calc(var(--lit-i, 0) * 80ms);
   }
@@ -766,7 +755,7 @@
 
 /* The gold sweep on a filled button: a slow pass of light. */
 .lit-cta-button {
-  box-shadow: 0 10px 30px -12px color-mix(in srgb, var(--lit-gold) 85%, transparent);
+  box-shadow: 0 10px 30px -12px color-mix(in srgb, var(--gmh-color-fixed-gold) 85%, transparent);
 }
 
 /* ── Reduced motion ───────────────────────────────────────────────────── */

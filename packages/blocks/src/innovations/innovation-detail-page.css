@@ -41,11 +41,11 @@
 }
 
 .innovation-detail-hero-copy {
-  color: color-mix(in srgb, var(--lit-on-navy) 88%, transparent);
+  color: color-mix(in srgb, var(--gmh-color-on-surface) 88%, transparent);
   max-width: 38rem;
 }
 .innovation-detail-hero .text-subheading {
-  color: color-mix(in srgb, var(--lit-on-navy) 86%, transparent);
+  color: color-mix(in srgb, var(--gmh-color-on-surface) 86%, transparent);
 }
 
 /* Stands in for the screenshot/demo slot: the kit's cover art, lifted off
@@ -54,7 +54,7 @@
   margin: 0;
 
   figcaption {
-    color: color-mix(in srgb, var(--lit-on-navy) 80%, transparent);
+    color: color-mix(in srgb, var(--gmh-color-on-surface) 80%, transparent);
     padding: var(--gmh-space-300) var(--gmh-space-100) 0;
   }
 }
@@ -81,7 +81,7 @@
 }
 
 .innovation-detail-stat-value {
-  color: var(--lit-on-navy);
+  color: var(--gmh-color-on-surface);
   font-size: var(--gmh-typescale-headline-small-size);
   /* Serif figures, regular weight: the same voice as the system StatsCard. */
   font-family: var(--gmh-ref-typeface-brand);
@@ -90,7 +90,7 @@
 }
 
 .innovation-detail-stat-label {
-  color: color-mix(in srgb, var(--lit-on-navy) 78%, transparent);
+  color: color-mix(in srgb, var(--gmh-color-on-surface) 78%, transparent);
   font-size: var(--gmh-typescale-label-medium-size);
   letter-spacing: 0.03125rem;
   line-height: 1.4;
@@ -108,13 +108,13 @@
 .innovation-detail-step-number {
   align-items: center;
   --text-heading-color: currentColor; /* brand panel: headings follow on-brand */
-  background: var(--gmh-color-brand-band);
+  background: var(--gmh-color-surface);
   border-radius: var(--gmh-shape-corner-full);
   /* A surface-coloured gap, then the gold ring. */
   box-shadow:
     0 0 0 0.3125rem var(--gmh-color-surface),
     0 0 0 0.40625rem var(--gmh-color-gold-rule);
-  color: var(--gmh-color-on-brand-band);
+  color: var(--gmh-color-on-surface);
   display: flex;
   flex-shrink: 0;
   font-size: var(--gmh-typescale-body-large-size);

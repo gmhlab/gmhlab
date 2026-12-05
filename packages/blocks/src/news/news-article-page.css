@@ -17,8 +17,8 @@
     .news-article .news-progress {
       animation: news-progress linear both;
       animation-timeline: scroll(root block);
-      background: linear-gradient(90deg, var(--lit-gold), var(--lit-gold-light));
-      box-shadow: 0 0 12px color-mix(in srgb, var(--lit-gold) 70%, transparent);
+      background: linear-gradient(90deg, var(--gmh-color-fixed-gold), var(--gmh-color-fixed-gold));
+      box-shadow: 0 0 12px color-mix(in srgb, var(--gmh-color-fixed-gold) 70%, transparent);
       display: block;
       height: 3px;
       inset: 0 0 auto;
@@ -69,7 +69,7 @@
   text-wrap: balance;
 }
 .news-article .news-hero-dek {
-  color: color-mix(in srgb, var(--lit-on-navy) 88%, transparent);
+  color: color-mix(in srgb, var(--gmh-color-on-surface) 88%, transparent);
   font: var(--gmh-typescale-title-large);
   font-weight: 400;
   line-height: 1.5;
@@ -78,25 +78,25 @@
 }
 .news-article .news-hero-byline .news-byline-name,
 .news-article .news-hero-byline .news-byline-name a {
-  color: var(--lit-on-navy);
+  color: var(--gmh-color-on-surface);
 }
 .news-article .news-hero-byline .news-byline-meta {
-  color: color-mix(in srgb, var(--lit-on-navy) 78%, transparent);
+  color: color-mix(in srgb, var(--gmh-color-on-surface) 78%, transparent);
 }
 .news-article .news-hero .team-avatar-core,
 .news-article .news-hero .team-avatar-affiliate {
   background:
     radial-gradient(
       closest-side,
-      var(--lit-navy-deep) calc(100% - var(--team-ring-width)),
+      var(--gmh-color-fixed-navy-deep) calc(100% - var(--team-ring-width)),
       transparent calc(100% - var(--team-ring-width) + 0.5px)
     ),
     var(--team-ring);
 }
 .news-article .news-hero .news-hero-kicker .badge,
 .news-article .news-hero-kicker > * {
-  background: color-mix(in srgb, var(--lit-gold) 24%, transparent);
-  color: var(--lit-gold-pale);
+  background: color-mix(in srgb, var(--gmh-color-fixed-gold) 24%, transparent);
+  color: var(--gmh-color-fixed-gold-pale);
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -180,9 +180,9 @@
   position: relative;
 }
 .news-article .news-list-block li::before {
-  background: var(--lit-gold);
+  background: var(--gmh-color-fixed-gold);
   border-radius: 50%;
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--lit-gold) 22%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--gmh-color-fixed-gold) 22%, transparent);
   content: "";
   height: 0.45em;
   left: 0.35em;
@@ -217,7 +217,7 @@
   font-size: clamp(1.5rem, 3.2vw, 2.125rem);
 }
 .news-article .news-quote::before {
-  color: color-mix(in srgb, var(--lit-gold) 45%, transparent);
+  color: color-mix(in srgb, var(--gmh-color-fixed-gold) 45%, transparent);
   content: "\201C";
   font-family: var(--gmh-ref-typeface-brand);
   font-size: 7rem;
@@ -235,7 +235,7 @@
 }
 .news-article .news-figure img {
   border-radius: var(--gmh-shape-corner-extra-large, 28px);
-  box-shadow: 0 30px 60px -36px color-mix(in srgb, var(--lit-navy-deep) 70%, transparent);
+  box-shadow: 0 30px 60px -36px color-mix(in srgb, var(--gmh-color-fixed-navy-deep) 70%, transparent);
   display: block;
   height: auto;
   width: 100%;
@@ -275,13 +275,13 @@
 .news-article .news-stats {
   --news-stats-width: min(calc(100vw - 2.5rem), 54rem);
   background:
-    radial-gradient(40rem 18rem at 0% 0%, color-mix(in srgb, var(--lit-gold) 22%, transparent), transparent 60%),
-    linear-gradient(150deg, var(--lit-navy), var(--lit-navy-deep));
+    radial-gradient(40rem 18rem at 0% 0%, color-mix(in srgb, var(--gmh-color-fixed-gold) 22%, transparent), transparent 60%),
+    linear-gradient(150deg, var(--gmh-color-fixed-navy), var(--gmh-color-fixed-navy-deep));
   border-radius: var(--gmh-shape-corner-extra-large, 28px);
   box-shadow:
     0 1px 0 color-mix(in srgb, white 16%, transparent) inset,
-    0 40px 70px -40px color-mix(in srgb, var(--lit-navy-deep) 90%, transparent);
-  color: var(--lit-on-navy);
+    0 40px 70px -40px color-mix(in srgb, var(--gmh-color-fixed-navy-deep) 90%, transparent);
+  color: var(--gmh-color-on-surface);
   isolation: isolate;
   margin-block: 2.4em;
   margin-inline: calc((100% - var(--news-stats-width)) / 2);
@@ -291,7 +291,7 @@
   width: var(--news-stats-width);
 }
 .news-article .news-stats::after {
-  background-image: var(--lit-grain);
+  background-image: var(--graphic-grain);
   content: "";
   inset: 0;
   mix-blend-mode: overlay;
@@ -304,7 +304,7 @@
   opacity: 0.4;
 }
 .news-article .news-stats-heading {
-  color: var(--lit-gold-light);
+  color: var(--gmh-color-fixed-gold);
   font: var(--gmh-typescale-label-large);
   letter-spacing: 0.12em;
   margin: 0 0 1.25rem;
@@ -330,8 +330,8 @@
 .news-article .news-stat:hover {
   background: color-mix(in srgb, white 11%, transparent);
   box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--lit-gold-light) 40%, transparent),
-    0 12px 30px -16px color-mix(in srgb, var(--lit-gold) 60%, transparent);
+    inset 0 0 0 1px color-mix(in srgb, var(--gmh-color-fixed-gold) 40%, transparent),
+    0 12px 30px -16px color-mix(in srgb, var(--gmh-color-fixed-gold) 60%, transparent);
 }
 .news-article .news-stat dd {
   font-family: var(--gmh-ref-typeface-brand);
@@ -424,10 +424,10 @@
   justify-content: space-between;
 }
 .news-article .news-more-heading {
-  color: var(--lit-on-navy);
+  color: var(--gmh-color-on-surface);
   font: var(--gmh-typescale-headline-large);
   margin: 0;
 }
 .news-article .news-more .text-link {
-  color: var(--lit-gold-light);
+  color: var(--gmh-color-fixed-gold);
 }

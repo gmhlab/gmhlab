@@ -8,7 +8,13 @@
  *                        warning and info generated from their seeds).
  *   --gmh-color-*        the standard-contrast light (:root) and dark
  *                        (.dark) schemes, M3 role names unchanged, plus the
- *                        custom status roles and the brand-band roles.
+ *                        custom status roles and gold-rule.
+ *   --gmh-color-fixed-*  the same in both modes: pigment for artwork and
+ *                        light, never text or a component's surface.
+ *   .navy                the navy island: the dark scheme on GW Blue, the
+ *                        same in both modes. Set it on a navy band.
+ *   .paper               back to the page's own scheme inside an island
+ *                        (a light card on a navy band).
  * The comment on each role says where its value came from. */
 
 :root {
@@ -180,7 +186,17 @@
   --gmh-ref-palette-info99: #FBFCFF;
   --gmh-ref-palette-info100: #FFFFFF;
 
-  /* light */
+  /* fixed: both modes */
+  --gmh-color-fixed-navy: #033C5A;
+  --gmh-color-fixed-navy-deep: #00223E;
+  --gmh-color-fixed-gold: #D6BF91;
+  --gmh-color-fixed-gold-pale: #E8DDC6;
+  --gmh-color-fixed-mark-gold: #AA9868;
+}
+
+/* light; .paper turns a card back to paper inside a navy island */
+:root,
+.paper {
   --gmh-color-primary: #033C5A; /* gw blue */
   --gmh-color-surface-tint: #033C5A; /* gw blue */
   --gmh-color-on-primary: #FFFFFF; /* primary T100 */
@@ -242,17 +258,11 @@
   --gmh-color-on-info: #FFFFFF; /* info T100 */
   --gmh-color-info-container: #D6E3FF; /* info T90 */
   --gmh-color-on-info-container: #04487F; /* info T30 */
-  --gmh-color-brand-band: #033C5A; /* = primary */
-  --gmh-color-on-brand-band: #FFFFFF; /* = on-primary */
-  --gmh-color-brand-band-accent: #D6BF91; /* gw buff */
-  --gmh-color-brand-band-error: #FFB4AB; /* GW pin */
-  --gmh-color-navy: #033C5A; /* gw blue */
-  --gmh-color-navy-deep: #00223E; /* gw navy-yard */
   --gmh-color-gold-rule: #A38E64; /* tertiary T60 */
-  --gmh-color-mark-gold: #AA9868; /* GW pin */
 }
 
-.dark {
+.dark,
+.dark .paper {
   --gmh-color-primary: #A0CBF0; /* primary T80 */
   --gmh-color-surface-tint: #A0CBF0; /* primary T80 */
   --gmh-color-on-primary: #00344F; /* primary T20 */
@@ -314,12 +324,72 @@
   --gmh-color-on-info: #00325A; /* info T20 */
   --gmh-color-info-container: #04487F; /* info T30 */
   --gmh-color-on-info-container: #D6E3FF; /* info T90 */
-  --gmh-color-brand-band: #1B4B69; /* = primary-container */
-  --gmh-color-on-brand-band: #CAE6FF; /* = on-primary-container */
-  --gmh-color-brand-band-accent: #D6BF91; /* gw buff */
-  --gmh-color-brand-band-error: #FFB4AB; /* GW pin */
-  --gmh-color-navy: #033C5A; /* gw blue */
-  --gmh-color-navy-deep: #00223E; /* gw navy-yard */
   --gmh-color-gold-rule: #D6BF91; /* = tertiary-container */
-  --gmh-color-mark-gold: #AA9868; /* GW pin */
+}
+
+.navy {
+  color-scheme: dark;
+  color: var(--gmh-color-on-surface);
+  --gmh-color-primary: #A0CBF0; /* = dark */
+  --gmh-color-surface-tint: #A0CBF0; /* = dark */
+  --gmh-color-on-primary: #00344F; /* = dark */
+  --gmh-color-primary-container: #1B4B69; /* = dark */
+  --gmh-color-on-primary-container: #CAE6FF; /* = dark */
+  --gmh-color-secondary: #B7C9D9; /* = dark */
+  --gmh-color-on-secondary: #22323F; /* = dark */
+  --gmh-color-secondary-container: #384956; /* = dark */
+  --gmh-color-on-secondary-container: #D3E5F6; /* = dark */
+  --gmh-color-tertiary: #D6BF91; /* gw buff */
+  --gmh-color-on-tertiary: #3C2E0D; /* = dark */
+  --gmh-color-tertiary-container: #D6BF91; /* = dark */
+  --gmh-color-on-tertiary-container: #001E30; /* = dark */
+  --gmh-color-error: #FFB4AB; /* = dark */
+  --gmh-color-on-error: #690005; /* = dark */
+  --gmh-color-error-container: #93000A; /* = dark */
+  --gmh-color-on-error-container: #FFDAD6; /* = dark */
+  --gmh-color-background: #033C5A; /* gw blue */
+  --gmh-color-on-background: #FFFFFF; /* pin */
+  --gmh-color-surface: #033C5A; /* gw blue */
+  --gmh-color-on-surface: #FFFFFF; /* pin */
+  --gmh-color-surface-variant: #24556F; /* gw blue + white 13% */
+  --gmh-color-on-surface-variant: #C8D4DB; /* gw blue + white 78% */
+  --gmh-color-outline: #688A9C; /* gw blue + white 40% */
+  --gmh-color-outline-variant: #305F78; /* gw blue + white 18% */
+  --gmh-color-shadow: #000000; /* = dark */
+  --gmh-color-scrim: #000000; /* = dark */
+  --gmh-color-inverse-surface: #E0E3E8; /* = dark */
+  --gmh-color-inverse-on-surface: #2D3135; /* = dark */
+  --gmh-color-inverse-primary: #366382; /* = dark */
+  --gmh-color-primary-fixed: #CAE6FF; /* = dark */
+  --gmh-color-on-primary-fixed: #001E30; /* = dark */
+  --gmh-color-primary-fixed-dim: #A0CBF0; /* = dark */
+  --gmh-color-on-primary-fixed-variant: #1B4B69; /* = dark */
+  --gmh-color-secondary-fixed: #D3E5F6; /* = dark */
+  --gmh-color-on-secondary-fixed: #0C1D29; /* = dark */
+  --gmh-color-secondary-fixed-dim: #B7C9D9; /* = dark */
+  --gmh-color-on-secondary-fixed-variant: #384956; /* = dark */
+  --gmh-color-tertiary-fixed: #F8E0B0; /* = dark */
+  --gmh-color-on-tertiary-fixed: #251A00; /* = dark */
+  --gmh-color-tertiary-fixed-dim: #DBC496; /* = dark */
+  --gmh-color-on-tertiary-fixed-variant: #544521; /* = dark */
+  --gmh-color-surface-dim: #00223E; /* gw navy-yard */
+  --gmh-color-surface-bright: #24556F; /* gw blue + white 13% */
+  --gmh-color-surface-container-lowest: #00223E; /* gw navy-yard */
+  --gmh-color-surface-container-low: #0D4461; /* gw blue + white 4% */
+  --gmh-color-surface-container: #154A66; /* gw blue + white 7% */
+  --gmh-color-surface-container-high: #1C506B; /* gw blue + white 10% */
+  --gmh-color-surface-container-highest: #24556F; /* gw blue + white 13% */
+  --gmh-color-success: #93D5A4; /* = dark */
+  --gmh-color-on-success: #003919; /* = dark */
+  --gmh-color-success-container: #0B5229; /* = dark */
+  --gmh-color-on-success-container: #AEF2BF; /* = dark */
+  --gmh-color-warning: #E1C383; /* = dark */
+  --gmh-color-on-warning: #3E2E00; /* = dark */
+  --gmh-color-warning-container: #584408; /* = dark */
+  --gmh-color-on-warning-container: #FFDF9E; /* = dark */
+  --gmh-color-info: #A9C8FF; /* = dark */
+  --gmh-color-on-info: #00325A; /* = dark */
+  --gmh-color-info-container: #04487F; /* = dark */
+  --gmh-color-on-info-container: #D6E3FF; /* = dark */
+  --gmh-color-gold-rule: #D6BF91; /* gw buff */
 }

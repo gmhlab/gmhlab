@@ -53,8 +53,8 @@ export function ProgressRing({
       <svg ref={ref} width={size} height={size} className="-rotate-90" aria-hidden>
         <defs>
           <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="var(--lit-gold-pale)" />
-            <stop offset="100%" stopColor="var(--lit-gold)" />
+            <stop offset="0%" stopColor="var(--gmh-color-fixed-gold-pale)" />
+            <stop offset="100%" stopColor="var(--gmh-color-fixed-gold)" />
           </linearGradient>
         </defs>
         <circle
@@ -77,7 +77,7 @@ export function ProgressRing({
           initial={{ strokeDashoffset: c }}
           animate={{ strokeDashoffset: inView ? c * (1 - Math.min(1, Math.max(0, value))) : c }}
           transition={{ duration: 1.4, ease: EASE, delay: 0.2 }}
-          style={{ filter: "drop-shadow(0 0 6px color-mix(in srgb, var(--lit-gold) 70%, transparent))" }}
+          style={{ filter: "drop-shadow(0 0 6px color-mix(in srgb, var(--gmh-color-fixed-gold) 70%, transparent))" }}
         />
       </svg>
       <div className="absolute inset-0 grid place-items-center text-center">
@@ -107,7 +107,7 @@ export function Chip({
     success: "bg-success-container text-on-success-container",
     info: "bg-info-container text-on-info-container",
     warning: "bg-warning-container text-on-warning-container",
-    navy: "bg-[color-mix(in_srgb,white_14%,transparent)] text-on-brand-band ring-1 ring-white/20",
+    navy: "bg-[color-mix(in_srgb,white_14%,transparent)] text-on-surface ring-1 ring-white/20",
   };
   return (
     <span
@@ -150,7 +150,7 @@ export function PageHero({
 }) {
   return (
     <motion.section
-      className={cn("lit-hero px-6 py-9 sm:px-10 sm:py-12", backdrop && "lit-hero-photo sm:py-16")}
+      className={cn("navy lit-hero px-6 py-9 sm:px-10 sm:py-12", backdrop && "lit-hero-photo sm:py-16")}
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, ease: EASE }}
@@ -179,7 +179,7 @@ export function PageHero({
       <div className="relative">
         <div className="max-w-2xl">
           {eyebrow && (
-            <div className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-brand-band-accent">
+            <div className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-tertiary">
               {eyebrow}
             </div>
           )}
@@ -250,7 +250,7 @@ export function Confetti({ onDone }: { onDone?: () => void }) {
     <div className="pointer-events-none fixed inset-0 z-[100] overflow-hidden" aria-hidden>
       {CONFETTI.map((i) => {
         const left = (i * 37) % 100;
-        const colours = ["var(--lit-gold)", "var(--lit-gold-light)", "var(--lit-navy)", "var(--lit-sky)"];
+        const colours = ["var(--gmh-color-fixed-gold)", "var(--gmh-color-fixed-gold)", "var(--gmh-color-fixed-navy)", "var(--gmh-color-primary-fixed-dim)"];
         return (
           <motion.span
             key={i}

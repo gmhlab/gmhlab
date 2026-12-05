@@ -94,7 +94,7 @@
  * brand section (navy in both themes), where gold-300 is 7.4:1 and a
  * hardcoded default colour would paint it dark-on-navy. */
 .projects-spotlight-eyebrow {
-  color: var(--gmh-color-brand-band-accent);
+  color: var(--gmh-color-tertiary);
   font-weight: 600;
   letter-spacing: 0.0625rem;
   text-transform: uppercase;
@@ -220,7 +220,7 @@
   --project-rail: var(--gmh-color-success);
 }
 .project-card-status-ongoing {
-  --project-rail: var(--gmh-color-brand-band);
+  --project-rail: var(--gmh-color-fixed-navy);
 }
 .project-card-status-closed {
   --project-rail: var(--gmh-color-outline-variant);

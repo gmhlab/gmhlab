@@ -28,6 +28,19 @@ then rename this section to the new version with today's date and open a fresh
 
 ### Changed
 
+- **Breaking** `tokens` `ui` `blocks` — Navy is a scope, not a set of colours.
+  `.navy` re-declares every colour role for a GW Blue surface (the dark
+  scheme on navy, the same in both modes) and `.paper` turns an element back;
+  `--gmh-color-fixed-*` (`fixed-navy`, `fixed-navy-deep`, `fixed-gold`,
+  `fixed-gold-pale`, `fixed-mark-gold`) are the colours that never flip, for
+  artwork. Removed: `brand-band`, `on-brand-band`, `brand-band-accent`,
+  `brand-band-error`, `navy`, `navy-deep`, `mark-gold` (and their Tailwind
+  keys) and every `--lit-*` variable except the `--lit-i` stagger index.
+  `Section variant="brand"`, brand `Card`, `UtilityBar` and
+  `NewsletterSignup` set `.navy`; every other `Card` sets `.paper`. `dark:`
+  utilities apply inside a navy island. Navy bands are now GW Blue in dark
+  mode too (were `#1B4B69`). New: `--graphic-grain` in ui's graphics kit.
+
 - **Breaking** `tokens` `ui` `blocks` — One token layer, prefixed `--gmh-`, named
   after Material Design 3. The `--mfy-*` semantic layer and the `--md-*` M3 layer
   under it are both gone: M3's `--md-sys-X` is now `--gmh-X` and `--md-ref-X` is

@@ -1,8 +1,9 @@
 /* The dashboard's own chrome: the sidebar, slides, the sign-in panel and the
  * skeletons. The look it shares with the public site — lit navy heroes, the
  * aurora, grain, glass panels, tilt cards, art tiles, covers, dividers and
- * the photo treatments — lives in ../shared/lit.css, and its --lit-* tokens
- * are defined there. The canvas behind the shell is `.lit-canvas`.
+ * the photo treatments — lives in ../shared/lit.css. Navy chrome here is a
+ * navy island (`navy` beside the class): colour roles inside are GW Blue's.
+ * The canvas behind the shell is `.lit-canvas`.
  *
  * No literal brand colours: every tint is a color-mix of a --gmh-* token.
  * Neutral white/black alphas are used for light and shade only.
@@ -16,15 +17,15 @@
  * svg` is 0,2,1), so the doubled class out-ranks it whatever the stylesheet
  * order; the crest's fixed 4rem height gives way to the tile's width. */
 .dash-logo-art.dash-logo-art[data-colourway] svg {
-  --logo-mark-ink: var(--gmh-color-navy);
-  --logo-crest-ink: var(--gmh-color-navy);
-  --logo-mark-gold: var(--gmh-color-mark-gold);
-  --logo-crest-gold: var(--gmh-color-mark-gold);
-  --logo-crest-detail: var(--gmh-color-navy);
+  --logo-mark-ink: var(--gmh-color-fixed-navy);
+  --logo-crest-ink: var(--gmh-color-fixed-navy);
+  --logo-mark-gold: var(--gmh-color-fixed-mark-gold);
+  --logo-crest-gold: var(--gmh-color-fixed-mark-gold);
+  --logo-crest-detail: var(--gmh-color-fixed-navy);
 }
 .dash-logo-art.dash-logo-art[data-colourway="reversed"] svg {
-  --logo-mark-ink: var(--lit-on-navy);
-  --logo-crest-ink: var(--lit-on-navy);
+  --logo-mark-ink: white;
+  --logo-crest-ink: white;
 }
 .dash-logo-art.dash-logo-art[data-colourway] .logo-gmh-crest > svg {
   height: auto;
@@ -43,8 +44,8 @@
     0 0 0 2px color-mix(in srgb, var(--gmh-color-surface) 70%, transparent);
 }
 .dash-ground-swatch[data-ground="paper"] { background: var(--gmh-color-surface); }
-.dash-ground-swatch[data-ground="navy"] { background: linear-gradient(150deg, var(--lit-navy), var(--lit-navy-deep)); }
-.dash-ground-swatch[data-ground="gold"] { background: linear-gradient(150deg, var(--lit-gold-pale), var(--lit-gold)); }
+.dash-ground-swatch[data-ground="navy"] { background: linear-gradient(150deg, var(--gmh-color-fixed-navy), var(--gmh-color-fixed-navy-deep)); }
+.dash-ground-swatch[data-ground="gold"] { background: linear-gradient(150deg, var(--gmh-color-fixed-gold-pale), var(--gmh-color-fixed-gold)); }
 
 .dash {
   --dash-sidebar-w: 17.5rem;
@@ -73,10 +74,10 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  color: var(--lit-on-navy);
+  color: var(--gmh-color-on-surface);
   background:
-    radial-gradient(22rem 16rem at 0% 0%, color-mix(in srgb, var(--lit-gold) 26%, transparent), transparent 70%),
-    linear-gradient(180deg, var(--lit-navy) 0%, var(--lit-navy-deep) 100%);
+    radial-gradient(22rem 16rem at 0% 0%, color-mix(in srgb, var(--gmh-color-fixed-gold) 26%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--gmh-color-fixed-navy) 0%, var(--gmh-color-fixed-navy-deep) 100%);
 }
 .dash-sidebar::before {
   content: "";
@@ -95,7 +96,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-image: var(--lit-grain);
+  background-image: var(--graphic-grain);
   opacity: 0.16;
   mix-blend-mode: overlay;
   pointer-events: none;
@@ -109,11 +110,11 @@
   border-radius: 999px;
   font-size: 0.875rem;
   font-weight: 600;
-  color: color-mix(in srgb, var(--lit-on-navy) 78%, transparent);
+  color: color-mix(in srgb, var(--gmh-color-on-surface) 78%, transparent);
   transition: color 200ms, background-color 200ms;
 }
 .dash-nav-link:hover {
-  color: var(--lit-on-navy);
+  color: var(--gmh-color-on-surface);
   background: color-mix(in srgb, white 7%, transparent);
 }
 .dash-nav-link[aria-current="page"] {
@@ -124,13 +125,13 @@
   inset: 0;
   z-index: -1;
   border-radius: 999px;
-  background: linear-gradient(100deg, var(--lit-gold-pale), var(--lit-gold));
+  background: linear-gradient(100deg, var(--gmh-color-fixed-gold-pale), var(--gmh-color-fixed-gold));
   box-shadow:
     0 0 0 1px color-mix(in srgb, white 30%, transparent) inset,
-    0 8px 28px -8px color-mix(in srgb, var(--lit-gold) 80%, transparent);
+    0 8px 28px -8px color-mix(in srgb, var(--gmh-color-fixed-gold) 80%, transparent);
 }
 .dash-nav-link:focus-visible {
-  outline: 2px solid var(--lit-gold-light);
+  outline: 2px solid var(--gmh-color-fixed-gold);
   outline-offset: 2px;
 }
 
@@ -172,17 +173,17 @@
 .dash-auth-art {
   position: relative;
   isolation: isolate;
-  background: var(--lit-navy);
-  color: var(--lit-on-navy);
+  background: var(--gmh-color-fixed-navy);
+  color: var(--gmh-color-on-surface);
 }
 .dash-auth-art .graphic {
-  --graphic-ink: var(--lit-on-navy);
-  --graphic-ground: var(--lit-navy);
+  --graphic-ink: var(--gmh-color-on-surface);
+  --graphic-ground: var(--gmh-color-fixed-navy);
 }
 /* graphics.css sets the mark's ink per context; on this pinned navy it is
    always the reversed white. */
 .dash .dash-auth-art .graphic-mark {
-  --logo-mark-ink: var(--lit-on-navy);
+  --logo-mark-ink: var(--gmh-color-on-surface);
 }
 /* The vignette is the desktop panel's only (`.dash-auth-panel`). The narrow
    layout's top strip is a dash-auth-art too, and there the bottom fade sat
@@ -194,8 +195,8 @@
   z-index: 1;
   pointer-events: none;
   background:
-    linear-gradient(180deg, color-mix(in srgb, var(--lit-navy) 70%, transparent) 0%, transparent 16%),
-    linear-gradient(0deg, var(--lit-navy-deep) 0%, color-mix(in srgb, var(--lit-navy-deep) 85%, transparent) 26%, transparent 52%);
+    linear-gradient(180deg, color-mix(in srgb, var(--gmh-color-fixed-navy) 70%, transparent) 0%, transparent 16%),
+    linear-gradient(0deg, var(--gmh-color-fixed-navy-deep) 0%, color-mix(in srgb, var(--gmh-color-fixed-navy-deep) 85%, transparent) 26%, transparent 52%);
 }
 /* The sign-in banner: ContourGlobe (1440x640, mark centred 75% across and
    48% down) placed so the mark sits in the middle of the free space. Sized in
@@ -220,7 +221,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-image: var(--lit-grain);
+  background-image: var(--graphic-grain);
   opacity: 0.18;
   mix-blend-mode: overlay;
   pointer-events: none;
@@ -240,7 +241,7 @@
    override targets the svg, with enough specificity to beat both. */
 .dash .dash-sidebar-brand .logo-gmh > svg {
   --logo-gmh-height: 2.25rem;
-  --logo-mark-ink: var(--lit-on-navy);
+  --logo-mark-ink: var(--gmh-color-on-surface);
 }
 
 /* Reserve the scrollbar's gutter while the workspace is mounted. Without it,
@@ -263,7 +264,7 @@ html:has(.dash) {
    units inside a preview, fixed off-screen where it is baked for export. */
 .dash .dash-slide-mark .logo-gmh > svg {
   --logo-gmh-height: 48px;
-  --logo-mark-ink: var(--gmh-color-navy);
+  --logo-mark-ink: var(--gmh-color-fixed-navy);
 }
 .dash .dash-slide .dash-slide-mark .logo-gmh > svg {
   --logo-gmh-height: 4.4cqw;
@@ -273,6 +274,6 @@ html:has(.dash) {
 }
 /* Paper slides stay paper in dark mode, so their graphics stay navy. */
 .dash-slide:not(.lit-hero) .graphic {
-  --graphic-ink: var(--gmh-color-navy);
+  --graphic-ink: var(--gmh-color-fixed-navy);
   --graphic-ground: white;
 }

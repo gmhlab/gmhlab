@@ -20,7 +20,7 @@
   }
 
   .footer-column-title {
-    color: var(--gmh-color-brand-band-accent);
+    color: var(--gmh-color-tertiary);
     display: block;
     font: var(--gmh-typescale-label-large);
     font-size: 0.6875rem;
@@ -29,13 +29,13 @@
   }
 
   .text-body-link {
-    color: var(--gmh-color-brand-band-accent);
+    color: var(--gmh-color-tertiary);
     text-decoration-color: transparent;
     transition:
       color var(--global-duration-fast) ease,
       text-decoration-color var(--global-duration-fast) ease;
     &:hover {
-      color: var(--gmh-color-on-brand-band);
+      color: var(--gmh-color-on-surface);
       text-decoration-color: currentColor;
       text-decoration-thickness: 1px;
     }
@@ -51,12 +51,12 @@
   margin-top: calc((2.25rem - 1rem) / -2);
 
   .icon {
-    --icon-color: var(--gmh-color-brand-band-accent);
+    --icon-color: var(--gmh-color-tertiary);
   }
   [data-slot="button"]:hover {
-    background: color-mix(in srgb, var(--gmh-color-on-brand-band) 12%, transparent);
+    background: color-mix(in srgb, var(--gmh-color-on-surface) 12%, transparent);
     .icon {
-      --icon-color: var(--gmh-color-on-brand-band);
+      --icon-color: var(--gmh-color-on-surface);
     }
   }
 }
@@ -65,7 +65,7 @@
   align-self: stretch; /* the hairline spans the footer, not just the text */
   border-top: var(--gmh-stroke-border) solid
     color-mix(in srgb, var(--gmh-color-tertiary-container) 28%, transparent);
-  color: color-mix(in srgb, var(--gmh-color-brand-band-accent) 78%, transparent);
+  color: color-mix(in srgb, var(--gmh-color-tertiary) 78%, transparent);
   display: flex;
   flex-wrap: wrap;
   font: var(--gmh-typescale-body-medium);

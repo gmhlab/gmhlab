@@ -105,7 +105,7 @@ export function Monogram({ name, photo, className }: { name: string; photo?: str
   return (
     <span
       className={cn(
-        "grid size-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-brand-band-accent to-tertiary-container text-xs font-bold text-on-tertiary-container ring-2 ring-white/30",
+        "grid size-9 shrink-0 place-items-center rounded-full bg-gradient-to-br from-fixed-gold to-tertiary-container text-xs font-bold text-on-tertiary-container ring-2 ring-white/30",
         className,
       )}
       aria-hidden
@@ -178,7 +178,7 @@ function Sidebar({
           <Icon className="size-[18px] shrink-0" aria-hidden />
           <span className="flex-1 truncate">{entry.label}</span>
           {entry.module?.id === reviewsModuleId && pendingReviews > 0 && (
-            <span className="grid min-w-5 place-items-center rounded-full bg-brand-band-accent px-1.5 text-[11px] font-bold text-on-tertiary-container">
+            <span className="grid min-w-5 place-items-center rounded-full bg-tertiary px-1.5 text-[11px] font-bold text-on-tertiary-container">
               {pendingReviews}
             </span>
           )}
@@ -189,11 +189,11 @@ function Sidebar({
   };
 
   return (
-    <nav className="dash-sidebar flex h-full flex-col px-4 pb-4 pt-5" aria-label="Workspace">
+    <nav className="navy dash-sidebar flex h-full flex-col px-4 pb-4 pt-5" aria-label="Workspace">
       <div className="dash-sidebar-brand mb-6 flex items-center gap-3 px-2">
         <GmhLogo href={homeHref} />
         <div className="flex flex-col gap-0.5 leading-none">
-          <div className="text-[11px] font-bold uppercase tracking-[0.2em] text-brand-band-accent">{eyebrow}</div>
+          <div className="text-[11px] font-bold uppercase tracking-[0.2em] text-tertiary">{eyebrow}</div>
           <div className="font-serif text-lg leading-none">{name}</div>
         </div>
       </div>
@@ -205,7 +205,7 @@ function Sidebar({
           if (!items.length) return null;
           return (
             <div key={group} className="mt-5">
-              <div className="mb-1.5 px-3 text-[11px] font-bold uppercase tracking-[0.16em] text-on-brand-band/55">
+              <div className="mb-1.5 px-3 text-[11px] font-bold uppercase tracking-[0.16em] text-on-surface/55">
                 {group}
               </div>
               <ul className="space-y-0.5">{items.map(link)}</ul>
@@ -223,7 +223,7 @@ function Sidebar({
         <Monogram name={account.name} photo={account.photo} />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-sm font-semibold">{account.name}</span>
-          <span className="block truncate text-xs text-brand-band-accent">{TIER_LABEL[account.tier]}</span>
+          <span className="block truncate text-xs text-tertiary">{TIER_LABEL[account.tier]}</span>
         </span>
       </Link>
     </nav>
@@ -359,7 +359,7 @@ function CommandPalette({
 export function DashboardSkeleton() {
   return (
     <div className="dash lit-canvas flex">
-      <div className="dash-sidebar hidden h-screen w-[var(--dash-sidebar-w)] lg:block" />
+      <div className="navy dash-sidebar hidden h-screen w-[var(--dash-sidebar-w)] lg:block" />
       <div className="flex-1 space-y-6 p-6 lg:p-10">
         <div className="dash-skeleton h-56 rounded-[28px]" />
         <div className="grid gap-6 md:grid-cols-3">
@@ -523,7 +523,7 @@ export function DashboardShell({
                 onClick={() => setDrawer(false)}
               />
               <motion.aside
-                className="fixed inset-y-0 left-0 z-[61] w-[min(var(--dash-sidebar-w),86vw)] lg:hidden"
+                className="navy fixed inset-y-0 left-0 z-[61] w-[min(var(--dash-sidebar-w),86vw)] lg:hidden"
                 initial={{ x: "-100%" }}
                 animate={{ x: 0 }}
                 exit={{ x: "-100%" }}
@@ -532,7 +532,7 @@ export function DashboardShell({
                 <button
                   type="button"
                   onClick={() => setDrawer(false)}
-                  className="absolute right-3 top-4 z-10 rounded-full p-2 text-on-brand-band hover:bg-white/10"
+                  className="absolute right-3 top-4 z-10 rounded-full p-2 text-on-surface hover:bg-white/10"
                   aria-label="Close menu"
                 >
                   <X className="size-5" />

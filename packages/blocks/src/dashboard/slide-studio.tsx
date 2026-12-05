@@ -67,9 +67,9 @@ const DEFAULT_DECK = (presenter: string): Deck => ({
  * so reading them live is safe in either mode.
  */
 const PALETTE_TOKENS = [
-  "--gmh-color-navy",
+  "--gmh-color-fixed-navy",
   "--gmh-color-tertiary-container",
-  "--gmh-color-brand-band-accent",
+  "--gmh-color-fixed-gold",
 ];
 
 export type DeckPalette = {
@@ -90,13 +90,13 @@ export function SlidePreview({ slide, deck, index }: { slide: DeckSlide; deck: D
     <div
       className={cn(
         "dash-slide rounded-xl text-left shadow-level2 ring-1 ring-outline-variant/60",
-        navy && "lit-hero !rounded-xl",
+        navy && "navy lit-hero !rounded-xl",
       )}
       style={
         gold
-          ? { background: "linear-gradient(150deg, var(--lit-gold-pale), var(--lit-gold))", color: "var(--lit-navy)" }
+          ? { background: "linear-gradient(150deg, var(--gmh-color-fixed-gold-pale), var(--gmh-color-fixed-gold))", color: "var(--gmh-color-fixed-navy)" }
           : !navy
-            ? { background: "white", color: "var(--gmh-color-navy)" }
+            ? { background: "white", color: "var(--gmh-color-fixed-navy)" }
             : undefined
       }
     >
@@ -112,7 +112,7 @@ export function SlidePreview({ slide, deck, index }: { slide: DeckSlide; deck: D
       )}
       <div className="absolute inset-0 flex flex-col p-[6%]">
         <div className="flex items-center justify-between text-[1.6cqw] font-bold uppercase tracking-[0.2em] opacity-80">
-          <span className={navy ? "text-brand-band-accent" : undefined}>{GMH_DASHBOARD_COPY.organisation}</span>
+          <span className={navy ? "text-tertiary" : undefined}>{GMH_DASHBOARD_COPY.organisation}</span>
           <span>{String(index + 1).padStart(2, "0")}</span>
         </div>
         <div className="flex flex-1 flex-col justify-center">
@@ -126,7 +126,7 @@ export function SlidePreview({ slide, deck, index }: { slide: DeckSlide; deck: D
             </div>
           ) : (
             <>
-              {slide.layout === "section" && <div className="mb-[2%] h-[0.6cqw] w-[12%] rounded-full bg-[var(--lit-navy)]" />}
+              {slide.layout === "section" && <div className="mb-[2%] h-[0.6cqw] w-[12%] rounded-full bg-[var(--gmh-color-fixed-navy)]" />}
               <div
                 className={cn(
                   "font-serif leading-[1.1]",
@@ -137,7 +137,7 @@ export function SlidePreview({ slide, deck, index }: { slide: DeckSlide; deck: D
               </div>
               {slide.body && <div className="mt-[3%] max-w-[75%] text-[2.2cqw] opacity-80">{slide.body}</div>}
               {slide.layout === "closing" && (
-                <div className="mt-[4%] text-[2cqw] text-brand-band-accent">{deck.presenter}</div>
+                <div className="mt-[4%] text-[2cqw] text-tertiary">{deck.presenter}</div>
               )}
             </>
           )}
@@ -459,7 +459,7 @@ export function SlideStudio({
             {TUTORIAL.map((step, i) => (
               <Item key={step.title}>
                 <Panel className="flex gap-5 p-5">
-                  <div className="grid size-11 shrink-0 place-items-center rounded-2xl bg-brand-band font-serif text-xl text-brand-band-accent">
+                  <div className="grid size-11 shrink-0 place-items-center navy rounded-2xl bg-surface font-serif text-xl text-tertiary">
                     {i + 1}
                   </div>
                   <div>
@@ -506,7 +506,7 @@ export function SlideStudio({
           {TEMPLATES.map((t, i) => (
             <Item key={t.id}>
               <Panel className="overflow-hidden p-0">
-                <div className={cn("relative grid aspect-[3/4] place-items-center p-6", i === 1 ? "lit-art" : "lit-hero !rounded-none")} data-tone={i === 1 ? "gold" : undefined}>
+                <div className={cn("relative grid aspect-[3/4] place-items-center p-6", i === 1 ? "lit-art" : "navy lit-hero !rounded-none")} data-tone={i === 1 ? "gold" : undefined}>
                   {i !== 1 && (
                     <div className="lit-aurora" aria-hidden>
                       <span />

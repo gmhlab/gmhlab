@@ -4,7 +4,11 @@
  * in ./color.css and ./system.css and reacts to light/dark via the same `.dark`
  * class the design-token theme uses.
  */
-:root {
+/* Re-declared on .navy and .paper: the colour aliases below resolve where
+   they are declared, so on :root alone they would ignore a navy island. */
+:root,
+.navy,
+.paper {
   --global-focus-ring-size: var(--gmh-stroke-focus-ring);
   /* Gold, at the text-capable M3 tertiary (6.1:1 light, 10.9:1 dark) — the
      GW Buff fill would miss the 3:1 non-text bar. Flips with the scheme. */

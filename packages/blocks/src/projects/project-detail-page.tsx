@@ -162,7 +162,7 @@ function Hero({ detail, logo }: { detail: ProjectDetail; logo?: string }) {
       <Section
         variant="brand"
         padding="1600"
-        className={detail.heroImage ? "pd-hero lit-hero lit-hero-photo" : "pd-hero lit-hero"}
+        className={detail.heroImage ? "pd-hero navy lit-hero lit-hero-photo" : "pd-hero navy lit-hero"}
       >
         {detail.heroImage ? <PhotoBackdrop src={detail.heroImage} /> : null}
         <div className="lit-hero-striations pd-hero-striations" aria-hidden>
@@ -333,6 +333,7 @@ function ObjectiveRow({
               className={cx(
                 "pd-objective-rank",
                 `pd-objective-rank-${objective.rank}`,
+                objective.rank === "primary" && "navy",
               )}
             >
               {objective.rank}

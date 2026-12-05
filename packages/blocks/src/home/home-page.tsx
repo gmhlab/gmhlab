@@ -155,7 +155,7 @@ export function HomePage({ content }: { content: HomeContent }) {
                   className="home-focus-link group lit-reveal"
                   style={{ "--lit-i": i } as CSSProperties}
                 >
-                  <TiltCard className="home-focus-card lit-panel">
+                  <TiltCard className="home-focus-card lit-panel paper">
                     {item.image ? (
                       <Cover
                         art={{ kind: "glyph", name: item.glyph ?? "publication" }}
@@ -245,7 +245,7 @@ export function HomePage({ content }: { content: HomeContent }) {
 
       {cta && (
         <div className="lit-stage home-cta-stage">
-          <Section variant="brand" padding="1600" className="home-cta lit-hero">
+          <Section variant="brand" padding="1600" className="home-cta navy lit-hero">
             <CareRings
               className="graphic-backdrop home-cta-rings"
               preserveAspectRatio="xMaxYMid meet"
@@ -287,8 +287,8 @@ function HomeHeroSection({ hero }: { hero: HomeContent["hero"] }) {
       variant="brand"
       className={
         hero.background
-          ? "home-hero lit-hero lit-band lit-hero-photo"
-          : "home-hero lit-hero lit-band"
+          ? "home-hero navy lit-hero lit-band lit-hero-photo"
+          : "home-hero navy lit-hero lit-band"
       }
       padding="1600"
       elementType="header"

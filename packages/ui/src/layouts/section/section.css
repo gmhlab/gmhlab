@@ -76,8 +76,8 @@
    surfaces stay navy after dark, the same glow works in both. */
 .section-variant-brand {
   --text-heading-color: currentColor;
-  --text-heading-em-color: var(--gmh-color-brand-band-accent);
-  --text-eyebrow-color: var(--gmh-color-brand-band-accent);
+  --text-heading-em-color: var(--gmh-color-tertiary);
+  --text-eyebrow-color: var(--gmh-color-tertiary);
   background:
     radial-gradient(
       80% 130% at 12% 0%,
@@ -89,14 +89,13 @@
       transparent 45%,
       color-mix(in srgb, var(--gmh-ref-palette-primary10) 80%, transparent)
     ),
-    var(--gmh-color-brand-band);
-  color: var(--gmh-color-on-brand-band);
+    var(--gmh-color-surface);
   isolation: isolate;
   /* The graphics kit's contour texture, drawn in the on-brand ink across the
      band's top 28rem — under the gold bloom, behind the content. The mask
      lives in graphics.css (--graphic-contour-mask). */
   &::before {
-    background: var(--gmh-color-on-brand-band);
+    background: var(--gmh-color-on-surface);
     content: "";
     inset: 0;
     mask: var(--graphic-contour-mask) top center / 100% min(100%, 28rem)
@@ -106,15 +105,15 @@
     z-index: -1;
   }
   .logo svg {
-    --logo-color: var(--gmh-color-on-brand-band);
-    --logo-crest-ink: var(--gmh-color-on-brand-band);
-    --logo-mark-ink: var(--gmh-color-on-brand-band);
+    --logo-color: var(--gmh-color-on-surface);
+    --logo-crest-ink: var(--gmh-color-on-surface);
+    --logo-mark-ink: var(--gmh-color-on-surface);
   }
   /* Icon renders <svg class="icon">, so the class is ON the svg — a
      descendant selector (`.icon svg`) never matches and left icons at
      their default dark brand colour on the dark brand background. */
   .icon {
-    --icon-color: var(--gmh-color-on-brand-band);
+    --icon-color: var(--gmh-color-on-surface);
   }
 }
 

@@ -134,7 +134,10 @@ and don't document override hooks. CSS variables cannot be technically
 locked, so this is enforced by docs and review.
 
 - **No literal brand colours anywhere** — tint from a token instead:
-  `color-mix(in srgb, var(--gmh-color-navy) 9%, transparent)`. Neutral
+  `color-mix(in srgb, var(--gmh-color-fixed-navy) 9%, transparent)`.
+- **Navy is a scope** (2026-12-05): a navy band, hero or sidebar sets `.navy`
+  and uses the ordinary roles inside; artwork that never flips uses
+  `--gmh-color-fixed-*`. See `packages/tokens/CLAUDE.md`. Neutral
   black/white alphas are fine, but prefer `--gmh-color-scrim` /
   `--gmh-color-shadow` mixes.
 - **The colour source is a Material Theme Builder export** seeded with GW Blue

@@ -40,7 +40,7 @@
   to {
     /* A navy-tinted shadow, from the token rather than a literal. */
     box-shadow: 0 1px 20px
-      color-mix(in srgb, var(--gmh-color-navy) 9%, transparent);
+      color-mix(in srgb, var(--gmh-color-fixed-navy) 9%, transparent);
   }
 }
 
@@ -97,8 +97,9 @@
 }
 
 .utility-bar {
-  background: var(--gmh-color-navy-deep);
-  color: var(--gmh-color-brand-band-accent);
+  /* A navy island (headers.tsx): its lowest container is GW Navy Yard. */
+  background: var(--gmh-color-surface-container-lowest);
+  color: var(--gmh-color-tertiary);
   font: var(--gmh-typescale-body-medium);
   font-size: var(--gmh-typescale-label-medium-size);
   letter-spacing: 0.06em;
@@ -113,7 +114,7 @@
     transition: color var(--global-duration-fast) ease;
   }
   a:hover {
-    color: var(--gmh-color-on-brand-band);
+    color: var(--gmh-color-on-surface);
   }
 }
 @media (max-width: 639.98px) {

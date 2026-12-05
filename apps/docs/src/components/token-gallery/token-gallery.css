@@ -121,8 +121,8 @@
 
 .tg-hint-button:hover,
 .tg-hint-button[aria-pressed="true"] {
-  background: var(--gmh-color-brand-band);
-  color: var(--gmh-color-on-brand-band);
+  background: var(--gmh-color-fixed-navy);
+  color: white;
 }
 
 .tg-hero-count {
@@ -592,13 +592,13 @@
   font-size: 0.75rem;
   padding: 0.4rem 0.9rem;
   border-radius: 999px;
-  background: var(--gmh-color-brand-band);
-  color: var(--gmh-color-on-brand-band);
+  background: var(--gmh-color-fixed-navy);
+  color: white;
   transition: background 0.15s ease, transform 0.12s ease;
 }
 
 .tg-lab-copy:hover {
-  background: color-mix(in srgb, var(--gmh-color-brand-band), var(--gmh-color-on-brand-band) calc(var(--gmh-state-hover-state-layer-opacity) * 100%));
+  background: color-mix(in srgb, var(--gmh-color-fixed-navy), white calc(var(--gmh-state-hover-state-layer-opacity) * 100%));
 }
 
 .tg-lab-copy:active {

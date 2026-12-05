@@ -370,14 +370,14 @@ function LessonView({
   const [busy, setBusy] = useState(false);
   return (
     <article className="space-y-6">
-      <header className="lit-hero px-8 py-8">
+      <header className="navy lit-hero px-8 py-8">
         <div className="lit-aurora" aria-hidden>
           <span />
           <span />
           <span />
         </div>
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="text-xs font-bold uppercase tracking-[0.18em] text-brand-band-accent">
+          <div className="text-xs font-bold uppercase tracking-[0.18em] text-tertiary">
             Lesson {index + 1} of {course.lessons.length} · {lesson.minutes} min
           </div>
           <LessonPath total={course.lessons.length} done={index} className="w-64 max-w-full" />
@@ -543,7 +543,7 @@ function QuizView({
         <motion.div
           initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
-          className={cn("flex flex-wrap items-center justify-between gap-4 p-6", passed ? "lit-hero" : "lit-panel")}
+          className={cn("flex flex-wrap items-center justify-between gap-4 p-6", passed ? "navy lit-hero" : "lit-panel")}
         >
           <div>
             <div className="font-serif text-3xl">{Math.round(score * 100)}%</div>
@@ -601,7 +601,7 @@ function Certificate({
   return (
     <div className="space-y-4">
       <motion.div
-        className="lit-hero dash-certificate relative aspect-[1.414/1] w-full p-[6%] text-center"
+        className="navy lit-hero dash-certificate relative aspect-[1.414/1] w-full p-[6%] text-center"
         initial={{ opacity: 0, rotateX: 18, y: 30 }}
         animate={{ opacity: 1, rotateX: 0, y: 0 }}
         transition={{ duration: 0.9, ease: EASE }}
@@ -612,13 +612,13 @@ function Certificate({
           <span />
           <span />
         </div>
-        <div className="absolute inset-[3%] rounded-[20px] border border-brand-band-accent/50" aria-hidden />
-        <div className="absolute inset-[4%] rounded-[16px] border border-brand-band-accent/25" aria-hidden />
+        <div className="absolute inset-[3%] rounded-[20px] border border-tertiary/50" aria-hidden />
+        <div className="absolute inset-[4%] rounded-[16px] border border-tertiary/25" aria-hidden />
         <div className="relative flex h-full flex-col items-center justify-center">
           <div className="dash-sidebar-brand mb-[3%]">
             <GmhLogo href={undefined} />
           </div>
-          <div className="text-[clamp(10px,1.4vw,14px)] font-bold uppercase tracking-[0.3em] text-brand-band-accent">
+          <div className="text-[clamp(10px,1.4vw,14px)] font-bold uppercase tracking-[0.3em] text-tertiary">
             Certificate of completion
           </div>
           <div className="mt-[3%] text-[clamp(12px,1.6vw,16px)] opacity-80">This certifies that</div>
