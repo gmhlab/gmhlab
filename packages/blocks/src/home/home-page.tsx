@@ -36,10 +36,12 @@ import "./home-page.css";
  * introduced (../shared/lit.css): a full-width lit navy hero band,
  * with the campus photograph in full colour, the GMH mark large on it, the
  * kit's contours behind the copy; a navy stat band carved in by the gold
- * wave, the figures counting up; the "care gap" field figure on a glass panel; how
+ * wave, the figures counting up, the partners drifting by in a strip under
+ * it; the "care gap" field figure on a glass panel in a lit navy band, as the
+ * research lines are; how
  * the organisation works (photographs in natural colour); the research lines
- * as tilt cards with kit cover art on a lit band; a pull quote; a partner
- * wall; and a closing lit card over the care rings.
+ * as tilt cards with kit cover art on a lit band; a pull quote; and a closing
+ * lit card over the care rings.
  *
  * Record-driven — see `home-types.ts`. Page content only: the site header and
  * footer belong to the consuming app's layout.
@@ -82,6 +84,10 @@ export function HomePage({ content }: { content: HomeContent }) {
             </div>
           </Flex>
         </Section>
+      )}
+
+      {partners && partners.items.length > 0 && (
+        <PartnerStrip partners={partners} />
       )}
 
       {gap && <HomeGapSection gap={gap} />}
@@ -231,26 +237,6 @@ export function HomePage({ content }: { content: HomeContent }) {
         </Section>
       )}
 
-      {partners && partners.items.length > 0 && (
-        <Section padding="1600" className="home-partners-band">
-          <Flex container direction="column" gap="1200">
-            <SectionHead head={partners} />
-            <ul className="home-partners">
-              {partners.items.map((partner, i) => (
-                <li
-                  key={partner.name}
-                  className="home-partner lit-panel lit-reveal"
-                  style={{ "--lit-i": i % 6 } as CSSProperties}
-                >
-                  {partner.name}
-                  {partner.detail && <span>{partner.detail}</span>}
-                </li>
-              ))}
-            </ul>
-          </Flex>
-        </Section>
-      )}
-
       {cta && (
         <div className="lit-stage home-cta-stage">
           <Section variant="brand" padding="1600" className="home-cta navy lit-hero">
@@ -390,7 +376,8 @@ function HomeGapSection({ gap }: { gap: NonNullable<HomeContent["gap"]> }) {
     [gap.total, lit],
   );
   return (
-    <Section padding="1600">
+    <Section variant="brand" padding="1600" className="home-gap-band lit-band">
+      <Aurora />
       <Flex container>
         <div className="home-split home-split-gap">
           <Flex direction="column" gap="400" className="lit-reveal">
@@ -434,6 +421,65 @@ function HomeGapSection({ gap }: { gap: NonNullable<HomeContent["gap"]> }) {
         </div>
       </Flex>
     </Section>
+  );
+}
+
+/**
+ * The partners as a tight strip under the stat band: the eyebrow as a label,
+ * a gold hairline, then the names drifting by in the brand serif with gold
+ * diamonds between, faded at both ends. The heading names the region for
+ * screen readers; the lede and each partner's projects are the record's but
+ * not shown here, the strip being one line. Pure CSS, so it runs from the
+ * server HTML.
+ *
+ * The first list is the real one; the copies that make the loop seamless are
+ * `aria-hidden`. The group repeats inside each half so a short list still
+ * spans a wide window. It pauses under the pointer, and under
+ * `prefers-reduced-motion` it is a still, wrapped, centred list.
+ */
+function PartnerStrip({
+  partners,
+}: {
+  partners: NonNullable<HomeContent["partners"]>;
+}) {
+  const { items } = partners;
+  // Enough copies per half that the track is never shorter than a wide window.
+  const repeats = Math.max(1, Math.ceil(10 / items.length));
+  const group = (hidden: boolean, key: string) => (
+    <ul
+      key={key}
+      className="home-marquee-group"
+      aria-hidden={hidden || undefined}
+    >
+      {items.map((partner) => (
+        <li key={partner.name} className="home-marquee-item">
+          {partner.name}
+        </li>
+      ))}
+    </ul>
+  );
+  const half = (first: boolean) =>
+    Array.from({ length: repeats }, (_, r) =>
+      group(!first || r > 0, `${first ? "a" : "b"}${r}`),
+    );
+
+  return (
+    <section className="home-partner-strip" aria-label={partners.heading}>
+      {partners.eyebrow && (
+        <p className="home-partner-strip-label" aria-hidden>
+          {partners.eyebrow}
+        </p>
+      )}
+      <div
+        className="home-marquee"
+        style={{ "--marquee-items": items.length * repeats } as CSSProperties}
+      >
+        <div className="home-marquee-track">
+          {half(true)}
+          {half(false)}
+        </div>
+      </div>
+    </section>
   );
 }
 

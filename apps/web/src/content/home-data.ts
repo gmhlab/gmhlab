@@ -113,9 +113,16 @@ const THEME_COUNTS = Object.entries(
   .map(([theme, count]) => ({ theme: theme as PublicationTheme, count }))
   .sort((a, b) => b.count - a.count);
 
+/** Abbreviations some project records use, folded into the full name so a
+    funder appears once on the partner marquee. */
+const FUNDER_ALIASES: Record<string, string> = {
+  NIMH: "National Institute of Mental Health",
+};
+
 /** Funder → the projects it is named on, in portfolio order. */
 const FUNDERS = PROJECTS.reduce<Map<string, string[]>>((funders, project) => {
-  for (const funder of project.funder?.split(" · ") ?? []) {
+  for (const named of project.funder?.split(" · ") ?? []) {
+    const funder = FUNDER_ALIASES[named] ?? named;
     funders.set(funder, [...(funders.get(funder) ?? []), project.name]);
   }
   return funders;

@@ -233,11 +233,19 @@ the hero** (2026-11-20, the user's call: the hero carried too much). They are th
 pre-lit stat band again, a `Section variant="brand"` under the hero with ui's
 `WaveDivider` carved into its top edge, no contour texture, and `StatsCard countUp`
 tiles; don't move them back into the hero as glass tiles;
-the gap field sits on a glass panel; the research lines are `TiltCard` glass
+the gap field sits on a glass panel in a lit navy band like the research
+lines' (2026-12-05, the user's call; contour texture off, the field is the
+picture), so the partner strip is paper between two navy bands; the research lines are `TiltCard` glass
 panels with `Cover` art on a lit band (graphics only, or photos only); the
-partners are glass tiles (since 2026-12-05 a research card can take a
-`scene` — the shared illustrations, heading set over it — and `apps/web` gives
-all six themes one); the CTA is a lit card. Motion is progressive and
+partners are a tight marquee strip right under the stat band (2026-12-05, the
+user's call: a strip, not a section; `PartnerStrip`: the eyebrow as a label on
+the content edge, a gold hairline, brand-serif names with gold diamonds
+drifting off the right, edge fade, pauses on hover, pure CSS; the record's
+heading only labels the region and its lede and per-partner `detail` are not
+shown; copies `aria-hidden`; a still wrapped list under reduced motion) — `home-data.ts` folds funder abbreviations into
+full names (`FUNDER_ALIASES`) so no one appears twice; the CTA is a lit card.
+Since 2026-12-05 a research card can take a `scene` (the shared
+illustrations, heading set over it), and `apps/web` gives all six themes one. Motion is progressive and
 server-safe: the hero rises in through CSS (`lit-enter`), and `useLitReveal`
 marks on-screen elements visible *before* enabling the hidden state.
 Everything is off under `prefers-reduced-motion`.

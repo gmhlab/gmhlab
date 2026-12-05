@@ -324,6 +324,12 @@
 
 /* ── The care-gap field ─────────────────────────────────────────────── */
 
+/* A lit navy band like the research lines. The band's contour texture is
+   off: the figure field is the picture. */
+.home-gap-band.section-variant-brand::before {
+  content: none;
+}
+
 .home-gap-body {
   color: var(--gmh-color-on-surface-variant);
   max-width: 52ch;
@@ -642,42 +648,143 @@
 
 /* ── Partners ───────────────────────────────────────────────────────── */
 
-.home-partners {
-  display: grid;
-  gap: var(--gmh-space-300);
-  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+/* One tight line under the stat band: the label, a gold hairline, then the
+   names drifting by, faded at both ends, a gold rule along the foot. The
+   track holds the list twice and slides one half's width, so the loop is
+   seamless; speed scales with the number of names. */
+.home-partner-strip {
+  align-items: center;
+  border-bottom: 1px solid color-mix(in srgb, var(--gmh-color-gold-rule) 55%, transparent);
+  display: flex;
+  gap: clamp(1rem, 2.5vw, 2rem);
+  /* The label starts on the page's content edge; the names run off the
+     right of the window. */
+  padding: clamp(0.875rem, 1.6vw, 1.125rem) 0 clamp(0.875rem, 1.6vw, 1.125rem)
+    max(var(--gmh-space-600), (100% - var(--global-container-max-width)) / 2);
+  position: relative;
+}
+.home-partner-strip-label {
+  align-items: center;
+  color: var(--gmh-color-on-surface-variant);
+  display: flex;
+  flex: none;
+  font: var(--gmh-typescale-label-small);
+  gap: clamp(1rem, 2.5vw, 2rem);
+  letter-spacing: 0.16em;
+  margin: 0;
+  text-transform: uppercase;
+
+  &::after {
+    background: var(--gmh-color-gold-rule);
+    content: "";
+    height: 1.5rem;
+    width: 1px;
+  }
+}
+.home-marquee {
+  --marquee-gap: clamp(1.75rem, 3.5vw, 3rem);
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    black clamp(2rem, 6vw, 5rem),
+    black calc(100% - clamp(2rem, 8vw, 8rem)),
+    transparent
+  );
+}
+.home-marquee-track {
+  display: flex;
+  width: max-content;
+}
+.home-marquee-group {
+  display: flex;
+  flex: none;
   list-style: none;
   margin: 0;
   padding: 0;
-  width: 100%;
 }
-.home-partner.lit-panel {
-  border-radius: 1.25rem;
+.home-marquee-item {
+  align-items: center;
   color: var(--gmh-color-primary);
-  font: var(--gmh-typescale-label-large);
-  min-width: 0;
-  padding: 1.375rem 1.125rem;
-  text-align: center;
-  transition:
-    border-color 0.3s ease,
-    box-shadow 0.3s ease,
-    translate 0.4s var(--gmh-motion-easing-emphasized-decelerate);
+  display: flex;
+  font-family: var(--gmh-ref-typeface-brand);
+  font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem);
+  gap: var(--marquee-gap);
+  line-height: 1.5;
+  padding-inline-end: var(--marquee-gap);
+  white-space: nowrap;
 
-  &:hover {
-    border-color: color-mix(in srgb, var(--gmh-color-fixed-gold) 70%, transparent);
-    box-shadow:
-      0 1px 0 color-mix(in srgb, white 60%, transparent) inset,
-      0 18px 36px -22px color-mix(in srgb, var(--gmh-color-fixed-gold) 80%, transparent);
-    translate: 0 -2px;
+  /* The gold diamond, centred in the gap. */
+  &::after {
+    background: var(--gmh-color-fixed-gold);
+    content: "";
+    flex: none;
+    height: 0.3125rem;
+    rotate: 45deg;
+    width: 0.3125rem;
   }
+}
 
-  span {
-    color: var(--gmh-color-on-surface-variant);
-    display: block;
-    font: var(--gmh-typescale-body-medium);
-    font-size: 0.75rem;
-    letter-spacing: 0.04em;
-    margin-top: var(--gmh-space-100);
+@media (prefers-reduced-motion: no-preference) {
+  .home-marquee-track {
+    animation: home-marquee calc(var(--marquee-items, 10) * 4.5s) linear infinite;
+  }
+  .home-marquee:hover .home-marquee-track {
+    animation-play-state: paused;
+  }
+}
+@keyframes home-marquee {
+  to {
+    translate: -50% 0;
+  }
+}
+
+/* Narrow windows: the label sits above the names. */
+@media (max-width: 719.98px) {
+  .home-partner-strip {
+    align-items: stretch;
+    flex-direction: column;
+    gap: var(--gmh-space-200);
+    padding-inline: 0;
+  }
+  .home-partner-strip-label {
+    justify-content: center;
+
+    &::after {
+      display: none;
+    }
+  }
+}
+
+/* Still: one wrapped, centred list, the copies and diamonds gone. */
+@media (prefers-reduced-motion: reduce) {
+  .home-partner-strip {
+    flex-wrap: wrap;
+    padding-right: var(--gmh-space-600);
+  }
+  .home-marquee {
+    mask-image: none;
+  }
+  .home-marquee-track {
+    width: auto;
+  }
+  .home-marquee-group {
+    column-gap: var(--marquee-gap);
+    flex-wrap: wrap;
+    row-gap: var(--gmh-space-100);
+    width: 100%;
+  }
+  .home-marquee-group[aria-hidden] {
+    display: none;
+  }
+  .home-marquee-item {
+    padding: 0;
+    white-space: normal;
+  }
+  .home-marquee-item::after {
+    display: none;
   }
 }
 
