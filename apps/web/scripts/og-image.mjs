@@ -2,12 +2,13 @@
  * src/app/opengraph-image.png and src/app/twitter-image.png, which Next serves
  * through its file conventions — no route, no metadata wiring.
  *
- * The card is the real @gmhlab/ui pieces, not a redrawing: the crest lockup,
- * ContourGlobe with the GMH mark in its clearing, and the FigureBand, server-
- * rendered with react-dom and painted by the built tokens + ui CSS, so the
- * colours are the token values and nothing here names one. Headless Chrome
- * takes the screenshot; it renders on macOS, where Baskerville and Avenir Next
- * are the system faces the brand stacks put first.
+ * The card is the real @gmhlab/ui pieces, not a redrawing: ContourGlobe with
+ * the GMH mark in its clearing, and the FigureBand, server-rendered with
+ * react-dom and painted by the built tokens + ui CSS, so the colours are the
+ * token values and nothing here names one. The mark is the card's only logo:
+ * the header's crest lockup stays off, or the mark shows twice. Headless
+ * Chrome takes the screenshot; it renders on macOS, where Baskerville and
+ * Avenir Next are the system faces the brand stacks put first.
  *
  * Run after `pnpm build` (it reads the packages' dist/):
  *   pnpm --filter web og-image
@@ -19,7 +20,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { ContourGlobe, FigureBand, GmhCrestLogo } from "@gmhlab/ui";
+import { ContourGlobe, FigureBand } from "@gmhlab/ui";
 
 const CHROME =
   process.env.CHROME_PATH ??
@@ -45,7 +46,6 @@ const card = renderToStaticMarkup(
     h(
       "div",
       { className: "og-copy" },
-      h(GmhCrestLogo, { href: undefined }),
       h(
         "h1",
         { className: "og-title" },
@@ -79,19 +79,27 @@ const html = `<!doctype html>
     height: ${HEIGHT}px;
     position: relative;
     overflow: hidden;
-    padding: 72px 80px 0;
+    padding: 0 80px;
   }
   /* ContourGlobe brings its own contours; the band's texture would double them. */
   .og-card::before { content: none; }
   /* Pull the centrepiece clear of the copy and give it room to read. */
   .og-card .graphic-contour-globe { transform: translateX(40px); }
-  .og-copy { position: relative; display: flex; flex-direction: column; gap: 28px; width: 620px; }
-  .og-copy .logo-gmh-crest > svg { --logo-gmh-crest-height: 5.5rem; }
+  /* The copy sits centred in the field above the figure band. */
+  .og-copy {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 32px;
+    width: 620px;
+    height: calc(${HEIGHT}px - 56px);
+  }
   .og-title {
-    margin: 12px 0 0;
+    margin: 0;
     font-family: var(--gmh-typescale-display-large-font);
     font-weight: var(--gmh-typescale-display-large-weight);
-    font-size: 84px;
+    font-size: 96px;
     line-height: 1.04;
     letter-spacing: -0.01em;
     color: var(--gmh-color-on-surface);
