@@ -51,6 +51,21 @@ export const ALL_DASHBOARD_MODULES: DashboardModule[] = [
     nav: "Learn",
   },
   {
+    id: "signature",
+    icon: "mail",
+    title: "Email signature",
+    tagline: "A consistent sign-off for everyone",
+    description:
+      "Pick a layout with the GMH mark or crest, fill in your details, and copy a signature that pastes cleanly into Outlook and Gmail.",
+    href: "/dashboard/signature",
+    category: "Brand",
+    art: { kind: "shape", name: "pill" },
+    scene: "letter",
+    access: { kind: "open" },
+    includes: ["Four layouts, three with the logo", "Outlook and Gmail ready", "Copies as rich text"],
+    nav: "Create",
+  },
+  {
     id: "graphics",
     icon: "shapes",
     title: "Graphics kit",
@@ -93,21 +108,6 @@ export const ALL_DASHBOARD_MODULES: DashboardModule[] = [
     scene: "presentation",
     access: { kind: "open" },
     includes: ["PowerPoint export", "Five slide layouts", "PowerPoint tutorial"],
-    nav: "Create",
-  },
-  {
-    id: "signature",
-    icon: "mail",
-    title: "Email signature",
-    tagline: "A consistent sign-off for everyone",
-    description:
-      "Fill in your details and copy a signature that pastes cleanly into Outlook and Gmail, in the lab's type and colours.",
-    href: "/dashboard/signature",
-    category: "Brand",
-    art: { kind: "shape", name: "pill" },
-    scene: "letter",
-    access: { kind: "open" },
-    includes: ["Outlook and Gmail ready", "Copies as rich text"],
     nav: "Create",
   },
   {

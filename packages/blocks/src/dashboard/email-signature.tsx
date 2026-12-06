@@ -23,26 +23,121 @@ function tintOverWhite(hex: string, weight: number) {
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
+/** How the mark and the crest sit against the person's details. */
+export type SignatureLayout = "rule" | "rule-mark" | "mark" | "compact" | "lockup";
+
+/** Hosted PNGs of the mark and the crest lockup. Mail clients drop SVG and
+ *  data URLs, so a logo has to be a real file at an absolute address. */
+export type SignatureImages = { mark: string; crest: string };
+
+/** Each PNG's width over its height, so `<img>` gets exact width and height
+ *  attributes (Outlook ignores CSS sizing on images). */
+const MARK_RATIO = 232 / 192;
+const CREST_RATIO = 793 / 192;
+
+export const SIGNATURE_LAYOUTS: { id: SignatureLayout; label: string; hint: string; logo: boolean }[] = [
+  { id: "rule", label: "Rule", hint: "Type only, on a Buff rule. No images to load", logo: false },
+  { id: "rule-mark", label: "Rule + mark", hint: "The rule, with the mark beside your name and role", logo: true },
+  { id: "mark", label: "Mark", hint: "The mark in front, a Buff hairline between", logo: true },
+  { id: "lockup", label: "Lockup", hint: "Your details over the Center's crest lockup", logo: true },
+  { id: "compact", label: "Compact", hint: "A small mark and three short lines, for replies", logo: true },
+];
+
 /**
- * The signature as email-safe HTML: one table, inline styles, web-safe font
+ * The signature as email-safe HTML: tables, inline styles, web-safe font
  * stacks, colours as literal hex (read from the tokens, since mail clients
- * can't resolve CSS variables).
+ * can't resolve CSS variables), and logos as hosted PNGs with explicit sizes.
+ * Logo layouts fall back to `rule` when no `images` are given.
  */
-export function signatureHtml(d: SignatureDetails, colors: { navy: string; gold: string }, lines: string[]) {
+export function signatureHtml(
+  d: SignatureDetails,
+  colors: { navy: string; gold: string },
+  lines: string[],
+  layout: SignatureLayout = "rule",
+  images?: SignatureImages,
+) {
   const muted = tintOverWhite(colors.navy, 0.72);
   const sans = "'Avenir Next', Avenir, 'Segoe UI', Arial, sans-serif";
   const serif = "Baskerville, 'Libre Baskerville', Georgia, serif";
+  const table = `cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;font-family:${sans};color:${colors.navy};font-size:13px;line-height:1.45"`;
   const contact = [d.email && `<a href="mailto:${esc(d.email)}" style="color:${colors.navy};text-decoration:none">${esc(d.email)}</a>`, d.phone && esc(d.phone)]
     .filter(Boolean)
-    .join(" &nbsp;·&nbsp; ");
-  return `<table cellpadding="0" cellspacing="0" border="0" style="font-family:${sans};color:${colors.navy};font-size:13px;line-height:1.45">
+    .join(` &nbsp;<span style="color:${colors.gold}">&middot;</span>&nbsp; `);
+  const contactRow = (top: number) => (contact ? `<div style="margin-top:${top}px;font-size:12px">${contact}</div>` : "");
+  const name = (size: number) =>
+    `<div style="font-family:${serif};font-size:${size}px;line-height:1.2;color:${colors.navy}">${esc(d.name || "Your name")}${d.pronouns ? ` <span style="font-family:${sans};font-size:12px;color:${muted}">(${esc(d.pronouns)})</span>` : ""}</div>`;
+  const role = `${d.title ? `<div style="font-weight:600">${esc(d.title)}</div>` : ""}${d.unit ? `<div>${esc(d.unit)}</div>` : ""}`;
+  const orgLines = `<div style="margin-top:8px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700">${esc(lines[0] ?? "")}</div>
+${lines.slice(1).map((l) => `<div style="font-size:12px;color:${muted}">${esc(l)}</div>`).join("")}`;
+  const img = (src: string, alt: string, h: number, ratio: number) => {
+    const w = Math.round(h * ratio);
+    return `<img src="${esc(src)}" alt="${esc(alt)}" width="${w}" height="${h}" style="display:block;border:0;outline:none;text-decoration:none;width:${w}px;height:${h}px">`;
+  };
+  const orgName = [lines[0], lines[lines.length - 1]].filter(Boolean).join(", ");
+
+  if (layout === "mark" && images) {
+    return `<table ${table}><tr>
+<td valign="middle" style="padding:0 16px 0 0">${img(images.mark, orgName, 64, MARK_RATIO)}</td>
+<td valign="middle" style="border-left:1px solid ${colors.gold};padding:2px 0 2px 16px">
+${name(18)}
+${role}
+${orgLines}
+${contactRow(8)}
+</td></tr></table>`;
+  }
+
+  if (layout === "lockup" && images) {
+    // The crest already says the Center and the university; only the lines
+    // between those two (the school) still need setting in type.
+    const between = lines.slice(1, -1);
+    return `<table ${table}>
+<tr><td style="padding:0 0 12px">
+${name(19)}
+${role}
+${contactRow(6)}
+</td></tr>
+<tr><td style="border-top:1px solid ${colors.gold};padding:12px 0 0">${img(images.crest, orgName, 58, CREST_RATIO)}</td></tr>
+${between.length ? `<tr><td style="padding:6px 0 0;font-size:11px;letter-spacing:0.4px;color:${muted}">${between.map(esc).join(" &middot; ")}</td></tr>` : ""}
+</table>`;
+  }
+
+  if (layout === "compact" && images) {
+    // Fixed line heights so the mark can match the text block exactly.
+    const rows = [22, 16, ...(contact ? [18] : [])];
+    const h = rows.reduce((a, b) => a + b, 0);
+    return `<table ${table}><tr>
+<td valign="middle" style="padding:0 12px 0 0">${img(images.mark, orgName, h, MARK_RATIO)}</td>
+<td valign="middle">
+<div style="line-height:22px"><span style="font-family:${serif};font-size:16px;color:${colors.navy}">${esc(d.name || "Your name")}</span>${d.title ? `<span style="color:${colors.gold}"> &nbsp;|&nbsp; </span><span style="font-weight:600">${esc(d.title)}</span>` : ""}</div>
+<div style="font-size:11px;line-height:16px;letter-spacing:0.4px;color:${muted}">${esc(orgName)}</div>
+${contact ? `<div style="margin-top:2px;font-size:12px;line-height:16px">${contact}</div>` : ""}
+</td></tr></table>`;
+  }
+
+  if (layout === "rule-mark" && images) {
+    // Fixed line heights so the mark spans exactly the name and the role.
+    const rows = [24, ...(d.title ? [19] : [])];
+    const h = rows.reduce((a, b) => a + b, 0);
+    return `<table ${table}>
 <tr><td style="border-left:3px solid ${colors.gold};padding:2px 0 2px 14px">
-<div style="font-family:${serif};font-size:18px;color:${colors.navy}">${esc(d.name || "Your name")}${d.pronouns ? ` <span style="font-family:${sans};font-size:12px;color:${muted}">(${esc(d.pronouns)})</span>` : ""}</div>
-${d.title ? `<div style="font-weight:600">${esc(d.title)}</div>` : ""}
+<table ${table}><tr>
+<td valign="middle" style="padding:0 10px 0 0">${img(images.mark, orgName, h, MARK_RATIO)}</td>
+<td valign="middle">
+<div style="font-family:${serif};font-size:18px;line-height:24px;color:${colors.navy}">${esc(d.name || "Your name")}${d.pronouns ? ` <span style="font-family:${sans};font-size:12px;line-height:12px;color:${muted}">(${esc(d.pronouns)})</span>` : ""}</div>
+${d.title ? `<div style="font-weight:600;line-height:19px">${esc(d.title)}</div>` : ""}
+</td></tr></table>
 ${d.unit ? `<div>${esc(d.unit)}</div>` : ""}
-<div style="margin-top:8px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700">${esc(lines[0] ?? "")}</div>
-${lines.slice(1).map((l) => `<div style="font-size:12px;color:${muted}">${esc(l)}</div>`).join("")}
-${contact ? `<div style="margin-top:8px;font-size:12px">${contact}</div>` : ""}
+${orgLines}
+${contactRow(8)}
+</td></tr></table>`;
+  }
+
+  return `<table ${table}>
+<tr><td style="border-left:3px solid ${colors.gold};padding:2px 0 2px 14px">
+${name(18)}
+${role}
+${orgLines}
+${contactRow(8)}
 </td></tr></table>`;
 }
 
@@ -52,6 +147,15 @@ export type EmailSignatureBuilderProps = {
   lines?: string[];
   title?: string;
   description?: string;
+  /** Paths to the hosted mark and crest PNGs, for the preview. Without them
+   *  only the type-only `rule` layout is offered. */
+  images?: SignatureImages;
+  /** The public origin prefixed to `images` in the copied HTML, so pasted
+   *  signatures load the logos from the live site, whatever host the
+   *  workspace is open on. Defaults to the page's own origin. */
+  assetOrigin?: string;
+  /** The layout selected first. Defaults to `mark` when there are images. */
+  defaultLayout?: SignatureLayout;
 };
 
 /** Fill in the form, copy a signature that pastes into Outlook and Gmail. */
@@ -59,8 +163,13 @@ export function EmailSignatureBuilder({
   defaults,
   lines = [GMH_DASHBOARD_COPY.organisation, GMH_DASHBOARD_COPY.school, GMH_DASHBOARD_COPY.institution],
   title = "Email signature",
-  description = "One consistent sign-off for everyone. Fill in your details, copy, and paste into your mail settings.",
+  description = "One consistent sign-off for everyone. Pick a layout, fill in your details, copy, and paste into your mail settings.",
+  images,
+  assetOrigin,
+  defaultLayout,
 }: EmailSignatureBuilderProps) {
+  const layouts = SIGNATURE_LAYOUTS.filter((l) => images || !l.logo);
+  const [layout, setLayout] = useState<SignatureLayout>(defaultLayout ?? (images ? "mark" : "rule"));
   const [d, setD] = useState<SignatureDetails>({
     name: "",
     pronouns: "",
@@ -80,7 +189,13 @@ export function EmailSignatureBuilder({
     }),
     [tokens],
   );
-  const html = colors.navy ? signatureHtml(d, colors, lines) : "";
+  const preview = (l: SignatureLayout) => (colors.navy ? signatureHtml(d, colors, lines, l, images) : "");
+  const html = useMemo(() => {
+    if (!colors.navy) return "";
+    const origin = assetOrigin ?? (typeof window === "undefined" ? "" : window.location.origin);
+    const abs = images && { mark: new URL(images.mark, origin).href, crest: new URL(images.crest, origin).href };
+    return signatureHtml(d, colors, lines, layout, abs);
+  }, [d, colors, lines, layout, images, assetOrigin]);
 
   const flash = (kind: "rich" | "html") => {
     setCopied(kind);
@@ -130,6 +245,33 @@ export function EmailSignatureBuilder({
           {field("phone", "Phone", "optional")}
         </Panel>
         <div className="space-y-4">
+          {layouts.length > 1 && (
+            <div role="radiogroup" aria-label="Layout" className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+              {layouts.map((l) => (
+                <button
+                  key={l.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={layout === l.id}
+                  onClick={() => setLayout(l.id)}
+                  className={cn(
+                    "flex flex-col rounded-3xl text-left ring-1 transition",
+                    layout === l.id
+                      ? "bg-surface-container-lowest shadow-level2 ring-2 ring-primary"
+                      : "bg-surface-container-low ring-outline-variant hover:ring-outline",
+                  )}
+                >
+                  <span className="flex h-full items-start gap-2 px-3 py-3">
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-semibold">{l.label}</span>
+                      <span className="block text-xs text-on-surface-variant">{l.hint}</span>
+                    </span>
+                    {layout === l.id && <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-primary" />}
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
           <SectionTitle
             title="Preview"
             action={
@@ -149,13 +291,8 @@ export function EmailSignatureBuilder({
             }
           />
           <div className={cn("rounded-[28px] p-8 shadow-level2 ring-1 ring-outline-variant transition-colors", dark ? "bg-neutral-900" : "bg-white")}>
-            <div className={cn("mb-6 space-y-2 text-sm", dark ? "text-neutral-400" : "text-neutral-500")}>
-              <p>Hi all,</p>
-              <p>Slides from today are attached.</p>
-              <p>Best,</p>
-            </div>
             {/* Mail clients invert dark-mode signatures; this shows roughly what readers see. */}
-            <div className={cn(dark && "rounded-xl bg-white/95 p-3")} dangerouslySetInnerHTML={{ __html: html }} />
+            <div className={cn(dark && "rounded-xl bg-white/95 p-3")} dangerouslySetInnerHTML={{ __html: preview(layout) }} />
           </div>
           <div className="flex flex-wrap gap-3">
             <Button size="lg" className="lit-shine" onClick={copyRich} disabled={!html}>

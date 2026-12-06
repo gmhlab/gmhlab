@@ -386,6 +386,13 @@ the page shows (`DemoNote`).
   print — white paper, navy ink — using only the GW pins (navy, gold, light
   gold), which are the same in light and dark. `exportDeckToPptx` takes the
   `pptxgenjs` constructor as an argument, so blocks never depends on it.
+- **Signature logos are hosted PNGs.** Mail clients drop SVG and data URLs,
+  so `EmailSignatureBuilder`'s `rule-mark` / `mark` / `lockup` / `compact` layouts take
+  `images` (paths for the preview) and `assetOrigin` (prefixed in the copied
+  HTML). `apps/web` serves `public/email/gmh-{mark,crest}.png`, rendered at
+  192px tall from the ui logo sources, and points copies at `SITE_ORIGIN`.
+  Re-render them if the mark changes, and keep `MARK_RATIO`/`CREST_RATIO` in
+  step. Without `images` only the type-only `rule` layout is offered.
 - **The sign-in banner is `ContourGlobe centerpiece="mark"` on flat navy.**
   The mark's clearing is painted in `--graphic-ground`, so the panel must be
   a flat colour (depth comes from a vignette *over* the art). The banner is
