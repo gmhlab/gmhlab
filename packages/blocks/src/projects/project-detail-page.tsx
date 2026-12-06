@@ -429,7 +429,6 @@ function ObjectiveRow({
               className={cx(
                 "pd-objective-rank",
                 `pd-objective-rank-${objective.rank}`,
-                objective.rank === "primary" && "navy",
               )}
             >
               {objective.rank}
@@ -480,7 +479,7 @@ function Objectives({
 }) {
   const ranked = objectives.some((objective) => objective.rank);
   return (
-    <Section padding="1600">
+    <Section variant="brand" padding="1600" className="pd-objectives-band">
       <Flex container direction="column" alignSecondary="stretch" gap="800">
         <TextContentHeading
           heading="Objectives and measures"
@@ -824,7 +823,7 @@ function Evidence({
   if (!entries.length) return null;
 
   return (
-    <Section variant="neutral" padding="1600">
+    <Section variant="brand" padding="1600" className="pd-evidence-band">
       <Flex container direction="column" alignSecondary="stretch" gap="800">
         <TextContentHeading
           heading="Published work"
@@ -1030,8 +1029,9 @@ export function ProjectDetailPage({
       ) : null}
       {detail.timeline?.length ? <Timeline detail={detail} /> : null}
       {detail.eligibility?.length ? <Eligibility detail={detail} /> : null}
-      {/* A brand band, so it sits between whichever light bands precede and
-          follow it without breaking their alternation. */}
+      {/* Objectives, findings and published work are navy bands. Findings
+          and published work meet when both are present; the stylesheet
+          joins them into one band (`.pd-findings-band + .pd-evidence-band`). */}
       {detail.findings?.length ? (
         <Findings detail={detail} publications={publications} />
       ) : null}
@@ -1053,10 +1053,10 @@ export function ProjectDetailPage({
         people={projectPeople(detail.slug, people)}
         teamHref={teamHref}
       />
+      {/* On the page's paper, the ground the People band above it shows. */}
       {detail.cta !== null ? (
         <PageCtaSection
           cta={detail.cta ?? gmhProjectDetailCta(detail)}
-          variant="brand"
           copyClassName="pd-cta-copy"
         />
       ) : null}

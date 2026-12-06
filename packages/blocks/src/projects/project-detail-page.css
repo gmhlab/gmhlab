@@ -267,6 +267,10 @@
 
 /* Objectives -------------------------------------------------------------- */
 
+/* On a brand band, a navy island like the findings: every colour below is a
+   role, so it reads as the island's (white ink, Buff accents, white-lift
+   containers) in both themes. */
+
 .project-detail-page .pd-objectives {
   border-top: var(--gmh-stroke-border) solid
     var(--gmh-color-outline-variant);
@@ -293,7 +297,7 @@
 /* The objective's own number. Ordered because the protocol orders them, and
    because the rank chip below reads against it. */
 .project-detail-page .pd-objective-index {
-  color: var(--gmh-color-on-surface-variant);
+  color: var(--gmh-color-tertiary);
   flex-shrink: 0;
   font-size: var(--gmh-typescale-headline-small-size);
   font-weight: var(--gmh-ref-typeface-weight-bold);
@@ -319,17 +323,16 @@
 
 /* Primary carries the trial's power; secondary is supporting. The filled
    versus outlined treatment encodes that difference rather than decorating
-   it. */
+   it. Filled is Buff with its navy ink (9.5:1). */
 .project-detail-page .pd-objective-rank-primary {
-  --text-heading-color: currentColor; /* brand panel: headings follow on-brand */
-  background: var(--gmh-color-surface);
-  color: var(--gmh-color-on-surface);
+  background: var(--gmh-color-tertiary-container);
+  color: var(--gmh-color-on-tertiary-container);
 }
 
 .project-detail-page .pd-objective-rank-secondary {
   box-shadow: inset 0 0 0 var(--gmh-stroke-border)
-    var(--gmh-color-outline-variant);
-  color: var(--gmh-color-on-surface-variant);
+    color-mix(in srgb, var(--gmh-color-tertiary) 60%, transparent);
+  color: var(--gmh-color-tertiary);
 }
 
 .project-detail-page .pd-objective-body {
@@ -338,10 +341,15 @@
   gap: var(--gmh-space-400);
 }
 
+/* Opaque, like a finding card: the band's contour texture would otherwise
+   run through the text. */
 .project-detail-page .pd-objective-note {
-  background: var(--gmh-color-surface-container-low);
+  background: color-mix(
+    in srgb,
+    var(--gmh-color-on-surface) 6%,
+    var(--gmh-color-surface)
+  );
   border-radius: var(--gmh-shape-corner-extra-small);
-  /* On this #f5f5f5 tint `secondary` drops to ~4.2:1. */
   color: var(--gmh-color-on-surface);
   margin: 0;
   padding: var(--gmh-space-400);
@@ -361,11 +369,12 @@
   gap: var(--gmh-space-200);
 }
 
-/* The instrument acronym is how the field refers to these, so it leads. */
+/* The instrument acronym is how the field refers to these, so it leads:
+   Buff, the band's accent, with its navy ink. */
 .project-detail-page .pd-measure-abbr {
-  background: var(--gmh-color-secondary-container);
+  background: var(--gmh-color-tertiary-container);
   border-radius: var(--gmh-shape-corner-extra-small);
-  color: var(--gmh-color-primary);
+  color: var(--gmh-color-on-tertiary-container);
   font-size: var(--gmh-typescale-label-medium-size);
   font-weight: var(--gmh-ref-typeface-weight-bold);
   letter-spacing: 0.03125rem;
@@ -383,7 +392,13 @@
 }
 
 .project-detail-page .pd-hypotheses {
-  background: var(--gmh-color-surface-container-low);
+  background: color-mix(
+    in srgb,
+    var(--gmh-color-on-surface) 6%,
+    var(--gmh-color-surface)
+  );
+  box-shadow: inset 0 0 0 var(--gmh-stroke-border)
+    color-mix(in srgb, var(--gmh-color-on-surface) 22%, transparent);
   border-radius: var(--gmh-shape-corner-small);
   display: flex;
   flex-direction: column;
@@ -763,7 +778,7 @@
 
 .project-detail-page .pd-pubs-more-summary {
   align-items: center;
-  color: var(--gmh-color-primary);
+  color: var(--gmh-color-tertiary);
   cursor: pointer;
   display: inline-flex;
   font: var(--gmh-typescale-label-large);
@@ -791,7 +806,7 @@
   }
 
   &:focus-visible {
-    outline: var(--gmh-stroke-focus-ring) solid var(--gmh-color-primary);
+    outline: var(--gmh-stroke-focus-ring) solid var(--gmh-color-tertiary);
     outline-offset: 4px;
   }
 }
@@ -819,11 +834,17 @@
   padding: 0;
 }
 
+/* Published work is a brand band too: the cards are the findings' opaque
+   white lift on the island's navy, so the contour texture stays behind. */
 .project-detail-page .pd-pub {
-  background: var(--gmh-color-surface);
+  background: color-mix(
+    in srgb,
+    var(--gmh-color-on-surface) 6%,
+    var(--gmh-color-surface)
+  );
   border-radius: var(--gmh-shape-corner-small);
   box-shadow: inset 0 0 0 var(--gmh-stroke-border)
-    var(--gmh-color-outline-variant);
+    color-mix(in srgb, var(--gmh-color-on-surface) 22%, transparent);
   /* The cover fills its column, so the two share one width. */
   --pd-pub-cover: 7rem;
   display: grid;
@@ -856,9 +877,9 @@
 /* What this work is to this project — a relationship the bibliography does
    not carry, so it is worth the visual weight of a chip. */
 .project-detail-page .pd-pub-note {
-  background: var(--gmh-color-secondary-container);
+  background: var(--gmh-color-tertiary-container);
   border-radius: var(--gmh-shape-corner-extra-small);
-  color: var(--gmh-color-primary);
+  color: var(--gmh-color-on-tertiary-container);
   font-size: var(--gmh-typescale-label-medium-size);
   font-weight: var(--gmh-ref-typeface-weight-semibold);
   padding: var(--gmh-space-050) var(--gmh-space-200);
@@ -874,6 +895,43 @@
 .project-detail-page .pd-pub-title {
   color: var(--gmh-color-on-surface);
   font-weight: var(--gmh-ref-typeface-weight-semibold);
+}
+
+/* The title link takes the findings' source-link treatment: white ink, a
+   Buff underline. */
+.project-detail-page .pd-pub-title a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(
+    in srgb,
+    var(--gmh-color-tertiary) 70%,
+    transparent
+  );
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+
+  &:hover {
+    text-decoration-color: var(--gmh-color-tertiary);
+  }
+}
+
+/* When findings precede it, the two navy bands read as one: the published
+   work drops its own contour texture and gold bloom, picks up the deep tone
+   the findings band falls into, lifts back to the surface, and closes the
+   gap. */
+.project-detail-page .pd-findings-band + .pd-evidence-band {
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--gmh-ref-palette-primary10) 80%, transparent),
+      transparent 24rem
+    ),
+    var(--gmh-color-surface);
+  padding-top: 0;
+
+  &::before {
+    content: none;
+  }
 }
 
 .project-detail-page .pd-pub-source {

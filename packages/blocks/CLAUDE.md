@@ -128,6 +128,11 @@ the contract in ways that matter for the next one:
 - **`findings`** renders published results as a "What it found" brand band,
   each card citing a bibliography slug (`source`, fail-soft like
   `publications`). Only published numbers go here.
+- **Three navy bands (2026-12-06): objectives, findings and published work**
+  are brand Sections (`.navy` islands, Buff chips with navy ink, opaque
+  white-lift cards). Findings and published work meet when both render; the
+  stylesheet joins them into one band (`.pd-findings-band + .pd-evidence-band`).
+  The closing CTA sits on paper, the ground of the People band above it.
 - **Published work features three works**, with the rest behind a "Show all
   N" disclosure. The project's admins choose the three in its dashboard room
   (`featuredPublications` prop, from `ProjectRoomService`, 2026-11-20);
