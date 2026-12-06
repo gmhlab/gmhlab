@@ -153,6 +153,50 @@ export type ProjectResource = {
   kind?: "document" | "site" | "page";
 };
 
+/**
+ * The one resource a page leads with, in a warm Buff panel straight under
+ * the hero: a newly released output (a manual, a toolkit) the project wants
+ * people to take away. The everyday reading list is `resources`; list the
+ * file there too, so it is still found at the foot of the page.
+ */
+export type ProjectSpotlight = {
+  /** The small label over the title. Defaults to "Featured resource". */
+  eyebrow?: string;
+  title: string;
+  /** The document's subtitle, set under the title. */
+  subtitle?: string;
+  summary: string;
+  href: string;
+  /** Defaults to `document`: a file the button downloads. */
+  kind?: ProjectResource["kind"];
+  /** Button label. Defaults to "Download PDF" for a document, else "Open". */
+  action?: string;
+  /** The name a downloaded document is saved under. Defaults to the title. */
+  fileName?: string;
+  /** Who made it, as a line under the summary. */
+  credit?: string;
+  /** Short facts beside the button: format and size, pages, licence. */
+  meta?: string[];
+  /**
+   * The document's own cover colour, as a CSS background (a colour or a
+   * gradient), so the panel looks like the file it offers. With one, the
+   * lettering is black and white; omit it for the brand's Buff panel. A
+   * publication's colours, never a way to re-theme a page.
+   */
+  ground?: string;
+  /**
+   * Artwork from the document itself (a transparent PNG cut from its cover),
+   * shown in place of the book glyph and bled off the panel's bottom-left
+   * corner the way it runs off the cover. Decorative: it takes no alt text.
+   */
+  illustration?: string;
+  /**
+   * The document's own lettering (an SVG of its cover type), set large in
+   * place of the book glyph, with no tile. Decorative: the title says it.
+   */
+  mark?: string;
+};
+
 /** One headline number inside a finding. */
 export type FindingStat = {
   value: string;
@@ -197,6 +241,8 @@ export type ProjectDetail = {
    * contour lines. Omit for the contours alone.
    */
   heroImage?: string;
+  /** A resource highlighted under the hero (see `ProjectSpotlight`). */
+  spotlight?: ProjectSpotlight;
   facts: ProjectFact[];
   figures?: ProjectFigure[];
   /** Paragraphs establishing the problem the study addresses. */

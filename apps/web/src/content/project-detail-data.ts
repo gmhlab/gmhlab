@@ -73,6 +73,29 @@ import {
 
 export const RESHAPE_DETAIL: ProjectDetail = {
   slug: "reshape",
+
+  /* The RESHAPE training manual (2023), the supplementary material to the
+     team's paper in Global Mental Health (Cambridge). Authors, contributors,
+     funding and licence are from the manual's front matter; the file is
+     public/resources/ and replaces the old Wix-hosted copy. */
+  spotlight: {
+    eyebrow: "Training manual",
+    title:
+      "REducing Stigma among HealthcAre ProvidErs (RESHAPE) Training Manual",
+    subtitle:
+      "PhotoVoice Training Manual for People with Lived Experience of Mental Health Conditions and Healthcare Workers Serving as Aspirational Figures",
+    summary:
+      "How to prepare people with lived experience of mental health conditions, and health workers who already deliver mental health care well, to help teach primary care workers. It sets out ten PhotoVoice sessions in which service users learn to tell their recovery stories through photographs, the training that readies these \"aspirational figures\" to lead sessions alongside them, and examples from Nepal of bringing both into health worker training, community programs and policy work. For training coordinators, trainers, health officials and service-user advocacy groups.",
+    href: "/resources/reshape-photovoice-training-manual.pdf",
+    fileName: "RESHAPE PhotoVoice Training Manual.pdf",
+    credit:
+      "Dristy Gurung, Sauharda Rai and Brandon Kohrt, with the RESHAPE team in Nepal · 2023",
+    meta: ["PDF · 2.6 MB", "101 pages", "CC BY-NC-SA 4.0"],
+    /* The manual's own yellow, and the camera from its cover (cut from the
+       PDF's vector art at 4x, the yellow keyed out). */
+    ground: "#FCC149",
+    illustration: "/resources/reshape-photovoice-camera.png",
+  },
   name: "RESHAPE",
   expandedName: "Reducing Stigma Among Healthcare Providers",
   tagline:
@@ -383,8 +406,8 @@ export const RESHAPE_DETAIL: ProjectDetail = {
 
   resources: [
     {
-      label: "RESHAPE manual",
-      href: "https://d5c560b7-d51a-4d20-8a3c-68b61b9fc2c7.usrfiles.com/ugd/d5c560_f8618b6f1a064e3f9472f05393df6ef4.pdf",
+      label: "RESHAPE PhotoVoice training manual",
+      href: "/resources/reshape-photovoice-training-manual.pdf",
       kind: "document",
     },
     {
@@ -1290,6 +1313,27 @@ export const RECOUP_NY_DETAIL: ProjectDetail = {
   status: "closed",
   statusLabel: "Completed",
   heroImage: RECOUP_NY_HERO_IMAGE,
+
+  /* The team's remote training manual (v1.1, 2023), released alongside the
+     trial's results. Authors, version, funding and licence are from the
+     manual's own front matter; the file is public/resources/. */
+  spotlight: {
+    eyebrow: "New resource",
+    title: "PM+ Remote Training Manual",
+    summary:
+      "How to train non-clinical staff to deliver Problem Management Plus entirely online, distilled from twelve remote training cohorts. It walks through preparing a remote training, a step-by-step guide to running one, checking that new helpers are ready to see clients, and the problems that came up along the way and how the team solved them. Written as a companion to WHO's PM+ training guide, not a replacement for it.",
+    href: "/resources/pm-plus-remote-training-manual.pdf",
+    fileName: "PM+ Remote Training Manual.pdf",
+    credit:
+      "Manaswi Sangraula, Danielle Bryson, Caroline McEneaney, Kendall Pfeffer, Brandon Kohrt and Adam Brown · The New School and George Washington University · Version 1.1, 2023",
+    meta: ["PDF · 8.5 MB", "128 pages", "CC BY-NC-SA 4.0"],
+    /* The manual's own orange, and its cover's "PM+" (Poppins SemiBold,
+       the outlines taken from the PDF's embedded font) in white. */
+    ground:
+      "linear-gradient(120deg, #F8603B 0%, color-mix(in srgb, #F8603B 72%, white) 100%)",
+    mark: "/resources/pm-plus-lettering.svg",
+  },
+
   lede:
     "RECOUP-NY asked a practical question: can the people who already help New Yorkers with food, housing, money and immigration paperwork also help with emotional distress? At neighborhood nonprofits across the city, staff with no clinical license learned to deliver Problem Management Plus, a brief World Health Organization intervention. Sites were randomly assigned either to offer it or to carry on with their usual services, and 1,206 of their clients took part, about three in four of them women and nine in ten Latino, Black or Asian New Yorkers. The NYC Mayor's Office of Community Mental Health was a partner throughout, and a community advisory group guided the work.",
 
@@ -1599,6 +1643,11 @@ export const RECOUP_NY_DETAIL: ProjectDetail = {
   ],
 
   resources: [
+    {
+      label: "PM+ Remote Training Manual (version 1.1)",
+      href: "/resources/pm-plus-remote-training-manual.pdf",
+      kind: "document",
+    },
     {
       label: "Trial registration (NCT04913766)",
       href: "https://clinicaltrials.gov/study/NCT04913766",

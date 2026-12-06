@@ -1,5 +1,6 @@
 import {
   Badge,
+  Button,
   Card,
   externalLinkProps,
   CardGrid,
@@ -7,6 +8,7 @@ import {
   Flex,
   FlexItem,
   PhotoBackdrop,
+  ResearchGlyph,
   Section,
   Text,
   TextContentHeading,
@@ -17,12 +19,15 @@ import {
   TextSubheading,
   TextTitlePage,
 } from "@gmhlab/ui";
+import { Download, ExternalLink } from "lucide-react";
+import type { CSSProperties } from "react";
 import {
   featuredProjectPublications,
   resolveRelatedProjects,
   type Objective,
   type ProjectDetail,
   type ProjectFinding,
+  type ProjectSpotlight,
   type ResolvedProjectPublication,
   type TimelineEntry,
 } from "./project-detail-types";
@@ -227,6 +232,97 @@ function Hero({ detail, logo }: { detail: ProjectDetail; logo?: string }) {
         </Flex>
       </Section>
     </div>
+  );
+}
+
+/* -- Spotlight ------------------------------------------------------------ */
+
+/**
+ * The resource the page leads with: a warm Buff panel just under the hero,
+ * set close to it so it reads as part of the page's opening rather than one
+ * more section. Its colours are fixed, so it is the same highlight in both
+ * modes; a record's `ground` swaps the Buff for the document's own cover.
+ */
+function Spotlight({ spotlight }: { spotlight: ProjectSpotlight }) {
+  const isDocument = (spotlight.kind ?? "document") === "document";
+  const action = spotlight.action ?? (isDocument ? "Download PDF" : "Open");
+  const Icon = isDocument ? Download : ExternalLink;
+  const linkProps = isDocument
+    ? { download: spotlight.fileName ?? spotlight.title }
+    : externalLinkProps(spotlight.href);
+
+  return (
+    <Section className="pd-spotlight-band" padding="800" paddingBottom="0">
+      <Flex container direction="column" alignSecondary="stretch">
+        <aside
+          className="pd-spotlight lit-enter"
+          data-ground={spotlight.ground ? "document" : undefined}
+          data-illustrated={spotlight.illustration ? "" : undefined}
+          aria-labelledby="pd-spotlight-title"
+          style={
+            {
+              "--lit-i": 2,
+              ...(spotlight.ground
+                ? { "--pd-spotlight-ground": spotlight.ground }
+                : null),
+            } as CSSProperties
+          }
+        >
+          {spotlight.illustration ? (
+            <img
+              className="pd-spotlight-illustration"
+              src={spotlight.illustration}
+              alt=""
+              decoding="async"
+            />
+          ) : spotlight.mark ? (
+            <img
+              className="pd-spotlight-mark"
+              src={spotlight.mark}
+              alt=""
+              decoding="async"
+            />
+          ) : (
+            <div className="pd-spotlight-art" aria-hidden>
+              <ResearchGlyph name="publication" size={64} />
+            </div>
+          )}
+          <div className="pd-spotlight-copy">
+            <span className="pd-spotlight-eyebrow">
+              {spotlight.eyebrow ?? "Featured resource"}
+            </span>
+            <h2 id="pd-spotlight-title" className="pd-spotlight-title">
+              {spotlight.title}
+            </h2>
+            {spotlight.subtitle ? (
+              <p className="pd-spotlight-subtitle">{spotlight.subtitle}</p>
+            ) : null}
+            <p className="pd-spotlight-summary">{spotlight.summary}</p>
+            {spotlight.credit ? (
+              <p className="pd-spotlight-credit">{spotlight.credit}</p>
+            ) : null}
+          </div>
+          <div className="pd-spotlight-action">
+            <Button
+              size="lg"
+              className="pd-spotlight-button"
+              nativeButton={false}
+              render={<a href={spotlight.href} {...linkProps} />}
+            >
+              <Icon data-icon="inline-start" aria-hidden />
+              {action}
+            </Button>
+            {spotlight.meta?.length ? (
+              <ul className="pd-spotlight-meta" aria-label="About the file">
+                {spotlight.meta.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            ) : null}
+          </div>
+        </aside>
+      </Flex>
+    </Section>
   );
 }
 
@@ -918,6 +1014,7 @@ export function ProjectDetailPage({
         detail={detail}
         logo={projects.find((p) => p.slug === detail.slug)?.logo}
       />
+      {detail.spotlight ? <Spotlight spotlight={detail.spotlight} /> : null}
       {detail.rationale?.length ? (
         <Rationale paragraphs={detail.rationale} />
       ) : null}

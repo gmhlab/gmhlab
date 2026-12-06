@@ -589,6 +589,34 @@
     0 40px 80px -40px color-mix(in srgb, var(--gmh-color-fixed-navy) 75%, transparent);
 }
 
+/* The card's shadow reaches ~5rem below it, further than the stage is deep.
+   The band after the stage comes later in the page and is opaque, so it used
+   to paint over the shadow's tail and cut it off in a hard line. Every stage
+   is raised over the band that follows, so the shadow fades out on it in
+   full, and that band's own content is raised back over the shadow (a
+   positioned child of a plain band; inside an isolated brand band the
+   content starts below the wave, past the shadow's reach). The stage is
+   2, not 1: a band that lifts itself to 1 (the projects and publications
+   toolbars do, over their cards) would tie, and win by coming later. */
+.lit-stage {
+  position: relative;
+  z-index: 2;
+}
+.lit-stage + .section > :not(.graphic, .lit-aurora) {
+  position: relative;
+  z-index: 3;
+}
+
+/* A wave carved into the band after a neutral stage carves the stage's
+   ground, not the page's paper. Resolved at the root: inside the band's
+   .navy island the surface roles are navy. */
+:root {
+  --lit-ground-neutral: var(--gmh-color-surface-container-high);
+}
+.lit-stage[data-ground="neutral"] + .section {
+  --graphic-wave-fill: var(--lit-ground-neutral);
+}
+
 /* A lit hero built on a brand Section: the lit gradient replaces the band's
    bloom, and the aurora and the kit graphics replace its contour texture. */
 .lit-hero.section-variant-brand {

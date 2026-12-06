@@ -251,8 +251,15 @@
   top: -1px;
   width: 100%;
 }
+/* The carve is the surface *above* the band, so its default resolves at the
+   root: inside the band's .navy island --gmh-color-surface is GW Blue, and a
+   fallback resolved there carved the band in its own navy. Override
+   --graphic-wave-fill outside the band (or with a root-resolved value). */
+:root {
+  --graphic-wave-fill: var(--gmh-color-surface);
+}
 .graphic-wave-carve {
-  fill: var(--graphic-wave-fill, var(--gmh-color-surface));
+  fill: var(--graphic-wave-fill);
 }
 /* The echo sits on the carved (paper) side, so it takes the paper ink even
    inside the brand band. */

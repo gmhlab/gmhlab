@@ -86,11 +86,6 @@
   width: 4rem;
 }
 
-/* The wave is carved out of the brand band in the hero's neutral surface. */
-.innovations-page {
-  --graphic-wave-fill: var(--gmh-color-surface-container-high);
-}
-
 /* Colour comes from Badge's info/warning/success variants now; this only adds
  * the wireframe's uppercase treatment. */
 .innovation-status {

@@ -139,6 +139,21 @@ the contract in ways that matter for the next one:
   `objectivesNote`, `timelineHeading`, `timelineNote`, `eligibilityNote`,
   `findingsNote`).
 
+**`spotlight`** (2026-12-06) highlights one downloadable resource in a panel
+straight under the hero (RECOUP-NY: the PM+ Remote Training Manual; RESHAPE:
+the PhotoVoice training manual; the PDFs are in `apps/web/public/resources/`).
+List the file in `resources` too. With no `ground` it is the brand's Buff
+panel; **`ground` is the document's own cover colour** (the user's call: the
+panel should look like the file), and the lettering turns black and white.
+It is the one place a literal colour is allowed: it lives in the record,
+never in blocks CSS, and is only ever the publication's own colour.
+`illustration` swaps the book glyph for art cut from the document's cover (a
+transparent PNG, bled off the panel's bottom-left corner): RESHAPE's camera
+was rendered from the PDF's vector cover at 4x with its yellow keyed out.
+`mark` swaps it for the document's own lettering instead (an SVG, no tile):
+RECOUP-NY's white "PM+" is Poppins SemiBold, its outlines taken from the
+font subset embedded in the manual (OFL), so the site loads no extra font.
+
 The EQUIP project page is the research; the platform as a product is the
 innovation page (`EQUIP_DETAIL`). They link to each other — keep content on
 its own side.

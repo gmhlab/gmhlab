@@ -700,7 +700,6 @@
 
 .project-detail-page .pd-finding-stat-value {
   color: var(--gmh-color-tertiary);
-  font-family: var(--gmh-typescale-headline-large-font);
   font-size: var(--gmh-typescale-headline-large-size);
   font-variant-numeric: lining-nums tabular-nums;
   line-height: 1.1;
@@ -1137,5 +1136,281 @@
   .project-detail-page .pd-pub-meta .publication-cover {
     --publication-cover-size: 3rem;
     margin-bottom: 0;
+  }
+}
+
+/* -- Spotlight ------------------------------------------------------------- */
+
+/* The resource the page leads with: a warm Buff panel just under the hero.
+ * Amber T90 into GW Buff with navy ink, all fixed roles (the same in both
+ * modes), so it is the same highlight in light and dark; the button is
+ * pinned to GW Blue for the same reason. Navy on Buff is 9.5:1. The lit grain
+ * and a navy art tile tie it to the hero above. */
+.project-detail-page .pd-spotlight-band {
+  /* The band follows the hero's stage; keep the panel close under it. */
+  padding-top: clamp(1rem, 2.5vw, 2rem);
+}
+
+.project-detail-page .pd-spotlight {
+  align-items: center;
+  background:
+    radial-gradient(
+      40rem 18rem at 0% 0%,
+      color-mix(in srgb, var(--gmh-color-tertiary-fixed) 90%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(
+      120deg,
+      var(--gmh-color-tertiary-fixed) 0%,
+      var(--gmh-color-tertiary-container) 100%
+    );
+  border-radius: var(--gmh-shape-corner-extra-large);
+  box-shadow:
+    0 1px 0 color-mix(in srgb, white 60%, transparent) inset,
+    0 0 0 var(--gmh-stroke-border)
+      color-mix(in srgb, var(--gmh-color-on-tertiary-container) 14%, transparent) inset,
+    0 24px 48px -28px
+      color-mix(in srgb, var(--gmh-color-fixed-navy) 55%, transparent);
+  color: var(--gmh-color-on-tertiary-container);
+  display: grid;
+  gap: var(--gmh-space-600) var(--gmh-space-1200);
+  grid-template-areas: "art copy" "action action";
+  grid-template-columns: auto minmax(0, 1fr);
+  isolation: isolate;
+  overflow: hidden;
+  padding: var(--gmh-space-800);
+  position: relative;
+}
+/* The lit grain, as on the hero above it. */
+.project-detail-page .pd-spotlight::after {
+  background-image: var(--graphic-grain);
+  content: "";
+  inset: 0;
+  mix-blend-mode: multiply;
+  opacity: 0.35;
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+}
+
+.project-detail-page .pd-spotlight-art {
+  align-items: center;
+  align-self: start;
+  background: linear-gradient(
+    150deg,
+    var(--gmh-color-fixed-navy) 0%,
+    var(--gmh-color-fixed-navy-deep) 100%
+  );
+  border-radius: var(--gmh-shape-corner-large);
+  box-shadow: 0 12px 24px -14px
+    color-mix(in srgb, var(--gmh-color-fixed-navy) 70%, transparent);
+  display: flex;
+  grid-area: art;
+  height: 5.5rem;
+  justify-content: center;
+  width: 5.5rem;
+}
+.project-detail-page .pd-spotlight-art .graphic {
+  --graphic-ink: color-mix(in srgb, white 85%, var(--gmh-color-primary-fixed-dim));
+  --graphic-ground: var(--gmh-color-fixed-navy);
+}
+
+.project-detail-page .pd-spotlight-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gmh-space-200);
+  grid-area: copy;
+  min-width: 0;
+}
+.project-detail-page .pd-spotlight-eyebrow {
+  color: var(--gmh-color-on-tertiary-fixed-variant);
+  font: var(--gmh-typescale-label-medium);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.project-detail-page .pd-spotlight-title {
+  color: var(--gmh-color-on-tertiary-container);
+  font: var(--gmh-typescale-headline-medium);
+  letter-spacing: 0;
+  margin: 0;
+  text-wrap: balance;
+}
+.project-detail-page .pd-spotlight-subtitle {
+  font: var(--gmh-typescale-title-medium);
+  margin: 0 0 var(--gmh-space-100);
+  max-width: 44rem;
+  text-wrap: balance;
+}
+.project-detail-page .pd-spotlight-summary {
+  color: color-mix(in srgb, var(--gmh-color-on-tertiary-container) 86%, transparent);
+  font: var(--gmh-typescale-body-large);
+  margin: 0;
+  max-width: 44rem;
+  text-wrap: pretty;
+}
+.project-detail-page .pd-spotlight-credit {
+  color: var(--gmh-color-on-tertiary-fixed-variant);
+  font: var(--gmh-typescale-body-small);
+  margin: var(--gmh-space-100) 0 0;
+  max-width: 44rem;
+}
+
+.project-detail-page .pd-spotlight-action {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gmh-space-400) var(--gmh-space-600);
+  grid-area: action;
+}
+.project-detail-page .pd-spotlight-button {
+  background: var(--gmh-color-fixed-navy);
+  color: white;
+  box-shadow: 0 10px 20px -12px
+    color-mix(in srgb, var(--gmh-color-fixed-navy) 80%, transparent);
+}
+.project-detail-page .pd-spotlight-button:hover {
+  background: color-mix(in srgb, var(--gmh-color-fixed-navy) 88%, white);
+}
+
+.project-detail-page .pd-spotlight-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gmh-space-200);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.project-detail-page .pd-spotlight-meta li {
+  background: color-mix(in srgb, white 45%, transparent);
+  border-radius: var(--gmh-shape-corner-full);
+  box-shadow: 0 0 0 var(--gmh-stroke-border)
+    color-mix(in srgb, var(--gmh-color-on-tertiary-container) 12%, transparent) inset;
+  color: var(--gmh-color-on-tertiary-container);
+  font: var(--gmh-typescale-label-medium);
+  padding: var(--gmh-space-100) var(--gmh-space-300);
+  white-space: nowrap;
+}
+
+/* In the document's own colours (`ground`): its cover behind, black and
+   white lettering on it, as the file itself is printed. Black on the
+   record's warm grounds is 6:1 and up. */
+.project-detail-page .pd-spotlight[data-ground="document"] {
+  background: var(--pd-spotlight-ground);
+  box-shadow:
+    0 0 0 var(--gmh-stroke-border) color-mix(in srgb, black 10%, transparent) inset,
+    0 24px 48px -28px color-mix(in srgb, black 45%, transparent);
+  color: black;
+}
+/* No grain: it would darken the cover colour off the printed file's. */
+.project-detail-page .pd-spotlight[data-ground="document"]::after {
+  content: none;
+}
+.project-detail-page .pd-spotlight[data-ground="document"] :is(
+  .pd-spotlight-title,
+  .pd-spotlight-subtitle,
+  .pd-spotlight-meta li
+) {
+  color: black;
+}
+.project-detail-page .pd-spotlight[data-ground="document"] :is(
+  .pd-spotlight-eyebrow,
+  .pd-spotlight-credit
+) {
+  color: color-mix(in srgb, black 75%, transparent);
+}
+.project-detail-page .pd-spotlight[data-ground="document"] .pd-spotlight-summary {
+  color: color-mix(in srgb, black 88%, transparent);
+}
+.project-detail-page .pd-spotlight[data-ground="document"] .pd-spotlight-art,
+.project-detail-page .pd-spotlight[data-ground="document"] .pd-spotlight-button {
+  background: black;
+  box-shadow: 0 12px 24px -14px color-mix(in srgb, black 60%, transparent);
+  color: white;
+}
+.project-detail-page .pd-spotlight[data-ground="document"] .pd-spotlight-button:hover {
+  background: color-mix(in srgb, black 82%, white);
+}
+.project-detail-page .pd-spotlight[data-ground="document"] .pd-spotlight-art .graphic {
+  --graphic-ink: white;
+  --graphic-ground: black;
+}
+.project-detail-page .pd-spotlight[data-ground="document"] .pd-spotlight-meta li {
+  background: color-mix(in srgb, white 50%, transparent);
+  box-shadow: 0 0 0 var(--gmh-stroke-border) color-mix(in srgb, black 12%, transparent) inset;
+}
+
+/* An illustration from the document's cover, in the art column, bled off
+   the panel's bottom-left corner as it runs off the cover. The panel
+   clips it to its rounded corner; the right edge fades, because the
+   cover's own crop cuts a sleeve there. `--pd-spotlight-pad` is the
+   panel's padding at each width, so the bleed always reaches the edge. */
+.project-detail-page .pd-spotlight {
+  --pd-spotlight-pad: var(--gmh-space-800);
+}
+.project-detail-page .pd-spotlight-illustration {
+  align-self: end;
+  display: block;
+  grid-area: art;
+  height: auto;
+  margin: 0 0 calc(var(--pd-spotlight-pad) * -1)
+    calc(var(--pd-spotlight-pad) * -1);
+  -webkit-mask-image: linear-gradient(to left, transparent, black 9%);
+  mask-image: linear-gradient(to left, transparent, black 9%);
+  width: clamp(11rem, 20vw, 19rem);
+}
+/* The document's lettering in the art column, at the size the tile was
+   and then some: it is the panel's picture. */
+.project-detail-page .pd-spotlight-mark {
+  display: block;
+  grid-area: art;
+  height: auto;
+  width: clamp(6.5rem, 12vw, 10rem);
+}
+
+.project-detail-page .pd-spotlight[data-illustrated] {
+  /* Room above the illustration's flash marks. */
+  padding-top: calc(var(--pd-spotlight-pad) + var(--gmh-space-200));
+}
+
+/* Wide: art, copy, then the button and its facts in a column on the right. */
+@media (min-width: 900px) {
+  .project-detail-page .pd-spotlight {
+    grid-template-areas: "art copy action";
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    padding: var(--gmh-space-1200);
+    --pd-spotlight-pad: var(--gmh-space-1200);
+  }
+  .project-detail-page .pd-spotlight-art {
+    align-self: center;
+    height: 7rem;
+    width: 7rem;
+  }
+  .project-detail-page .pd-spotlight-action {
+    align-items: flex-start;
+    flex-direction: column;
+    max-width: 16rem;
+  }
+}
+@media (max-width: 599.98px) {
+  .project-detail-page .pd-spotlight {
+    grid-template-areas: "art" "copy" "action";
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--gmh-space-600);
+    --pd-spotlight-pad: var(--gmh-space-600);
+  }
+  /* Stacked, the illustration closes the panel rather than heading it. */
+  .project-detail-page .pd-spotlight[data-illustrated] {
+    grid-template-areas: "copy" "action" "art";
+  }
+  .project-detail-page .pd-spotlight-art {
+    height: 4rem;
+    width: 4rem;
+  }
+}
+/* Between the two: the illustration takes the full height of the left
+   column, so it still reaches the panel's foot under the button row. */
+@media (min-width: 600px) and (max-width: 899.98px) {
+  .project-detail-page .pd-spotlight[data-illustrated] {
+    grid-template-areas: "art copy" "art action";
   }
 }
