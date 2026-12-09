@@ -67,6 +67,12 @@
   box-shadow:
     0 1px 0 color-mix(in srgb, white 18%, transparent) inset,
     0 30px 60px -30px color-mix(in srgb, var(--gmh-color-fixed-navy) 70%, transparent);
+  /* WebKit does not clip composited children (the aurora's blur and
+     animated orbits, the grain's blend, the photo's filter) to a rounded
+     overflow box unless that box is a layer itself: they paint square
+     through the corners. Promoting the hero fixes it. Not clip-path or a
+     mask, which would also cut off the card's own drop shadow. */
+  transform: translateZ(0);
 }
 .lit-hero::after {
   content: "";

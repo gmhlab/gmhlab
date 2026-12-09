@@ -1238,6 +1238,8 @@
   overflow: hidden;
   padding: var(--gmh-space-800);
   position: relative;
+  /* As .lit-hero: a layer, so WebKit clips the grain's blend to the corners. */
+  transform: translateZ(0);
 }
 /* The lit grain, as on the hero above it. */
 .project-detail-page .pd-spotlight::after {
