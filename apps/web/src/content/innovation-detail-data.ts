@@ -141,6 +141,105 @@ export const EQUIP_DETAIL: InnovationDetail = {
       slug: "integrating-equip-competency-based-training-into-a-university-curricul",
       note: "Curriculum integration",
     },
+    {
+      slug: "multi-level-mental-health-related-stigma-interventions-in-healthcare-s",
+    },
+    {
+      slug: "an-evaluation-of-non-specialist-training-and-delivery-of-a-brief-cogni",
+    },
+    {
+      slug: "combining-self-regulation-and-poverty-reduction-to-prevent-depression",
+    },
+    {
+      slug: "adapted-early-adolescent-skills-for-emotions-ease-to-decrease-psycholo",
+    },
+    {
+      slug: "predictors-of-caregiver-support-intervention-outcomes-for-refugees-in",
+    },
+    {
+      slug: "a-guide-to-selecting-psychological-interventions-that-can-be-delivered",
+    },
+    {
+      slug: "an-app-based-who-mental-health-guide-for-depression-detection",
+    },
+    {
+      slug: "expanding-the-non-clinical-mental-health-workforce-protocol-for-a-rand",
+    },
+    {
+      slug: "assessment-of-key-interviewing-factors-for-research-assistants-akira-d",
+    },
+    {
+      slug: "why-can-t-we-talk-about-suicide",
+    },
+    {
+      slug: "piloting-competency-assessments-for-an-evidence-based-brief-psychologi",
+    },
+    {
+      slug: "addressing-what-matters-most-to-reduce-mental-health-stigma-in-primary",
+    },
+    {
+      slug: "the-impact-of-task-sharing-scalable-mental-health-interventions-on-non",
+    },
+    {
+      slug: "practitioners-perspectives-on-preparing-for-and-delivering-remote-psyc",
+    },
+    {
+      slug: "sustainable-partnerships-to-ensure-quality-in-psychological-support-eq",
+    },
+    {
+      slug: "pretraining-skills-as-predictors-of-competence-of-nonspecialists-in-de",
+    },
+    {
+      slug: "perinatal-depression-and-implementation-of-the-thinking-healthy-progra",
+    },
+    {
+      slug: "a-mixed-methods-evaluation-of-a-world-health-organization-competency-b",
+    },
+    {
+      slug: "transforming-mental-healthcare-in-higher-education-through-scalable-me",
+    },
+    {
+      slug: "identifying-core-competencies-for-remote-delivery-of-psychological-int",
+    },
+    {
+      slug: "experiences-and-perceptions-of-telephone-delivery-of-the-common-elemen",
+    },
+    {
+      slug: "competency-based-pre-service-education-for-clinical-psychology-trainin",
+    },
+    {
+      slug: "improving-inter-rater-reliability-of-the-enhancing-assessment-of-commo",
+    },
+    {
+      slug: "20-4-evaluating-competencies-of-nonspecialist-providers-in-child-and-a",
+    },
+    {
+      slug: "the-who-equip-foundational-helping-skills-trainer-s-curriculum",
+    },
+    {
+      slug: "like-a-doctor-like-a-brother-achieving-competence-amongst-lay-health-w",
+    },
+    {
+      slug: "covid-19-mental-health-impact-and-responses-in-low-income-and-middle-i",
+    },
+    {
+      slug: "assessment-of-service-provider-competency-for-child-and-adolescent-psy",
+    },
+    {
+      slug: "common-factors-in-psychological-treatments-delivered-by-non-specialist",
+    },
+    {
+      slug: "ensuring-quality-in-psychological-support-who-equip-developing-a-compe",
+    },
+    {
+      slug: "scaling-up-mental-health-care-and-psychosocial-support-in-low-resource",
+    },
+    {
+      slug: "use-of-role-plays-to-assess-therapist-competency-and-its-association-w",
+    },
+    {
+      slug: "how-competent-are-non-specialists-trained-to-integrate-mental-health-s",
+    },
   ],
 
   relatedNote: "Research initiatives that use or build upon the EQUIP platform",

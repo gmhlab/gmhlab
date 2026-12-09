@@ -400,6 +400,111 @@ export const RESHAPE_DETAIL: ProjectDetail = {
     {
       slug: "feasibility-acceptability-and-pilot-effectiveness-of-a-social-contact",
     },
+    {
+      slug: "remote-delivery-of-problem-management-plus-by-nonclinicians-for-adults",
+    },
+    {
+      slug: "factors-associated-with-common-mental-disorder-symptoms-and-lived-expe",
+    },
+    {
+      slug: "use-of-the-consolidated-framework-for-implementation-research-to-under",
+    },
+    {
+      slug: "multi-level-mental-health-related-stigma-interventions-in-healthcare-s",
+    },
+    {
+      slug: "transcultural-translation-and-adaptation-of-euroqol-s-eq-5d-5l-for-nep",
+    },
+    {
+      slug: "picturing-a-mental-health-journey-experience-of-a-participatory-photov",
+    },
+    {
+      slug: "clarification-of-policy-on-retractions",
+    },
+    {
+      slug: "feasibility-and-applicability-of-implementing-the-framework-for-compre",
+    },
+    {
+      slug: "development-of-a-mental-health-related-structural-stigma-measurement-f",
+    },
+    {
+      slug: "is-there-a-mental-health-diagnostic-crisis-in-primary-care-current-res",
+    },
+    {
+      slug: "addressing-what-matters-most-to-reduce-mental-health-stigma-in-primary",
+    },
+    {
+      slug: "reducing-stigma-and-improving-access-to-care-for-people-with-mental-he",
+    },
+    {
+      slug: "a-case-study-of-the-development-of-a-valid-and-pragmatic-implementatio",
+    },
+    {
+      slug: "competency-based-training-and-supervision-development-of-the-who-unice",
+    },
+    {
+      slug: "anti-stigma-interventions-in-low-income-and-middle-income-countries-a",
+    },
+    {
+      slug: "cultural-adaptation-of-indigo-mental-health-stigma-reduction-intervent",
+    },
+    {
+      slug: "adapting-and-piloting-a-social-contact-based-intervention-to-reduce-me",
+    },
+    {
+      slug: "practitioners-perspectives-on-preparing-for-and-delivering-remote-psyc",
+    },
+    {
+      slug: "mental-health-related-stigma-service-provision-and-utilization-in-nort",
+    },
+    {
+      slug: "toward-a-multi-level-strategy-to-reduce-stigma-in-global-mental-health",
+    },
+    {
+      slug: "a-mixed-methods-evaluation-of-a-world-health-organization-competency-b",
+    },
+    {
+      slug: "the-photovoice-method-for-collaborating-with-people-with-lived-experie",
+    },
+    {
+      slug: "mental-health-related-structural-stigma-and-discrimination-in-health-a",
+    },
+    {
+      slug: "identifying-core-competencies-for-remote-delivery-of-psychological-int",
+    },
+    {
+      slug: "empowerment-training-to-support-service-user-involvement-in-mental-hea",
+    },
+    {
+      slug: "treatment-preferences-for-pharmacological-versus-psychological-interve",
+    },
+    {
+      slug: "stigma-against-mental-health-disorders-in-nepal-conceptualised-with-a",
+    },
+    {
+      slug: "evidence-based-approaches-for-promoting-gender-equity-in-global-mental",
+    },
+    {
+      slug: "effectiveness-of-group-problem-management-plus-a-brief-psychological-i",
+    },
+    {
+      slug: "covid-19-mental-health-impact-and-responses-in-low-income-and-middle-i",
+    },
+    {
+      slug: "reassessing-the-mental-health-treatment-gap-what-happens-if-we-include",
+    },
+    {
+      slug: "scaling-up-mental-health-care-and-psychosocial-support-in-low-resource",
+    },
+    {
+      slug: "gender-and-child-behavior-problems-in-rural-nepal-differential-expecta",
+    },
+    {
+      slug: "a-service-user-co-facilitated-intervention-to-reduce-mental-illness-st",
+    },
+    {
+      slug: "treatment-gap-and-barriers-for-mental-health-care-a-cross-sectional-co",
+    },
   ],
 
   partners: ["TPO Nepal"],
@@ -796,6 +901,21 @@ export const UNICEF_MMAP_DETAIL: ProjectDetail = {
     {
       slug: "if-i-tell-you-my-problems-how-will-you-perceive-me-a-qualitative-study",
       note: "Kenya adolescents' perspectives",
+    },
+    {
+      slug: "combining-self-regulation-and-poverty-reduction-to-prevent-depression",
+    },
+    {
+      slug: "rethinking-resting-heart-rate-variability-no-evidence-of-association-w",
+    },
+    {
+      slug: "relationship-between-poverty-and-symptoms-of-depression-and-anxiety-am",
+    },
+    {
+      slug: "assessment-and-management-of-suicidality-in-a-mental-health-survey-amo",
+    },
+    {
+      slug: "exploring-the-role-of-resilience-in-selective-prevention-intervention",
     },
   ],
   /* Every work here is co-authored by Liliana Carvajal-Vélez (UNICEF) and
@@ -1239,6 +1359,72 @@ export const EQUIP_PROJECT_DETAIL: ProjectDetail = {
       slug: "therapist-competence-in-global-mental-health-development-of-the-enhanc",
       note: "ENACT",
     },
+    {
+      slug: "multi-level-mental-health-related-stigma-interventions-in-healthcare-s",
+    },
+    {
+      slug: "an-evaluation-of-non-specialist-training-and-delivery-of-a-brief-cogni",
+    },
+    {
+      slug: "combining-self-regulation-and-poverty-reduction-to-prevent-depression",
+    },
+    {
+      slug: "adapted-early-adolescent-skills-for-emotions-ease-to-decrease-psycholo",
+    },
+    {
+      slug: "predictors-of-caregiver-support-intervention-outcomes-for-refugees-in",
+    },
+    {
+      slug: "a-guide-to-selecting-psychological-interventions-that-can-be-delivered",
+    },
+    {
+      slug: "an-app-based-who-mental-health-guide-for-depression-detection",
+    },
+    {
+      slug: "expanding-the-non-clinical-mental-health-workforce-protocol-for-a-rand",
+    },
+    {
+      slug: "assessment-of-key-interviewing-factors-for-research-assistants-akira-d",
+    },
+    {
+      slug: "why-can-t-we-talk-about-suicide",
+    },
+    {
+      slug: "addressing-what-matters-most-to-reduce-mental-health-stigma-in-primary",
+    },
+    {
+      slug: "the-impact-of-task-sharing-scalable-mental-health-interventions-on-non",
+    },
+    {
+      slug: "practitioners-perspectives-on-preparing-for-and-delivering-remote-psyc",
+    },
+    {
+      slug: "perinatal-depression-and-implementation-of-the-thinking-healthy-progra",
+    },
+    {
+      slug: "transforming-mental-healthcare-in-higher-education-through-scalable-me",
+    },
+    {
+      slug: "experiences-and-perceptions-of-telephone-delivery-of-the-common-elemen",
+    },
+    {
+      slug: "improving-inter-rater-reliability-of-the-enhancing-assessment-of-commo",
+    },
+    {
+      slug: "20-4-evaluating-competencies-of-nonspecialist-providers-in-child-and-a",
+    },
+    {
+      slug: "like-a-doctor-like-a-brother-achieving-competence-amongst-lay-health-w",
+    },
+    {
+      slug: "covid-19-mental-health-impact-and-responses-in-low-income-and-middle-i",
+    },
+    {
+      slug: "scaling-up-mental-health-care-and-psychosocial-support-in-low-resource",
+    },
+    {
+      slug: "how-competent-are-non-specialists-trained-to-integrate-mental-health-s",
+    },
   ],
   publicationsNote:
     "The development paper, the pilot and evaluation studies, and the reviews the tools were built from.",
@@ -1629,9 +1815,22 @@ export const RECOUP_NY_DETAIL: ProjectDetail = {
       slug: "remote-delivered-psychosocial-support-to-improve-the-wellbeing-and-fun",
       note: "Pilot study",
     },
+    {
+      slug: "remote-delivery-of-problem-management-plus-by-nonclinicians-for-adults",
+      note: "Pilot feasibility study",
+    },
+    {
+      slug: "assessment-of-key-interviewing-factors-for-research-assistants-akira-d",
+    },
+    {
+      slug: "the-impact-of-task-sharing-scalable-mental-health-interventions-on-non",
+    },
+    {
+      slug: "transforming-mental-healthcare-in-higher-education-through-scalable-me",
+    },
   ],
   publicationsNote:
-    "The trial protocol, and the pilot that established remote PM+ training and delivery in New York City.",
+    "The trial protocol, and the pilot that established remote PM+ training and delivery in New York City: its first report and the full feasibility study.",
 
   /* The registry's collaborators, and the city office the trial was run
      with. */
@@ -3245,6 +3444,24 @@ export const HOPE_DETAIL: ProjectDetail = {
       slug: "developing-community-based-programme-theories-to-address-unmet-needs-o",
       note: "Realist review protocol",
     },
+    {
+      slug: "picturing-a-mental-health-journey-experience-of-a-participatory-photov",
+    },
+    {
+      slug: "clarification-of-policy-on-retractions",
+    },
+    {
+      slug: "is-there-a-mental-health-diagnostic-crisis-in-primary-care-current-res",
+    },
+    {
+      slug: "reducing-stigma-and-improving-access-to-care-for-people-with-mental-he",
+    },
+    {
+      slug: "establishing-partnerships-with-people-with-lived-experience-of-mental",
+    },
+    {
+      slug: "understanding-mental-health-stigma-and-discrimination-in-ethiopia-a-qu",
+    },
   ],
   publicationsNote:
     "Selected publications. The review brings together programmes elsewhere in low- and middle-income countries; the overview and protocol describe methods and plans. None of them tests HOPE's own packages.",
@@ -3692,6 +3909,63 @@ export const IDEA_DETAIL: ProjectDetail = {
       slug: "assessing-mood-with-the-identifying-depression-early-in-adolescence-ch",
       note: "IDEA-TECH: IDEABot",
     },
+    {
+      slug: "combining-self-regulation-and-poverty-reduction-to-prevent-depression",
+    },
+    {
+      slug: "exploring-gpt-based-models-for-depression-detection-in-adolescents-usi",
+    },
+    {
+      slug: "what-retrospective-and-dynamic-assessments-tell-us-about-youth-depress",
+    },
+    {
+      slug: "longitudinal-transcriptomic-profiles-associated-with-onset-and-remissi",
+    },
+    {
+      slug: "modeling-variability-in-tdcs-induced-electric-fields-in-depression-age",
+    },
+    {
+      slug: "first-person-pronouns-as-linguistic-markers-of-depression-among-brazil",
+    },
+    {
+      slug: "self-reported-social-media-use-by-adolescents-in-brazil-a-school-based",
+    },
+    {
+      slug: "inflammation-and-immune-system-pathways-as-biological-signatures-of-ad",
+    },
+    {
+      slug: "strengthening-self-regulation-and-reducing-poverty-to-prevent-adolesce",
+    },
+    {
+      slug: "a-magnetic-resonance-imaging-based-morphometric-and-structural-covaria",
+    },
+    {
+      slug: "sleep-disturbances-circadian-activity-and-nocturnal-light-exposure-cha",
+    },
+    {
+      slug: "the-experience-of-receiving-a-diagnosis-of-depression-in-adolescence-a",
+    },
+    {
+      slug: "adolescent-depression-beyond-dsm-definition-a-network-analysis",
+    },
+    {
+      slug: "p-0688-investigating-the-biological-mechanisms-underlying-the-risk-of",
+    },
+    {
+      slug: "investigating-the-biological-mechanisms-underlying-the-risk-of-develop",
+    },
+    {
+      slug: "mind-the-brain-gap-the-worldwide-distribution-of-neuroimaging-research",
+    },
+    {
+      slug: "social-isolation-as-a-core-feature-of-adolescent-depression-a-qualitat",
+    },
+    {
+      slug: "protocol-for-a-systematic-review-of-the-development-of-depression-amon",
+    },
+    {
+      slug: "ethical-considerations-for-conducting-cross-cultural-biological-psychi",
+    },
   ],
   publicationsNote:
     "Selected publications: the score and its validations, the cohort, the qualitative and consensus studies, and the linked studies.",
@@ -4011,6 +4285,9 @@ export const SCAPE_U_DETAIL: ProjectDetail = {
     {
       slug: "strengthening-care-in-collaboration-with-people-with-lived-experience",
       note: "Pilot trial protocol",
+    },
+    {
+      slug: "the-photovoice-method-for-collaborating-with-people-with-lived-experie",
     },
   ],
 

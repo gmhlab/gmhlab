@@ -63,6 +63,29 @@ six names with the true total in `authorCount`, and the array is sorted **date
 descending** — the page relies on that order. `citations`/`openAccess` are
 point-in-time and never re-fetched at runtime.
 
+**A new work never reaches a project on its own.** A project page, and the
+featured-publications picker in its dashboard room, draw only on that
+project's `publications` list in `project-detail-data.ts` (or
+`innovation-detail-data.ts`). After a pull, check each new work against the
+portfolio and add it to the right detail record. The RECOUP-NY pilot paper
+was missed this way on 2026-12-09.
+
+**Link generously (the user's rule, 2026-12-09):** the slightest mention of a
+project in a publication makes it selectable for that project. That means
+its name, expanded name or grant number anywhere in the title, abstract,
+body, acknowledgements or funding statement, including papers that only
+used the project's tool or platform (EQUIP, MMAPP). New links go at the
+end of the list, so the record's lead works, which fill the default
+featured places, stay put; the rest sit behind the page's disclosure. The
+first sweep (2026-12-09) added 124 links from OpenAlex abstracts, Crossref
+funder records and PMC full text (reference lists excluded). **Don't trust
+OpenAlex's `awards` field:** it credits grants to unrelated works (RESHAPE’s R01MH120649 on an air-pollution study
+and an essay on healing). Use the publisher's Crossref
+`funder` data or the paper's own text. Grant numbers: RESHAPE R01MH120649
+(plus the K01MH104310 "RESHAPE-mh"), RECOUP-NY R01MH127767, StandStrong
+R21MH126877, HOPE NIHR134325, IDEA MQBF/1 and R21MH124072 (BRAIN-IDEA),
+SCAPE-U Wellcome 223791.
+
 ## Project and innovation detail prose: write it, never lift it
 
 The detail records (`project-detail-data.ts`, `innovation-detail-data.ts`) are
