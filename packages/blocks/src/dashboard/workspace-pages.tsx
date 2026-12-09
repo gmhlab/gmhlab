@@ -16,7 +16,6 @@ import {
   ExternalLink,
   FileText,
   FolderOpen,
-  Globe,
   FlaskConical,
   ImagePlus,
   Lock,
@@ -162,7 +161,7 @@ export function ProjectRooms({
                 <div className="min-w-0 flex-1">
                   <h2 className="font-serif text-2xl">{room.name}</h2>
                   <p className="mt-1 text-on-surface-variant">{room.summary}</p>
-                  <RoomLinks room={room} />
+                  {canPostToRoom(account, room.slug) && <RoomFolder room={room} />}
                 </div>
                 {room.contact && (
                   <div className="self-center rounded-2xl bg-surface-container p-4 text-sm">
@@ -257,8 +256,13 @@ export function ProjectRooms({
 const linkPill =
   "inline-flex h-9 items-center gap-2 rounded-full border border-outline-variant px-4 text-sm font-semibold transition hover:bg-surface-container";
 
-/** The room's shared folder and its page on the public site. */
-function RoomLinks({ room }: { room: ProjectRoom }) {
+/**
+ * The room's shared folder. Admins only (`canPostToRoom`): the folder holds
+ * working files, so other members never see the link. The public project page
+ * has no link here; the Project summary resource and the featured-work picker
+ * cover it.
+ */
+function RoomFolder({ room }: { room: ProjectRoom }) {
   return (
     <div className="mt-4 flex flex-wrap gap-2">
       {room.folder ? (
@@ -271,13 +275,6 @@ function RoomLinks({ room }: { room: ProjectRoom }) {
         <span className={cn(linkPill, "cursor-default border-dashed text-on-surface-variant hover:bg-transparent")}>
           <FolderOpen className="size-4" aria-hidden /> Folder not linked yet
         </span>
-      )}
-      {room.siteHref && (
-        <a href={room.siteHref} target="_blank" rel="noreferrer" className={cn(linkPill, "text-primary")}>
-          <Globe className="size-4" aria-hidden /> Project page
-          <ExternalLink className="size-3.5 opacity-70" aria-hidden />
-          <span className="sr-only">(opens in a new tab)</span>
-        </a>
       )}
     </div>
   );

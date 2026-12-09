@@ -241,9 +241,9 @@ export type ProjectRoom = {
   art: ModuleArt;
   resources: RoomResource[];
   contact?: { name: string; role: string; email?: string };
-  /** The project's shared folder (Google Drive, Docs, …). Omit until one is linked. */
+  /** The project's shared folder (Google Drive, Docs, …), shown to the room's admins only. Omit until one is linked. */
   folder?: { href: string; label?: string };
-  /** The project's page on the public site. */
+  /** The project's page on the public site (the featured-work picker links it). */
   siteHref?: string;
 };
 
