@@ -69,15 +69,25 @@ export function signatureHtml(
   const role = `${d.title ? `<div style="font-weight:600">${esc(d.title)}</div>` : ""}${d.unit ? `<div>${esc(d.unit)}</div>` : ""}`;
   const orgLines = `<div style="margin-top:8px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700">${esc(lines[0] ?? "")}</div>
 ${lines.slice(1).map((l) => `<div style="font-size:12px;color:${muted}">${esc(l)}</div>`).join("")}`;
-  const img = (src: string, alt: string, h: number, ratio: number) => {
+  // Phones (and the preview's own reset) cap images at `max-width:100%`; with
+  // a pixel height pinned, a capped logo squashes. The small mark refuses to
+  // shrink (`max-width:none`, a `min-width`, a fixed-width cell); the wide
+  // crest may shrink, but its height follows (`height:auto`). Outlook reads
+  // the width/height attributes, not this CSS.
+  const img = (src: string, alt: string, h: number, ratio: number, fluid = false) => {
     const w = Math.round(h * ratio);
-    return `<img src="${esc(src)}" alt="${esc(alt)}" width="${w}" height="${h}" style="display:block;border:0;outline:none;text-decoration:none;width:${w}px;height:${h}px">`;
+    const size = fluid
+      ? `width:${w}px;max-width:100%;height:auto`
+      : `width:${w}px;min-width:${w}px;max-width:none;height:${h}px`;
+    return `<img src="${esc(src)}" alt="${esc(alt)}" width="${w}" height="${h}" style="display:block;border:0;outline:none;text-decoration:none;${size}">`;
   };
+  /** A cell that holds a fixed logo at its full width, plus `pad` of gutter. */
+  const logoCell = (h: number, pad: number) => `width="${Math.round(h * MARK_RATIO) + pad}" valign="middle"`;
   const orgName = [lines[0], lines[lines.length - 1]].filter(Boolean).join(", ");
 
   if (layout === "mark" && images) {
     return `<table ${table}><tr>
-<td valign="middle" style="padding:0 16px 0 0">${img(images.mark, orgName, 64, MARK_RATIO)}</td>
+<td ${logoCell(64, 16)} style="padding:0 16px 0 0">${img(images.mark, orgName, 64, MARK_RATIO)}</td>
 <td valign="middle" style="border-left:1px solid ${colors.gold};padding:2px 0 2px 16px">
 ${name(18)}
 ${role}
@@ -96,7 +106,7 @@ ${name(19)}
 ${role}
 ${contactRow(6)}
 </td></tr>
-<tr><td style="border-top:1px solid ${colors.gold};padding:12px 0 0">${img(images.crest, orgName, 58, CREST_RATIO)}</td></tr>
+<tr><td style="border-top:1px solid ${colors.gold};padding:12px 0 0">${img(images.crest, orgName, 58, CREST_RATIO, true)}</td></tr>
 ${between.length ? `<tr><td style="padding:6px 0 0;font-size:11px;letter-spacing:0.4px;color:${muted}">${between.map(esc).join(" &middot; ")}</td></tr>` : ""}
 </table>`;
   }
@@ -106,7 +116,7 @@ ${between.length ? `<tr><td style="padding:6px 0 0;font-size:11px;letter-spacing
     const rows = [22, 16, ...(contact ? [18] : [])];
     const h = rows.reduce((a, b) => a + b, 0);
     return `<table ${table}><tr>
-<td valign="middle" style="padding:0 12px 0 0">${img(images.mark, orgName, h, MARK_RATIO)}</td>
+<td ${logoCell(h, 12)} style="padding:0 12px 0 0">${img(images.mark, orgName, h, MARK_RATIO)}</td>
 <td valign="middle">
 <div style="line-height:22px"><span style="font-family:${serif};font-size:16px;color:${colors.navy}">${esc(d.name || "Your name")}</span>${d.title ? `<span style="color:${colors.gold}"> &nbsp;|&nbsp; </span><span style="font-weight:600">${esc(d.title)}</span>` : ""}</div>
 <div style="font-size:11px;line-height:16px;letter-spacing:0.4px;color:${muted}">${esc(orgName)}</div>
@@ -121,7 +131,7 @@ ${contact ? `<div style="margin-top:2px;font-size:12px;line-height:16px">${conta
     return `<table ${table}>
 <tr><td style="border-left:3px solid ${colors.gold};padding:2px 0 2px 14px">
 <table ${table}><tr>
-<td valign="middle" style="padding:0 10px 0 0">${img(images.mark, orgName, h, MARK_RATIO)}</td>
+<td ${logoCell(h, 10)} style="padding:0 10px 0 0">${img(images.mark, orgName, h, MARK_RATIO)}</td>
 <td valign="middle">
 <div style="font-family:${serif};font-size:18px;line-height:24px;color:${colors.navy}">${esc(d.name || "Your name")}${d.pronouns ? ` <span style="font-family:${sans};font-size:12px;line-height:12px;color:${muted}">(${esc(d.pronouns)})</span>` : ""}</div>
 ${d.title ? `<div style="font-weight:600;line-height:19px">${esc(d.title)}</div>` : ""}
@@ -290,9 +300,9 @@ export function EmailSignatureBuilder({
               </div>
             }
           />
-          <div className={cn("rounded-[28px] p-8 shadow-level2 ring-1 ring-outline-variant transition-colors", dark ? "bg-neutral-900" : "bg-white")}>
+          <div className={cn("overflow-x-auto rounded-[28px] p-4 shadow-level2 sm:p-8 ring-1 ring-outline-variant transition-colors", dark ? "bg-neutral-900" : "bg-white")}>
             {/* Mail clients invert dark-mode signatures; this shows roughly what readers see. */}
-            <div className={cn(dark && "rounded-xl bg-white/95 p-3")} dangerouslySetInnerHTML={{ __html: preview(layout) }} />
+            <div className={cn("w-max min-w-full", dark && "rounded-xl bg-white/95 p-3")} dangerouslySetInnerHTML={{ __html: preview(layout) }} />
           </div>
           <div className="flex flex-wrap gap-3">
             <Button size="lg" className="lit-shine" onClick={copyRich} disabled={!html}>
