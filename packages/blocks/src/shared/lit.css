@@ -613,6 +613,27 @@
   z-index: 3;
 }
 
+/* Where the band after a neutral stage is not neutral itself (the project,
+   innovation and news detail pages go straight onto paper), the ground
+   would stop a few pixels under the card in a hard line, cutting the
+   shadow off with it. It fades out instead, over the band's background and
+   under the card and its shadow (-1 inside the stage's own stacking
+   context; the band's content is raised over it above). Not after a navy
+   band, where a grey haze would show. */
+.lit-stage[data-ground="neutral"]::after {
+  background: linear-gradient(var(--lit-ground-neutral), transparent);
+  content: "";
+  height: 6rem;
+  inset-inline: 0;
+  pointer-events: none;
+  position: absolute;
+  top: 100%;
+  z-index: -1;
+}
+.lit-stage[data-ground="neutral"]:has(+ .section-variant-brand)::after {
+  content: none;
+}
+
 /* A wave carved into the band after a neutral stage carves the stage's
    ground, not the page's paper. Resolved at the root: inside the band's
    .navy island the surface roles are navy. */

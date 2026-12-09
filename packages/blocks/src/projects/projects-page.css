@@ -4,7 +4,7 @@
  * nothing can leak into other consumers of @gmhlab/blocks/styles.css. Only the
  * things the design system has no component for live here: the hero stat row,
  * the toolbar and facet chrome, the card status rail and metadata list, the
- * EQUIP spotlight, and the partner word marks.
+ * EQUIP spotlight (the page's one Potomac band), and the partner word marks.
  *
  * A note on text colour, because it is easy to get wrong here. Two different
  * surfaces are in play and they do NOT take the same muted token:
@@ -87,57 +87,81 @@
 }
 
 /* ----------------------------------------------------------------- spotlight
- * The featured platform card, sitting on the brand band under the hero. The
- * *section* is the solid brand surface; the card is repainted below as the
- * gold accent wash. Only the eyebrow sits directly on the section. */
-/* gold-300, never a default text colour: this label sits directly on the
- * brand section (navy in both themes), where gold-300 is 7.4:1 and a
- * hardcoded default colour would paint it dark-on-navy. */
+ * The featured platform, on its own band between the toolbar and the grid.
+ *
+ * The grid below is a navy lit band, so this one is painted in GW's support
+ * blue, Potomac — the only place on the site it leads — to set the platform
+ * apart from the portfolio built on it. Potomac takes white text only (4.6:1)
+ * and never sits *on* GW Blue, so: the band runs from Potomac at its lightest
+ * to a Navy Yard deepening, nothing on it is Buff (2.6:1 on Potomac), and the
+ * one line of text set directly on it (the eyebrow) is white over the band's
+ * darker top-left. The band is the same in both modes, like every navy band.
+ *
+ * The section stays `variant="brand"` so its content is a `.navy` island (white
+ * on-surface text, the reversed mark) — only the paint changes. 0,3,0 to beat
+ * `.lit-band.section-variant-brand` regardless of stylesheet order. */
+.projects-page .projects-spotlight-section.section-variant-brand {
+  background:
+    radial-gradient(
+      60rem 28rem at 92% 110%,
+      color-mix(in srgb, var(--gmh-ref-gw-potomac-50) 45%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(
+      155deg,
+      color-mix(in srgb, var(--gmh-ref-gw-potomac), var(--gmh-ref-gw-navy-yard) 38%) 0%,
+      var(--gmh-ref-gw-potomac) 58%,
+      color-mix(in srgb, var(--gmh-ref-gw-potomac), var(--gmh-ref-gw-navy-yard) 12%) 100%
+    );
+}
+
+/* The river: a braid of currents across the band, replacing the brand band's
+ * contour texture (which is drawn in this same ::before). Masked, so the ink
+ * is a token; non-scaling strokes keep the lines a hairline at any width.
+ * Kept low on the band, under the card, clear of the eyebrow. */
+.projects-page .projects-spotlight-section.section-variant-brand::before {
+  background: color-mix(in srgb, var(--gmh-ref-gw-potomac-20) 34%, transparent);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 400' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='white' stroke-width='1.25' vector-effect='non-scaling-stroke'%3E%3Cpath vector-effect='non-scaling-stroke' d='M0 250C180 190 340 320 560 262S920 170 1200 236'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M0 272C190 214 350 340 570 284S930 196 1200 258'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M0 294C200 238 360 360 580 306S940 222 1200 280'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M0 316C210 262 370 380 590 328S950 248 1200 302'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M0 338C220 286 380 400 600 350S960 274 1200 324'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M0 360C230 310 390 420 610 372S970 300 1200 346'/%3E%3C/g%3E%3C/svg%3E")
+    bottom center / 100% min(100%, 26rem) no-repeat;
+}
+
+/* White, not the island's Buff `tertiary`: Buff is 2.6:1 on Potomac. Small
+ * bold caps over the band's Navy-Yard-deepened corner, ≥ 5.5:1. */
 .projects-spotlight-eyebrow {
-  color: var(--gmh-color-tertiary);
+  color: var(--gmh-color-on-surface);
   font-weight: 600;
   letter-spacing: 0.0625rem;
   text-transform: uppercase;
 }
 
-/* Card has no accent variant, so the surface is painted here: the gold wash
- * of the secondary brand colour, which is what singles the platform out on
- * the navy band (the pale-blue brand-secondary it used before was the
- * loudest thing on the page and only 4.70:1 in dark mode).
- *   light — bg gold-100 (wash)   + text brand-800 (navy)      9.8:1
- *   dark  — bg gold-950 (umber)  + text brand-100 (pale blue) ~12:1
- * Card's own `.card-variant-default` rule is 0,1,0, so the `.projects-page`
- * prefix is required to win regardless of stylesheet order. Colour is set
- * alongside background deliberately: `background` does not inherit but `color`
- * does, so repainting one without the other leaves the card inheriting the
- * brand section's on-brand text. Headings follow that colour rather than the
- * global navy, which would vanish on the dark-mode umber. */
-.projects-page .projects-spotlight {
+/* The panel: paper (ui's Card already sets `.paper` on it, so its roles are
+ * the page's own), carried off the band by a Potomac rail along the top and a
+ * deep current-coloured shadow. Potomac here is a fill and a rule, never text.
+ * Card's own `.card-variant-default` rule is 0,1,0, and `.lit-cards .card`
+ * sets the shadow at 0,2,0 — hence the 0,3,0 selector. Headings follow the
+ * card's text colour rather than the global navy, which reads pale-blue-on-
+ * dark correctly after dark. */
+.projects-page .projects-spotlight-section .projects-spotlight {
   --text-heading-color: currentColor;
-  background: color-mix(in srgb, var(--gmh-color-tertiary-container) 24%, var(--gmh-color-surface));
+  background: var(--gmh-color-surface);
   box-shadow:
-    inset 0 3px 0 var(--gmh-color-gold-rule),
-    inset 0 0 0 var(--gmh-stroke-border)
-      color-mix(in srgb, var(--gmh-color-tertiary-container) 60%, var(--gmh-color-surface));
+    inset 0 6px 0 var(--gmh-ref-gw-potomac),
+    0 0 0 1px color-mix(in srgb, var(--gmh-ref-gw-potomac-20) 40%, transparent),
+    0 40px 70px -34px color-mix(in srgb, var(--gmh-ref-gw-navy-yard) 85%, transparent);
   color: var(--gmh-color-primary);
 }
 
-/* Separates the dependents from the lead column. A vertical rule on desktop,
- * horizontal once `Flex type="third"` has stacked the two FlexItems. */
+/* The dependents sit in a Potomac pool inside the panel — the river the
+ * three projects draw from. A tint of the page surface, so the card's own
+ * text roles hold in both modes (navy on the light wash, pale blue on the
+ * dark one). Stacks under the lead column until `Flex type="third"` sets
+ * them side by side. */
 .projects-spotlight-aside {
-  border-top: var(--gmh-stroke-border) solid
-    color-mix(in srgb, var(--gmh-color-tertiary-container) 60%, var(--gmh-color-surface));
-  padding-top: var(--gmh-space-600);
-}
-
-@media (min-width: 600px) {
-  .projects-spotlight-aside {
-    border-inline-start: var(--gmh-stroke-border) solid
-      color-mix(in srgb, var(--gmh-color-tertiary-container) 60%, var(--gmh-color-surface));
-    border-top: none;
-    padding-inline-start: var(--gmh-space-800);
-    padding-top: 0;
-  }
+  background: color-mix(in srgb, var(--gmh-ref-gw-potomac) 9%, var(--gmh-color-surface));
+  border-radius: var(--gmh-shape-corner-large, 16px);
+  box-shadow: inset 3px 0 0 var(--gmh-ref-gw-potomac-80);
+  height: 100%;
+  padding: var(--gmh-space-600);
 }
 
 .projects-spotlight-list {

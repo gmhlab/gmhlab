@@ -7,8 +7,8 @@ The GW Center's records in `src/content/` feed the page blocks (see `packages/bl
 ## `publications-data.ts` is generated data with hand-maintained conventions
 
 It lives in **`apps/web/src/content/`** (it is the Center's bibliography, not
-library code — see `packages/blocks/CLAUDE.md`). It is ~5,990 lines and **392
-records** (as of 2026-12-02), merging the Center's
+library code — see `packages/blocks/CLAUDE.md`). It is ~5,990 lines and **395
+records** (as of 2026-12-09), merging the Center's
 own listing with the *full* OpenAlex records of Brandon A. Kohrt, Sauharda
 Rai and Dristy Gurung. Google Scholar has no API and blocks scraping, so OpenAlex is the
 substitute — don't reach for Scholar. There is **no generator script in the

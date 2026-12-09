@@ -244,7 +244,9 @@ function ProjectCard({ project, href }: { project: Project; href: string }) {
 }
 
 /**
- * Brand band — the first content section under the hero, skipping the toolbar.
+ * The Potomac band — the first content section under the hero, skipping the
+ * toolbar. Still a brand Section (so its content is a `.navy` island); the CSS
+ * repaints it Potomac so the platform stands apart from the navy grid below.
  * Note it only appears in the unfiltered view: once the reader filters, the
  * grid follows the toolbar directly and no brand band shows.
  */
@@ -271,10 +273,9 @@ function Spotlight({
         {/* Deliberately not `interactionProps`: the aside lists the dependent
             projects as real links, and a card-wide overlay anchor would
             swallow every one of them. */}
-        {/* `default` here is only a base — `.projects-spotlight` repaints it as
-            a brand-secondary tint so it reads as a raised panel *of the brand
-            family* rather than a plain white card on navy. Card has no
-            brand-secondary variant, hence the CSS override. */}
+        {/* `default` is the paper panel; `.projects-spotlight` adds the
+            Potomac rail and the deep shadow that lift it off the Potomac band
+            (the section's paint is in projects-page.css). */}
         <Card className="projects-spotlight" variant="default" padding="800">
           <Flex type="third" gap="1200" wrap alignSecondary="stretch">
             <FlexItem size="major">
@@ -542,14 +543,13 @@ export function ProjectsPage({
         />
       )}
 
-      {/* Brand band, continuing the spotlight's surface above it — with the
-          spotlight shown the two sections read as one field, which is why the
-          top padding tightens to 600 in that case. The cards stay
+      {/* Navy brand band. Under the Potomac spotlight it is a section of its
+          own, so it keeps a full top padding either way. The cards stay
           `variant="stroke"` and reset their own colour. */}
       <Section
         className="lit-band lit-cards"
         variant="brand"
-        paddingTop={showSpotlight ? "600" : "1600"}
+        paddingTop={showSpotlight ? "1200" : "1600"}
         paddingBottom="1600"
       >
         {gridProjects.length > 0 ? (

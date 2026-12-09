@@ -319,7 +319,9 @@ Don't add a `color-mix` of a literal here; pick the nearest token.
 - **The stage**: public heroes and CTAs sit on `.lit-stage` — the card inset
   from the viewport edges. `data-ground` is the surface it floats on
   (`neutral` continues into a toolbar band below; `paper`/unset lets the
-  canvas through). A lit hero built on `Section variant="brand"` drops the
+  canvas through). A neutral ground fades out over the next 6rem (the
+  stage's `::after`) so detail pages, which go straight onto paper, show no
+  hard edge cutting the card's shadow; skipped before a navy band. A lit hero built on `Section variant="brand"` drops the
   band's `::before` contour texture and takes the lit gradient.
 - **Glass stat tiles**: `.lit-stats` > `.lit-stat` (a `<dl>`; `dt` label,
   `dd` value — `order` puts the value first). `PageHeroStats` renders them.

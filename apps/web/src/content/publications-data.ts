@@ -47,7 +47,15 @@
  * (values captured that day; `center: false`, theme assigned by hand in the
  * matcher's precedence order); where
  * OpenAlex gives a 1 January placeholder date, Crossref's online date is used,
- * as for the rest of the corpus. The older works have had a decade to
+ * as for the rest of the corpus. On 2026-12-09 a fresh unwindowed pull of all
+ * three authors found 3 works not yet present (values captured that day): the
+ * RECOUP-NY remote PM+ pilot in Psychological Services (2026-11-19), and two
+ * older Kohrt works the earlier pulls had missed, the Lancet–WPA
+ * Commission on depression (2022) and the group facilitation competency tool paper in the
+ * Journal on Education in Emergencies (2021; Crossref gives only the year, so
+ * the date is the issue's 2021-12-13 deposit). One no-DOI, no-venue chapter
+ * ("Introduction: Anthropological Perspectives on Global Mental Health") was
+ * left out until its book can be confirmed. The older works have had a decade to
  * accrue citations, so `sort by most cited` leads with 2015-2019 papers — that
  * is the real citation order, not a bug.
  *
@@ -88,6 +96,21 @@ export const PUBLICATION_THEMES: PublicationTheme[] = [
 ];
 
 const RECORDS: Publication[] = [
+  {
+    slug: "remote-delivery-of-problem-management-plus-by-nonclinicians-for-adults",
+    title: "Remote delivery of problem management plus by nonclinicians for adults with psychological distress in New York City: A pilot feasibility study",
+    authors: ["Kendall A. Pfeffer", "Samantha Anduze", "Manaswi Sangraula", "Emily Schutzenhofer", "Brendan W Barth", "Wanda Lundy"],
+    authorCount: 9,
+    journal: "Psychological Services",
+    date: "2026-11-19",
+    year: 2026,
+    doi: "https://doi.org/10.1037/ser0001081",
+    citations: 0,
+    openAccess: true,
+    kind: "Article",
+    center: false,
+    theme: "Care delivery & systems",
+  },
   {
     slug: "adolescents-experiences-of-participating-in-a-school-based-preventive",
     title: "Adolescents\u2019 experiences of participating in a school-based preventive mental health intervention in Nepal: a nested qualitative study",
@@ -2699,6 +2722,21 @@ const RECORDS: Publication[] = [
     theme: "Care delivery & systems",
   },
   {
+    slug: "time-for-united-action-on-depression-a-lancet-world-psychiatric-associ",
+    title: "Time for united action on depression: a Lancet\u2013World Psychiatric Association Commission",
+    authors: ["Helen Herrman", "Vikram Patel", "Christian Kieling", "Michael Berk", "Claudia Buchweitz", "Pim J. Cuijpers"],
+    authorCount: 25,
+    journal: "The Lancet",
+    date: "2022-02-15",
+    year: 2022,
+    doi: "https://doi.org/10.1016/s0140-6736(21)02141-3",
+    citations: 1280,
+    openAccess: true,
+    kind: "Article",
+    center: false,
+    theme: "Care delivery & systems",
+  },
+  {
     slug: "treatment-preferences-for-pharmacological-versus-psychological-interve",
     title: "Treatment Preferences for Pharmacological versus Psychological Interventions among Primary Care Providers in Nepal: Mixed Methods Analysis of a Pilot Cluster Randomized Controlled Trial",
     authors: ["Anvita Bhardwaj", "Dristy Gurung", "Sauharda Rai", "Bonnie N. Kaiser", "Cori L. Cafaro", "Kathleen J. Sikkema"],
@@ -2847,6 +2885,21 @@ const RECORDS: Publication[] = [
     kind: "Chapter",
     center: false,
     theme: "Adolescent & child",
+  },
+  {
+    slug: "developing-the-group-facilitation-assessment-of-competencies-tool-for",
+    title: "Developing the Group Facilitation Assessment of Competencies Tool for Group-Based Mental Health and Psychosocial Support Interventions in Humanitarian and Low-Resource Settings",
+    authors: ["Gloria A. Pedersen", "Manaswi Sangraula", "Pragya Shrestha", "Pooja Lakshmin", "Alison Schafer", "Renasha Ghimire"],
+    authorCount: 9,
+    journal: "Journal on Education in Emergencies",
+    date: "2021-12-13",
+    year: 2021,
+    doi: "https://doi.org/10.33682/u4t0-acde",
+    citations: 24,
+    openAccess: true,
+    kind: "Article",
+    center: false,
+    theme: "Training & competency",
   },
   {
     slug: "cortisol-and-development-of-depression-in-adolescence-and-young-adulth",
@@ -6013,4 +6066,4 @@ const oldestYear = PUBLICATIONS[PUBLICATIONS.length - 1]?.year;
  * app rather than defaulted in the block, because it is a claim about this
  * dataset specifically.
  */
-export const PUBLICATIONS_NOTE = `Covers ${oldestYear}–${newestYear}: the Center’s own listing merged with the full OpenAlex records for Brandon A. Kohrt, Sauharda Rai and Dristy Gurung. Citation counts are for these ${PUBLICATIONS.length} works and were captured between August and November 2026.`;
+export const PUBLICATIONS_NOTE = `Covers ${oldestYear}–${newestYear}: the Center’s own listing merged with the full OpenAlex records for Brandon A. Kohrt, Sauharda Rai and Dristy Gurung. Citation counts are for these ${PUBLICATIONS.length} works and were captured between August and December 2026.`;
