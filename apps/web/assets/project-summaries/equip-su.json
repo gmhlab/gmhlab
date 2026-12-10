@@ -1,0 +1,67 @@
+{
+  "slug": "equip-su",
+  "version": 1,
+  "updated": "2026-12-02T18:09:45.266Z",
+  "sections": [
+    {
+      "label": "Name of Project",
+      "html": "<p>Ensuring Quality in Psychological and Mental Health Services – Service User Quality Assessment (EQUIP-SU). A project to develop a service user-rated measure of mental health care quality, informed by the WHO–UNICEF EQUIP platform.</p>"
+    },
+    {
+      "label": "Funder",
+      "html": "<p>US National Institute of Mental Health (NIMH), National Institutes of Health: R34MH137346, continued under RF1MH137346.</p>"
+    },
+    {
+      "label": "Lead Organization",
+      "html": "<p>George Washington University. Principal investigator: Brandon A. Kohrt, MD, PhD.</p>"
+    },
+    {
+      "label": "Location(s)",
+      "html": "<p>Liberia and Nepal. Liberia hosted formative activities and tool piloting; TPO Nepal contributed to formative work in Nepal.</p>"
+    },
+    {
+      "label": "Project Summary",
+      "html": "<p>The EQUIP platform, developed by WHO and UNICEF with GW as academic partner, gives trainers and supervisors tools to rate whether helpers have the skills to deliver psychological care safely. EQUIP-SU adds the perspective of people receiving care. Service users and their caregivers, working with health managers and policymakers, are co-creating a tool that people using primary care mental health services can complete themselves. Rather than asking how satisfied someone is on a rating scale, it asks about things they observed: how the provider communicated, whether there was a private space to talk, whether medicines were available, whether they were referred for psychological support, and whether they were given information to take away. The aim is to turn those ratings into feedback that managers and policymakers can act on. Specifically, EQUIP-SU set out to:</p><p>a.) Co-create the quality assessment tool with service users and caregivers (those who use care) and health managers and policymakers (those who provide it)</p><p>b.) Format the tool to match the EQUIP platform so it can eventually be offered free alongside EQUIP's other resources</p><p>c.) Pilot the tool with service users</p><p>d.) Build the capacity and groundwork for a larger multi-site evaluation of quality improvement using the tool</p>"
+    },
+    {
+      "label": "Name/ Description of Approach",
+      "html": "<p><strong>Co-created assessment tool, followed by a pilot with service users in Liberia.</strong></p><p><em>Co-creation:</em> service users and their caregivers work with health system managers and policymakers to choose and word the tool's items. TPO Nepal describes people with lived experience as co-designers and co-leads of the research, not only participants.</p><p><em>The tool:</em> observation-based items on provider behaviour, treatment and education resources, and the facility, written in the EQUIP platform's format.</p><p><em>Piloting:</em> service users in Liberia took part in the tool pilot.</p>"
+    },
+    {
+      "label": "Inclusion/Exclusion Criteria",
+      "html": "<p>Not yet public. Per the award, three groups take part: people using primary care mental health services, their caregivers, and the managers and policymakers who run those services. Add the criteria from the protocol or ethics documents once they can be published.</p>"
+    },
+    {
+      "label": "Timeline of Procedures",
+      "html": "<ul><li>September 2024: R34 award begins</li><li>2024–2025: co-creation of the tool</li><li>2025: award continues as RF1MH137346</li><li>Liberia pilot: 93 service users enrolled by the December 2026 recruitment report</li></ul>"
+    },
+    {
+      "label": "Objectives/ Measure(s)",
+      "html": "<table class=\"ps-sub\"><tr><td><p><strong>Objective 1</strong></p></td><td><p><em>Co-create the EQUIP-SU tool</em></p><p>Relevant Measures: an agreed item set and domains, developed with service users, caregivers, managers and policymakers</p></td></tr><tr><td><p><strong>Objective 2</strong></p></td><td><p><em>Pilot the tool</em></p><p>Relevant Measures: whether service users in Liberia and Nepal can complete the tool, and whether they find it acceptable</p></td></tr><tr><td><p><strong>Objective 3</strong></p></td><td><p><em>Prepare for a larger evaluation</em></p><p>Relevant Measures: capacity building and formative work for a multi-site study of quality improvement</p></td></tr></table><p><em>The award does not rank objectives as primary and secondary; confirm with the team.</em></p>"
+    },
+    {
+      "label": "Participation in Liberia",
+      "html": "<p>More than 100 enrollments were recorded across formative activities and piloting in Liberia, including 93 service users enrolled in the tool pilot.</p>"
+    },
+    {
+      "label": "Published Results",
+      "html": "<p>None published yet.</p>"
+    },
+    {
+      "label": "Partners",
+      "html": "<p>George Washington University; The Carter Center (Liberia); Transcultural Psychosocial Organization (TPO) Nepal.</p>"
+    },
+    {
+      "label": "Status",
+      "html": "<p>Active.</p>"
+    },
+    {
+      "label": "Contact",
+      "html": "<p>To confirm with the team.</p>"
+    },
+    {
+      "label": "Publications / Sources",
+      "html": "<ul><li><a href=\"https://reporter.nih.gov/project-details/10954356\">NIH RePORTER</a>: R34MH137346 and RF1MH137346, &quot;Ensuring Quality in Psychological and Mental Health Services – Service User Quality Assessment EQUIP-SU&quot; (abstract and public health relevance statement)</li><li>TPO Nepal project page: https://www.tponepal.org/ensuring-quality-in-psychological-support-service-user-quality-assessment-equipsu/</li><li>Background, the EQUIP platform: Kohrt BA, Schafer A, Willhoite A, et al. Ensuring Quality in Psychological Support (WHO EQUIP): developing a competent global workforce. <em>World Psychiatry</em> 2020. https://doi.org/10.1002/wps.20704</li></ul>"
+    }
+  ]
+}

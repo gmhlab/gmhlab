@@ -1,0 +1,67 @@
+{
+  "slug": "scape-u",
+  "version": 1,
+  "updated": "2026-12-02T18:10:01.551Z",
+  "sections": [
+    {
+      "label": "Name of Project",
+      "html": "<p>Strengthening Care in Collaboration with People with Lived Experience of Psychosis in Uganda (SCAPE-U). Registered as <a href=\"https://clinicaltrials.gov/study/NCT05863572\">NCT05863572</a> (first posted May 18, 2023).</p>"
+    },
+    {
+      "label": "Funder",
+      "html": "<p>Wellcome, grant 223791/Z/21/Z (grantholder Byamah Brian Mutamba), per the <a href=\"https://doi.org/10.1186/s40814-025-01684-8\">published protocol</a>. The funder had no role in data collection, analysis or the decision to publish.</p>"
+    },
+    {
+      "label": "Lead Organization",
+      "html": "<p>YouBelong Uganda led implementation, with Byamah Brian Mutamba, MD, PhD, as principal investigator and Wellcome grant holder. The George Washington University was the registered trial sponsor. Dr. Mutamba and Brandon A. Kohrt, MD, PhD (GW), designed the study.</p>"
+    },
+    {
+      "label": "Location(s)",
+      "html": "<p>Kampala and Wakiso districts, central Uganda: urban and peri-urban public primary care facilities, the communities they serve, and service users' homes. Study language: Luganda.</p>"
+    },
+    {
+      "label": "Project Summary",
+      "html": "<p>SCAPE-U partnered with people with lived experience of psychosis to strengthen care in clinics, communities and homes in Kampala and Wakiso, Uganda. Trained peer facilitators used PhotoVoice to share recovery stories, co-led training for primary care workers and community health workers, and offered structured home visits to service users and families. The pilot compared this approach with standard specialist-led training to see whether the model and trial procedures could be used in a larger study. Specifically, SCAPE-U set out to:</p><p>a.) Assess whether involving people with lived experience of psychosis in health worker training and home visits is feasible and acceptable to everyone involved</p><p>b.) Measure recruitment and retention of facilitators, service users, family members, primary care workers and community health workers</p><p>c.) Test whether the planned measures, data collection and trial procedures work, and whether the study is ethical and safe</p><p>d.) Describe change in outcomes for individuals, families and the health system, and estimate what the SCAPE-U strategy costs</p>"
+    },
+    {
+      "label": "Name/ Description of Approach",
+      "html": "<p><strong>Pilot cluster randomized controlled feasibility trial. Six clusters were randomized, three per arm. The protocol planned 36 public health facilities; YouBelong Uganda reports 32 primary health facilities in the implemented pilot.</strong></p><p><em>Both arms:</em> primary care workers receive a 5-day training in recognising, diagnosing and managing psychosis with the WHO mhGAP Intervention Guide (version 2.0), delivered by psychiatrists or psychiatric clinical officers and coordinated by YouBelong Uganda with Butabika National Referral Hospital and the Ministry of Health. Community health workers are trained to detect and refer.</p><p><em>Usual implementation (control):</em> the trainings above, led by mental health specialists alone.</p><p><em>SCAPE-U (intervention):</em> the same trainings, co-facilitated by people with lived experience of psychosis, who share recovery stories built with PhotoVoice; the same facilitators then make five home visits to each service user and family. Facilitators are graduates of the YouBelongHOME recovery programme. They are paid travel costs but no salary, and are supervised by the YouBelong team, both on technique and for emotional, social or economic strain.</p><p><em>Masking: consult the protocol for planned procedures; omit implementation-specific masking claims from the public page.</em></p>"
+    },
+    {
+      "label": "Inclusion/Exclusion Criteria",
+      "html": "<p><em>SCAPE-U facilitators:</em></p><ul><li>18 or older, with a primary psychotic disorder confirmed by a psychiatrist or psychiatric clinical officer</li><li>Completed the YouBelongHOME programme, fluent in Luganda, functioning well day to day as judged by the YouBelong team, and with a supportive family member</li><li>Excluded if unable to give informed consent</li></ul><p><em>Primary care workers and community health workers:</em> working at, or linked to, a participating facility in Kampala or Wakiso, and selected by the facility in-charge.</p><p><em>Service users:</em></p><ul><li>Diagnosed with psychosis at a participating facility after the trial's mhGAP training (schizophrenia spectrum and other psychotic disorders, including psychosis secondary to a medical condition or substance use; bipolar and related disorders)</li><li>Eligible for outpatient care; consent from the person, or from a responsible surrogate when the person cannot consent</li><li>Excluded: needing inpatient care, too unwell for the facility to treat, or no consent obtainable</li></ul><p><em>Family members:</em> a family member or caregiver of an enrolled service user who consents.</p>"
+    },
+    {
+      "label": "Timeline of Procedures",
+      "html": "<ul><li>Ethics approval: Makerere University School of Public Health IRB (SPH-2022-232) and the Uganda National Council for Science and Technology</li><li>Registered: May 18, 2023 (NCT05863572)</li><li>Facilitator training (PhotoVoice and training preparation), then mhGAP trainings in both arms</li><li>Service user assessments: at enrolment, 4 months and 8 months</li><li>Home visits (intervention arm): five sessions per service user and family</li><li>Study start: January 16, 2024; primary completion and study completion: January 13, 2026 (registry, actual dates)</li></ul>"
+    },
+    {
+      "label": "Objectives/ Measure(s)",
+      "html": "<table class=\"ps-sub\"><tr><td><p><strong>Objective 1: PRIMARY</strong></p></td><td><p><em>Feasibility and acceptability of collaborating with people with lived experience of psychosis</em></p><p>Relevant Measures: qualitative interviews with facilitators, health workers, service users and families; session delivery records</p></td></tr><tr><td><p><strong>Objective 2: PRIMARY</strong></p></td><td><p><em>Recruitment, retention and contamination</em></p><p>Relevant Measures: pre-set targets: half of facilitators still taking part when PhotoVoice training ends; 60% of each health worker group still in post at 8 months; 50% of service users and families completing all five home visits; under 20% movement across arms during follow-up</p></td></tr><tr><td><p><strong>Objective 3: PRIMARY</strong></p></td><td><p><em>Ethics and safety of trial procedures</em></p><p>Relevant Measures: adverse events; acceptability of data collection and trial procedures</p></td></tr><tr><td><p><strong>Objective 4: SECONDARY</strong></p></td><td><p><em>Change in service user and system outcomes (to estimate effect sizes)</em></p><p>Relevant Measures: Positive and Negative Syndrome Scale (PANSS); WHO Quality of Life-BREF; EQ-5D-5L; Discrimination and Stigma Scale, brief version; a service user collaboration checklist</p></td></tr><tr><td><p><strong>Objective 5: SECONDARY</strong></p></td><td><p><em>Cost of the SCAPE-U strategy</em></p><p>Relevant Measures: implementation costs; EQ-5D-5L for health economic analysis</p></td></tr></table><p><em>The protocol names feasibility, acceptability and safety as the primary outcomes. The registry lists PANSS as its primary outcome measure; see the notes below.</em></p>"
+    },
+    {
+      "label": "Recruitment and follow-up",
+      "html": "<ul><li>The pilot screened 197 potential service users and enrolled 60 adults with psychosis (30 per arm). Of those enrolled, 51 completed the four-month follow-up and 49 completed the eight-month follow-up.</li><li>These figures are for service users only; they do not combine service users with caregivers, facilitators or health workers.</li></ul>"
+    },
+    {
+      "label": "Public reporting",
+      "html": "<p>The study protocol was published in 2025. Report only participant recruitment and follow-up counts on this page.</p>"
+    },
+    {
+      "label": "Partners",
+      "html": "<p>YouBelong Uganda; The George Washington University; Butabika National Referral Mental Hospital; Uganda Ministry of Health; Makerere University; Liverpool School of Tropical Medicine; University of Nottingham.</p><p><em>Partner list: YouBelong Uganda’s SCAPE-U project page.</em></p>"
+    },
+    {
+      "label": "Status",
+      "html": "<p>Completed. ClinicalTrials.gov lists January 13, 2026 as the study completion date. YouBelong Uganda held a stakeholder dissemination meeting in May 2026.</p>"
+    },
+    {
+      "label": "Contact",
+      "html": "<p>GW project contact listed on the center’s current project page: <a href=\"https://www.gwglobalmentalhealth.com/staff/sauharda-rai/profile\">Sauharda Rai, PhD</a> (sauharda@gwu.edu).</p>"
+    },
+    {
+      "label": "Publications / Sources",
+      "html": "<ul><li>Strengthening care in collaboration with people with lived experience of psychosis in Uganda (SCAPE-U): a protocol for a pilot cluster randomized controlled feasibility trial. <em>Pilot and Feasibility Studies</em> 2025. <a href=\"https://doi.org/10.1186/s40814-025-01684-8\">https://doi.org/10.1186/s40814-025-01684-8</a></li><li>Trial registration: <a href=\"https://clinicaltrials.gov/study/NCT05863572\">NCT05863572</a>. Partner project page: <a href=\"https://youbelongcommunity.org/programs/scape-u/\">YouBelong Uganda SCAPE-U</a>. Dissemination: <a href=\"https://youbelongcommunity.org/news/scape-u-dissemination-meeting-highlights-community-led-lived-experience-approaches-to-mental-health-care-in-uganda/\">YouBelong Uganda’s May 2026 stakeholder meeting</a>.</li></ul>"
+    }
+  ]
+}

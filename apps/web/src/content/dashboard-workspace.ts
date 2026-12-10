@@ -1,5 +1,6 @@
-import type { HandbookSection, ModuleArt, ProjectRoom } from "@gmhlab/blocks";
+import type { HandbookSection, ModuleArt, ProjectRoom, RoomResource } from "@gmhlab/blocks";
 import { PROJECT_DETAIL_SLUGS } from "./project-detail-data";
+import PROJECT_SUMMARIES from "./project-summaries.json";
 import { PROJECTS } from "./projects-data";
 
 /**
@@ -8,25 +9,32 @@ import { PROJECTS } from "./projects-data";
  *
  * Provenance:
  * - **Rooms are derived from `PROJECTS`** (name, tagline, logo) — one room per
- *   project, so a new project gets a room for free. The resource list is the
- *   same **placeholder outline** for every room: no file is uploaded yet, so
- *   no resource has an `href` and the UI says "File not uploaded yet". No
+ *   project, so a new project gets a room for free. Every room lists the same
+ *   resources; one with nothing behind it says "File not uploaded yet". No
  *   contacts are listed until each project names one.
- * - **Links**: `siteHref` is the project's public detail page, set only for
- *   projects that have one (`PROJECT_DETAIL_SLUGS`), so no room links a 404.
- *   `folder` is the project's folder in the Center's shared drive ("Project
- *   folders", https://drive.google.com/drive/folders/1KE1lb6GqOJnfZn-suUeBWwNpGx71dRZ9),
- *   and `summary` the "Project Summary" document inside it (2026-11-20). IDEA,
- *   EQUIP-SU, HOPE and SCAPE-U have no folder yet; their rooms say "Folder
- *   not linked yet". Opening a link needs access to the shared drive.
- *   Summaries open as a read-only preview; who may edit is still the
- *   drive's sharing, not this link.
- *   `protocol` is a "Study Protocol" document in the folder. RESHAPE's
+ * - **Members never reach the shared drive** (the user's rule, 2026-12-10):
+ *   only a room's admins (`canPostToRoom`) see Drive links, so no one else
+ *   can change a source doc by accident. `href` is what every member gets;
+ *   `driveHref` and the room's `folder` are admin-only.
+ * - **The project summary is a versioned PDF.** `project-summaries.json` names
+ *   each project's "Project Summary" doc in the Center's shared drive
+ *   ("Project folders", https://drive.google.com/drive/folders/1KE1lb6GqOJnfZn-suUeBWwNpGx71dRZ9),
+ *   and `scripts/project-summaries.mjs` turns the doc's summary table (never
+ *   the notes under it) into `public/resources/project-summaries/<slug>-summary-v<N>.pdf`
+ *   and records the version there. The version goes up only when the table
+ *   changes. Re-run the script after a summary is edited; the room has no live
+ *   link to Drive. Admins get the doc itself, in the editor, as "Source in Drive".
+ * - **Other Drive files**: `folder` is the project's folder in that shared
+ *   drive. `protocol` is a "Study Protocol" document in the folder. RESHAPE's
  *   (2026-12-02) is a **demo**: a marked placeholder built from the Project
  *   Summary, not the approved protocol; replace its ID when the real one is
  *   uploaded. `measures` and `training` are subfolders ("Measures and
  *   Instruments", "Training Materials"; RESHAPE only, 2026-12-02), so those
- *   entries open the folder rather than a single file.
+ *   entries open the folder rather than a single file. These are admin-only
+ *   until a published copy of each exists; members see "Not shared in the
+ *   room yet".
+ * - **Links**: `siteHref` is the project's public detail page, set only for
+ *   projects that have one (`PROJECT_DETAIL_SLUGS`), so no room links a 404.
  * - **The handbook is a placeholder outline** written for the 2026-10-31
  *   dashboard build. It states no actual lab policy; the lab manager must
  *   replace it before staff rely on it. The page says so.
@@ -46,33 +54,52 @@ const ART: ModuleArt[] = [
 const folder = (id: string) => `https://drive.google.com/drive/folders/${id}`;
 /** Read-only preview: no editing toolbar, even for people who can edit the file. */
 const doc = (id: string) => `https://docs.google.com/document/d/${id}/preview`;
+/** The editor: a room's admins keep the source current. */
+const editDoc = (id: string) => `https://docs.google.com/document/d/${id}/edit`;
 
-/** Project slug → its shared-drive folder and the documents inside it. */
+type SummaryRecord = { doc: string; version?: number; updated?: string; file?: string };
+const SUMMARIES: Record<string, SummaryRecord> = PROJECT_SUMMARIES;
+
+/** Project slug → its shared-drive folder and the working files inside it. */
 const ROOM_DRIVE: Record<string, {
   folder: string;
-  summary: string;
   protocol?: string;
   measures?: string;
   training?: string;
 }> = {
-  alive: { folder: folder("1-UHdrKfkWuMxZoOHB0sNToVLfCW7XjbZ"), summary: doc("1Dkk-cMOvOohEyqSnNH_xMhyL_Jk7fWtx1PxlsU9G358") },
-  equip: { folder: folder("1_d8DyCnvNoEkEs7-3zCsvFoxvRdZn0qX"), summary: doc("19qLeAP6AiL_Y0_Swsfk4fTolT79mRD5hQKPifLDmuKw") },
-  "recoup-ny": { folder: folder("147ZXVrpNOl0R3QnsSEffQr1_ui1mtaSL"), summary: doc("1AG79Rp3TA4hTK9R3V6h8zxdFaJX8zTVSkEZ-3kYjNpk") },
-  "unicef-mmapp": { folder: folder("1Ld0i9OGfFVkO6rnYHo0lp1WmpIq9Rlwn"), summary: doc("1mszKp4gDl6KuNq95UPVSp0SJ1nPVx99PosGay25KObI") },
+  alive: { folder: folder("1-UHdrKfkWuMxZoOHB0sNToVLfCW7XjbZ") },
+  equip: { folder: folder("1_d8DyCnvNoEkEs7-3zCsvFoxvRdZn0qX") },
+  "recoup-ny": { folder: folder("147ZXVrpNOl0R3QnsSEffQr1_ui1mtaSL") },
+  "unicef-mmapp": { folder: folder("1Ld0i9OGfFVkO6rnYHo0lp1WmpIq9Rlwn") },
   reshape: {
     folder: folder("1J1CgtiU-jHISY8V60VwvisvQk-D7QAtO"),
-    summary: doc("1WXn0VBFaiDH0r1621TGrIpIg1865LkosrAPn6eKYxJA"),
     protocol: doc("1S2JFqs-J-f89BXSEqYaZOwiCGmd1VavccqYbqEuc5Hc"),
     measures: folder("1wXvGfb-JRof01wRiRIVaNr90I4oFYeEJ"),
     training: folder("1bLMa9EYSXPzEA3_0rJnv7kEO0qofchjz"),
   },
-  restore: { folder: folder("1atmFbjNRBfPjjvfDXnwjIp8A7WuOHDlA"), summary: doc("16KScVdXn8pqMxkaTQf_4fyBalH0mbI3ah02TL6ZwE88") },
-  standstrong: { folder: folder("1oEKuqsuYuYD6gO4lQr-AyEyyjhF36YQZ"), summary: doc("16BmwRlU5kt--0jGw28b4hHAsuuaoExRf8Lwy36drXng") },
-  idea: { folder: folder("1T-jks5uNvaIkTLm77lHgHHk4Q3TyKgNg"), summary: doc("1iXq9BRAFpdHTa1MK2_LDUlIsWEOjYdXQzpHl3HtO7PI") },
-  "equip-su": { folder: folder("1IL4YXbVP67LnFuj_kqgrJzYUzxtBkuLe"), summary: doc("1RbsnwnjaC4uvWks1RGtc9P8EKOU7PHym0yaHIStgIgc") },
-  hope: { folder: folder("1eLCaagWqcLayoIgUhJB4qG5FzqMhkCIs"), summary: doc("1C1YqHrfHkGV2N6_SpzSCTZEs8s8vs0srbxNXzaHg4bU") },
-  "scape-u": { folder: folder("1DXIy7FPGFVA4rgh7ojARbY2LO7mMc4yn"), summary: doc("1WhpQkGGZp7kPJ2OvanLEdWCTQrxDeDCSCfDE9ic6V4Y") },
+  restore: { folder: folder("1atmFbjNRBfPjjvfDXnwjIp8A7WuOHDlA") },
+  standstrong: { folder: folder("1oEKuqsuYuYD6gO4lQr-AyEyyjhF36YQZ") },
+  idea: { folder: folder("1T-jks5uNvaIkTLm77lHgHHk4Q3TyKgNg") },
+  "equip-su": { folder: folder("1IL4YXbVP67LnFuj_kqgrJzYUzxtBkuLe") },
+  hope: { folder: folder("1eLCaagWqcLayoIgUhJB4qG5FzqMhkCIs") },
+  "scape-u": { folder: folder("1DXIy7FPGFVA4rgh7ojARbY2LO7mMc4yn") },
 };
+
+/**
+ * The summary everyone in the room downloads: the versioned PDF built from
+ * the Drive doc by `scripts/project-summaries.mjs`. Admins also get the doc.
+ */
+function summaryResource(name: string, record: SummaryRecord | undefined): RoomResource {
+  const published = record?.file && record.version && record.updated;
+  return {
+    title: "Project summary",
+    kind: "Summary",
+    detail: "The project at a glance: aims, design, measures and timeline.",
+    href: published ? record.file : undefined,
+    download: published ? { version: record.version!, updated: record.updated!, filename: `${name} project summary v${record.version}.pdf` } : undefined,
+    driveHref: record && editDoc(record.doc),
+  };
+}
 
 export const PROJECT_ROOMS: ProjectRoom[] = PROJECTS.map((project, i) => ({
   slug: project.slug,
@@ -83,29 +110,24 @@ export const PROJECT_ROOMS: ProjectRoom[] = PROJECTS.map((project, i) => ({
   folder: ROOM_DRIVE[project.slug] && { href: ROOM_DRIVE[project.slug]!.folder },
   siteHref: PROJECT_DETAIL_SLUGS.includes(project.slug) ? `/projects/${project.slug}` : undefined,
   resources: [
-    {
-      title: "Project summary",
-      kind: "Summary",
-      detail: "The project at a glance: aims, sites, team and timeline.",
-      href: ROOM_DRIVE[project.slug]?.summary,
-    },
+    summaryResource(project.name, SUMMARIES[project.slug]),
     {
       title: "Study protocol",
       kind: "Protocol",
       detail: "The current approved protocol and its amendments.",
-      href: ROOM_DRIVE[project.slug]?.protocol,
+      driveHref: ROOM_DRIVE[project.slug]?.protocol,
     },
     {
       title: "Measures and instruments",
       kind: "Measure",
       detail: "Outcome measures, translations and scoring guides.",
-      href: ROOM_DRIVE[project.slug]?.measures,
+      driveHref: ROOM_DRIVE[project.slug]?.measures,
     },
     {
       title: "Training materials",
       kind: "Training",
       detail: "Facilitator manuals and session slides for partners.",
-      href: ROOM_DRIVE[project.slug]?.training,
+      driveHref: ROOM_DRIVE[project.slug]?.training,
     },
     { title: "Partner onboarding", kind: "Template", detail: "Agreements, data-sharing forms and contact sheet." },
   ],
@@ -169,4 +191,4 @@ export const HANDBOOK_CHECKLIST = [
 export const HANDBOOK_NOTE =
   "Placeholder outline for the workspace prototype — not the lab's actual policy. The lab manager will replace it.";
 export const ROOMS_NOTE =
-  "Rooms are generated from the project portfolio. Folders and summaries open in the Center's shared drive; the other files haven't been uploaded yet, and the message board is stored in this browser only.";
+  "Rooms are generated from the project portfolio. Project summaries are PDFs built from the team's summary docs; the source files stay in the Center's shared drive, where only each room's admins can open them. The message board is stored in this browser only.";

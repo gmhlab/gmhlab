@@ -144,8 +144,10 @@ The member workspace's content (see "The member workspace" in the root
 demo**: storefront prices (no payment is taken), the noticeboard, the EQUIP
 Academy lessons, quizzes and role-play transcript (invented, modelled on the
 public EQUIP platform, shown with `EQUIP_DEMO_NOTE`), and the handbook outline.
-Project rooms are **derived from `PROJECTS`**, so a new project gets a room; their
-resources have no files yet. Never put invented copy under a real person's name.
+Project rooms are **derived from `PROJECTS`**, so a new project gets a room. Their
+summaries are versioned PDFs from `scripts/project-summaries.mjs` (doc IDs and
+versions in `project-summaries.json`; a new project's summary doc goes there);
+other Drive files are admin-only until a published copy exists. Never put invented copy under a real person's name.
 **Every `TEAM` person has an account** (`workspace-demo-accounts.ts`, seeded
 into core's mock store by `configureMockWorkspace` in `data-providers.tsx`)
 owning their public profile (`profileSlug`), so `/team` shows each person's

@@ -229,7 +229,23 @@ export type RoomResource = {
   title: string;
   kind: "Summary" | "Protocol" | "Measure" | "Training" | "Template" | "Report" | "Video";
   detail: string;
+  /** What everyone in the room opens. Omit until the file is shared with the room. */
   href?: string;
+  /** `href` is a file to download (a versioned PDF), not a page to open. */
+  download?: {
+    /** Shown as "Version 2", and in the saved file's name. */
+    version: number;
+    /** ISO date the version was cut. */
+    updated: string;
+    /** The saved file's name; defaults to the resource's title and version. */
+    filename?: string;
+  };
+  /**
+   * The working source (a Google Drive doc or folder). Shown to the room's
+   * admins only (`canPostToRoom`), so members never reach the drive and
+   * cannot change the source by accident.
+   */
+  driveHref?: string;
 };
 
 export type ProjectRoom = {

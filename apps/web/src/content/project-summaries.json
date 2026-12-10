@@ -1,0 +1,79 @@
+{
+  "alive": {
+    "doc": "1Dkk-cMOvOohEyqSnNH_xMhyL_Jk7fWtx1PxlsU9G358",
+    "version": 1,
+    "hash": "26afd6fcb0099b24",
+    "updated": "2026-12-02T16:35:27.088Z",
+    "file": "/resources/project-summaries/alive-summary-v1.pdf"
+  },
+  "equip": {
+    "doc": "19qLeAP6AiL_Y0_Swsfk4fTolT79mRD5hQKPifLDmuKw",
+    "version": 1,
+    "hash": "41e2b878aad6743d",
+    "updated": "2026-11-20T07:13:08.450Z",
+    "file": "/resources/project-summaries/equip-summary-v1.pdf"
+  },
+  "recoup-ny": {
+    "doc": "1AG79Rp3TA4hTK9R3V6h8zxdFaJX8zTVSkEZ-3kYjNpk",
+    "version": 1,
+    "hash": "7345920732f5fa89",
+    "updated": "2026-11-20T07:31:35.524Z",
+    "file": "/resources/project-summaries/recoup-ny-summary-v1.pdf"
+  },
+  "unicef-mmapp": {
+    "doc": "1mszKp4gDl6KuNq95UPVSp0SJ1nPVx99PosGay25KObI",
+    "version": 1,
+    "hash": "01d9f68c07c6e438",
+    "updated": "2026-11-20T07:14:12.297Z",
+    "file": "/resources/project-summaries/unicef-mmapp-summary-v1.pdf"
+  },
+  "reshape": {
+    "doc": "1WXn0VBFaiDH0r1621TGrIpIg1865LkosrAPn6eKYxJA",
+    "version": 1,
+    "hash": "0b68b929ace65629",
+    "updated": "2026-11-20T07:13:33.209Z",
+    "file": "/resources/project-summaries/reshape-summary-v1.pdf"
+  },
+  "restore": {
+    "doc": "16KScVdXn8pqMxkaTQf_4fyBalH0mbI3ah02TL6ZwE88",
+    "version": 1,
+    "hash": "203f17fd2b3f0990",
+    "updated": "2026-12-02T16:38:49.936Z",
+    "file": "/resources/project-summaries/restore-summary-v1.pdf"
+  },
+  "standstrong": {
+    "doc": "16BmwRlU5kt--0jGw28b4hHAsuuaoExRf8Lwy36drXng",
+    "version": 1,
+    "hash": "b0dfc8d9d9f35183",
+    "updated": "2026-12-02T16:37:40.090Z",
+    "file": "/resources/project-summaries/standstrong-summary-v1.pdf"
+  },
+  "idea": {
+    "doc": "1iXq9BRAFpdHTa1MK2_LDUlIsWEOjYdXQzpHl3HtO7PI",
+    "version": 1,
+    "hash": "eac909420d3e61e8",
+    "updated": "2026-12-02T18:10:34.993Z",
+    "file": "/resources/project-summaries/idea-summary-v1.pdf"
+  },
+  "equip-su": {
+    "doc": "1RbsnwnjaC4uvWks1RGtc9P8EKOU7PHym0yaHIStgIgc",
+    "version": 1,
+    "hash": "ae90c0f24dd00807",
+    "updated": "2026-12-02T18:09:45.266Z",
+    "file": "/resources/project-summaries/equip-su-summary-v1.pdf"
+  },
+  "hope": {
+    "doc": "1C1YqHrfHkGV2N6_SpzSCTZEs8s8vs0srbxNXzaHg4bU",
+    "version": 1,
+    "hash": "2bc7d5d710e030ad",
+    "updated": "2026-12-02T18:10:31.297Z",
+    "file": "/resources/project-summaries/hope-summary-v1.pdf"
+  },
+  "scape-u": {
+    "doc": "1WhpQkGGZp7kPJ2OvanLEdWCTQrxDeDCSCfDE9ic6V4Y",
+    "version": 1,
+    "hash": "6d7a976c43da4847",
+    "updated": "2026-12-02T18:10:01.551Z",
+    "file": "/resources/project-summaries/scape-u-summary-v1.pdf"
+  }
+}

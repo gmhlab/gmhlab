@@ -1,0 +1,67 @@
+{
+  "slug": "hope",
+  "version": 1,
+  "updated": "2026-12-02T18:10:31.297Z",
+  "sections": [
+    {
+      "label": "Name of Project",
+      "html": "<p>HOPE: the NIHR Global Health Research Group on Homelessness and Mental Health in Africa. HOPE develops rights-based, community-based support with people experiencing homelessness and severe mental illness in Ethiopia, Ghana and Kenya.</p>"
+    },
+    {
+      "label": "Funder",
+      "html": "<p>UK National Institute for Health and Care Research (NIHR), award NIHR134325, using UK aid from the UK Government. King's College London <a href=\"https://www.kcl.ac.uk/news/new-nihr-global-health-research-group-on-homelessness-and-severe-mental-illness-in-africa-receives-3-million-funding\">announced the award</a> (about £3 million) on November 10, 2022.</p>"
+    },
+    {
+      "label": "Lead Organization",
+      "html": "<p>The consortium was established under the co-leadership of Charlotte Hanlon and Atalay Alem. NIHR lists the University of Edinburgh as the current contracting organization. The GW Center for Global Mental Health Equity is a consortium partner. Brandon Kohrt and Sauharda Rai are listed as GW investigators on the <a href=\"https://www.thehopeproject.net/team-6\">HOPE consortium team</a> and coauthored the programme overview. The GW team also drafted a two-day crisis de-escalation curriculum for local adaptation, with role-play exercises and an observation checklist.</p>"
+    },
+    {
+      "label": "Location(s)",
+      "html": "<p>Four settings chosen to differ from one another:</p><ul><li>Addis Ababa, Ethiopia (capital city; Arada and Addis Ketema sub-cities)</li><li>Tamale, Ghana (regional city)</li><li>Nairobi, Kenya (capital; Kamukunji, Starehe and Embakasi sub-counties)</li><li>Makueni County, Kenya (rural)</li></ul>"
+    },
+    {
+      "label": "Project Summary",
+      "html": "<p>People experiencing homelessness and severe mental illness often face barriers to shelter, food, safety, health care and social support. HOPE works with people with lived experience, families, service providers, community partners and governments to identify what support people want and develop approaches that respect their rights and fit local settings. People with lived experience help shape the research and the outcomes that matter. HOPE set out to:</p><p>a.) Build a partnership of researchers, service providers, policymakers and people with lived experience across Ethiopia, Ghana and Kenya</p><p>b.) Gather global evidence and expert agreement on what to prioritise and how</p><p>c.) In each setting, learn the needs and valued outcomes of people with lived experience, and the openings and obstacles for intervention</p><p>d.) Use that evidence to co-produce, pilot and refine intervention packages, and prepare to evaluate them at scale</p><p>e.) Strengthen research capacity, including among early career and peer researchers</p>"
+    },
+    {
+      "label": "Name/ Description of Approach",
+      "html": "<p><strong>Co-produced complex intervention development, following the MRC/NIHR framework for complex interventions, with participatory action research and realist analysis.</strong></p><p><em>Formative phase:</em> systematic reviews and expert consensus; mapping of each setting; focused ethnography; a cross-sectional survey of people who are homeless; and in-depth interviews and focus groups with stakeholders.</p><p><em>Theory of Change: country teams work with stakeholders to identify priorities and map how changes in services could improve people’s lives. Explore the <a href=\"https://www.thehopeproject.net/theory-of-change\">draft country roadmaps</a> for Ethiopia, Ghana and Kenya.</em></p><p><em>Co-production and piloting:</em> intervention packages are co-produced, then piloted and refined for feasibility and acceptability through participatory action research, with an emphasis on community-based, rights-based care.</p><p><em>Work packages:</em> WP1 coordination; WP2 formative research; WP3 co-production and piloting; WP4 implementation and evaluation; WP5 capacity strengthening; WP6 lived experience, community engagement and research uptake.</p><p><em>Lived experience and community: people with lived experience help shape research methods and priorities. Multisector community advisory groups and local partners help guide each site. The consortium supports peer and early-career researchers through training and opportunities to participate in the research.</em></p>"
+    },
+    {
+      "label": "Inclusion/Exclusion Criteria",
+      "html": "<p>HOPE is a research programme with several study components. The published overview describes the populations and the approach to defining homelessness; use the relevant study protocol for component-specific eligibility.</p><ul><li>Focus population: people experiencing homelessness and severe mental illness. The survey of people experiencing homelessness was designed to estimate how many people were living with severe mental illness and identify unmet needs.</li><li>Stakeholder interviews and workshops: people with lived experience, caregivers, service providers, community members and policymakers in each setting</li></ul><p>The overview’s starting definition of homelessness includes sleeping without shelter or in places not intended for people to live. The project adapts the definition to local settings.</p>"
+    },
+    {
+      "label": "Timeline of Procedures",
+      "html": "<ul><li>Award announced: November 2022</li><li>Capacity strengthening under way from 2023 (for example, participatory action research training in Addis Ababa, March 2023)</li><li>Formative research, including the survey and ethnography, then Theory of Change workshops</li><li>Co-production and piloting of intervention packages</li><li>Programme overview published: April 2025 (<em>Epidemiology and Psychiatric Sciences</em>)</li><li>The original award announcement covered September 2022 to September 2026. The overall completion date has not been confirmed.</li></ul>"
+    },
+    {
+      "label": "Objectives/ Measure(s)",
+      "html": "<table class=\"ps-sub\"><tr><td><p><strong>Objective 1</strong></p></td><td><p><em>Partnership</em></p><p>Relevant Measures: a functioning partnership across the three countries, including lived experience representatives and Community Advisory Groups</p></td></tr><tr><td><p><strong>Objective 2</strong></p></td><td><p><em>Global evidence and consensus</em></p><p>Relevant Measures: systematic reviews; expert consensus on priority actions</p></td></tr><tr><td><p><strong>Objective 3</strong></p></td><td><p><em>Local needs and valued outcomes</em></p><p>Relevant Measures: survey estimates of the prevalence of severe mental illness and of prioritised needs among people who are homeless; ethnography; interviews and focus groups</p></td></tr><tr><td><p><strong>Objective 4</strong></p></td><td><p><em>Co-produced interventions</em></p><p>Relevant Measures: agreed Theory of Change and primary outcomes for each setting; feasibility and acceptability of the piloted packages</p></td></tr><tr><td><p><strong>Objective 5</strong></p></td><td><p><em>Capacity</em></p><p>Relevant Measures: training delivered to researchers, peer researchers and lived experience representatives</p></td></tr></table><p><em>HOPE is a research programme rather than a single trial, so its objectives are not ranked primary and secondary.</em></p>"
+    },
+    {
+      "label": "Sample Size Targets",
+      "html": "<ul><li>Cross-sectional survey targets: 750 people experiencing homelessness each in Ghana and Ethiopia, and 350 in Kenya. These are planned numbers, not final enrolment.</li><li>Ghana site update: <a href=\"https://basicneedsghana.org/project/hope-research-project/\">BasicNeeds-Ghana</a> reports 741 people surveyed in Tamale. A final consortium-wide survey total is not reported here.</li></ul>"
+    },
+    {
+      "label": "Published Results",
+      "html": "<p>HOPE’s published systematic review synthesizes programmes in low- and middle-income countries. The 2025 overview and 2026 realist review protocol describe methods and plans. These publications do not establish the effectiveness of HOPE’s own intervention packages.</p>"
+    },
+    {
+      "label": "Partners",
+      "html": "<p>Selected consortium partners and participating institutions: University of Edinburgh, Addis Ababa University, BasicNeeds-Ghana, University of Ghana, Africa Institute of Mental and Brain Health (Kenya), King’s College London, University of Nottingham, University of Warwick, CBM Global and George Washington University.</p><p><em>Local partners include people with lived experience, community advisory groups, service providers and ministries of health. This is a selected list, not a list of all coauthors’ affiliations.</em></p>"
+    },
+    {
+      "label": "Status",
+      "html": "<p>BasicNeeds-Ghana reports that formative work in Tamale is complete and that local partners developed a plan for outreach, assessment, stabilization and linkage to care. This is a Ghana site update, not a consortium-wide milestone. The consortium reported that piloting had begun in 2026; no consortium-wide outcomes are reported here.</p>"
+    },
+    {
+      "label": "Contact",
+      "html": "<p>For enquiries, use the <a href=\"https://www.thehopeproject.net/contact\">HOPE consortium’s contact page</a>. Charlotte Hanlon is the corresponding author of the programme overview.</p>"
+    },
+    {
+      "label": "Publications / Sources",
+      "html": "<ul><li>Hanlon C, Smartt C, Mutiso VN, Yaro P, Misganaw E, Read U, et al. Improving outcomes for people who are homeless and have severe mental illness in Ethiopia, Ghana and Kenya: overview of the HOPE programme. <em>Epidemiol Psychiatr Sci</em> 2025;34:e26. <a href=\"https://doi.org/10.1017/S2045796025000186\">https://doi.org/10.1017/S2045796025000186</a></li><li>McPhail L, Smartt C, Musyimi C, et al. <a href=\"https://doi.org/10.1016/S2215-0366(25)00206-8\">Programmes for people who are homeless and have severe mental illness in low-income and middle-income countries: a systematic review</a>. The Lancet Psychiatry. 2026;13:62–76.</li><li>Abayneh S, Asher L, Smartt C, et al. <a href=\"https://doi.org/10.3310/nihropenres.14151.2\">Developing community-based programme theories to address unmet needs of people experiencing homelessness and severe mental illness: protocol for a realist review (version 2)</a>. NIHR Open Research. 2026;6:3.</li><li><a href=\"https://www.thehopeproject.net/publications\">Consortium website and publications</a>.</li><li>King's College London news, November 10, 2022: https://www.kcl.ac.uk/news/new-nihr-global-health-research-group-on-homelessness-and-severe-mental-illness-in-africa-receives-3-million-funding</li></ul>"
+    }
+  ]
+}

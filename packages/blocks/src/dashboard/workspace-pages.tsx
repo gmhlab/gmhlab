@@ -7,12 +7,13 @@ import {
   type RoomMessage,
   tierAtLeast,
 } from "@gmhlab/core";
-import { Button, cn } from "@gmhlab/ui";
+import { Button, cn, externalLinkProps, isExternalHref } from "@gmhlab/ui";
 import {
   BookMarked,
   CheckCircle2,
   ChevronDown,
   ClipboardList,
+  Download,
   ExternalLink,
   FileText,
   FolderOpen,
@@ -183,35 +184,11 @@ export function ProjectRooms({
                 onRemove={onRemoveMessage}
               />
               <Stagger className="grid gap-4 md:grid-cols-2">
-                {room.resources.map((res) => {
-                  const Icon = KIND_ICON[res.kind];
-                  const body = (
-                    <Panel className="flex h-full items-start gap-4 p-5 transition hover:-translate-y-0.5">
-                      <div className="grid size-11 shrink-0 place-items-center rounded-2xl bg-primary-container text-on-primary-container">
-                        <Icon className="size-5" aria-hidden />
-                      </div>
-                      <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-semibold">{res.title}</span>
-                          <Chip>{res.kind}</Chip>
-                        </div>
-                        <p className="mt-1 text-sm text-on-surface-variant">{res.detail}</p>
-                        {!res.href && <p className="mt-2 text-xs text-on-surface-variant">File not uploaded yet</p>}
-                      </div>
-                    </Panel>
-                  );
-                  return (
-                    <Item key={res.title}>
-                      {res.href ? (
-                        <a href={res.href} target="_blank" rel="noreferrer" className="block h-full">
-                          {body}
-                        </a>
-                      ) : (
-                        body
-                      )}
-                    </Item>
-                  );
-                })}
+                {room.resources.map((res) => (
+                  <Item key={res.title}>
+                    <ResourceCard resource={res} admin={canPostToRoom(account, room.slug)} />
+                  </Item>
+                ))}
               </Stagger>
               {onSaveFeatured && canPostToRoom(account, room.slug) && (roomPublications[room.slug]?.length ?? 0) > 0 && (
                 <FeaturedPicker
@@ -258,9 +235,10 @@ const linkPill =
 
 /**
  * The room's shared folder. Admins only (`canPostToRoom`): the folder holds
- * working files, so other members never see the link. The public project page
- * has no link here; the Project summary resource and the featured-work picker
- * cover it.
+ * the working source files, so members never see the link and cannot change
+ * a source by accident. They get published copies instead (the project
+ * summary as a versioned PDF). The public project page has no link here; the
+ * featured-work picker covers it.
  */
 function RoomFolder({ room }: { room: ProjectRoom }) {
   return (
@@ -277,6 +255,64 @@ function RoomFolder({ room }: { room: ProjectRoom }) {
         </span>
       )}
     </div>
+  );
+}
+
+/**
+ * One of a room's files. Everyone gets `href` (a versioned PDF downloads, a
+ * page opens); only the room's admins see `driveHref`, the working source in
+ * the shared drive. A file that exists only in the drive reads "Not shared in
+ * the room yet" to everyone else.
+ */
+function ResourceCard({ resource: res, admin }: { resource: RoomResource; admin: boolean }) {
+  const Icon = KIND_ICON[res.kind];
+  const drive = admin ? res.driveHref : undefined;
+  return (
+    <Panel className="flex h-full items-start gap-4 p-5">
+      <div className="grid size-11 shrink-0 place-items-center rounded-2xl bg-primary-container text-on-primary-container">
+        <Icon className="size-5" aria-hidden />
+      </div>
+      <div className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="font-semibold">{res.title}</span>
+          <Chip>{res.kind}</Chip>
+        </div>
+        <p className="mt-1 text-sm text-on-surface-variant">{res.detail}</p>
+        {res.href && res.download && (
+          <p className="mt-2 text-xs text-on-surface-variant">
+            Version {res.download.version} · updated {postedAt(res.download.updated)}
+          </p>
+        )}
+        {!res.href && !drive && (
+          <p className="mt-2 text-xs text-on-surface-variant">{res.driveHref ? "Not shared in the room yet" : "File not uploaded yet"}</p>
+        )}
+        {(res.href || drive) && (
+          <div className="mt-3 flex flex-wrap gap-2">
+            {res.href &&
+              (res.download ? (
+                <a
+                  href={res.href}
+                  download={res.download.filename ?? `${res.title} v${res.download.version}.pdf`}
+                  className={cn(linkPill, "border-transparent bg-primary text-on-primary hover:bg-primary/90")}
+                >
+                  <Download className="size-4" aria-hidden /> Download PDF
+                </a>
+              ) : (
+                <a href={res.href} {...externalLinkProps(res.href)} className={cn(linkPill, "text-primary")}>
+                  <ExternalLink className="size-4" aria-hidden /> Open
+                  {isExternalHref(res.href) && <span className="sr-only">(opens in a new tab)</span>}
+                </a>
+              ))}
+            {drive && (
+              <a href={drive} {...externalLinkProps(drive)} className={cn(linkPill, "text-primary")}>
+                <FolderOpen className="size-4" aria-hidden /> {res.href ? "Source in Drive" : "Open in Drive"}
+                <span className="sr-only">(admins only; opens in a new tab)</span>
+              </a>
+            )}
+          </div>
+        )}
+      </div>
+    </Panel>
   );
 }
 

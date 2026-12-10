@@ -1,0 +1,39 @@
+{
+  "slug": "recoup-ny",
+  "version": 1,
+  "updated": "2026-11-20T07:31:35.524Z",
+  "sections": [
+    {
+      "label": "Name of Project",
+      "html": "<p>Restoring Mental Health after COVID-19 Through Community-Based Psychological Services in New York City (RECOUP-NY)</p>"
+    },
+    {
+      "label": "Funder",
+      "html": "<p>NIMH | R01</p>"
+    },
+    {
+      "label": "Location(s)",
+      "html": "<p>New York City, NY</p>"
+    },
+    {
+      "label": "Project Summary",
+      "html": "<p>In New York City (NYC), the COVID-19 pandemic has leveled a disproportionate impact on the well-being of NIH-designated health disparity populations. Specifically, said populations have encountered socioemotional and/or financial stress at a significantly higher rate than White Americans. For instance, according to a 2020 COVID-19 NYC mental health impact poll, Latinx American and Asian American populations reported a ~15-20% higher rate of reduced work hours, job loss, financial stress, or job-related anxiety relative to White Americans. Given that public health literature convergently indicates a greater risk of depressive symptom development among those with greater exposure to such stressors, it is important to make effective, sustainable mental health care accessible to these populations.</p><p>RECOUP-NY is a hybrid effectiveness-implementation cluster-randomized controlled trial that evaluates the clinical effectiveness and implementation potential of Problem Management Plus (PM+)- a validated psychosocial intervention for mild to moderate distress- as delivered by non-specialist personnel in community-based organization (CBO) settings. Specifically, RECOUP-NY aims to assess:</p><ol><li>Clinical effectiveness of PM+ (as delivered by non-specialist personnel) vs. standard care</li><li>Cost effectiveness of PM+ (as delivered by non-specialist personnel) vs. standard care</li><li>Implementation parameters of PM+ delivery in community-based organization settings</li></ol><p>To do so at power, RECOUP-NY intends to enroll 30 different community-based organization (CBO) sites, 50 clients/site across two different arms, a control or ‘standard care’ arm and an intervention or ‘PM+’ arm.</p><p>At large, RECOUP-NY hypothesizes that PM+ delivered by non-specialist personnel- as mediated by psychosocial behavioral change- will result in significantly reduced symptoms of distress (e.g., problem severity, depression symptoms, anxiety symptoms, PTSD symptoms) as compared to standard care.</p>"
+    },
+    {
+      "label": "Name/ Description of Intervention",
+      "html": "<p><strong>Problem Management Plus (PM+): </strong>Designed by the World Health Organization, Problem Management Plus (PM+) is a 5-week, manualized intervention for mild-to-moderate distress. Based in foundational principles of cognitive behavioral therapy (CBT), it is designed for non-specialists- individuals without a formal mental health background- to deliver it to community-based clients.</p>"
+    },
+    {
+      "label": "Inclusion/Exclusion Criteria",
+      "html": "<p><em>~ Criteria for Non-Specialist Personnel (i.e., ‘PM+ Helper’):</em></p><p>Inclusion:</p><ul><ul><li>Age: 18+</li><li>Documented volunteer engagement, part-time employment, and/or full-time employment with an enrolled community-based organization (CBO)</li></ul></li></ul><p>Exclusion:</p><ul><ul><li>Possession of one of the following degrees or clinical licensures:<ul><li>MD</li><li>PsyD</li><li>LCSW, LMSW</li><li>MSW</li></ul></li><li>Per self-report, emergency room admission or hospitalization for an alcohol-or drug-related concern within the past 60 days</li><li>Per self-report, emergency room admission or hospitalization for active suicidal ideation or suicide attempt within the past 60 days</li><li>Per self-report, active suicidal ideation within the past 14 days</li></ul></li></ul><p><em>~ Criteria for Study Participant: </em></p><ul><li>Inclusion:<ul><li>Age: 18+</li><li>Per self-report, PHQ-4 score of 3+</li><li>Per self report, GAF Scale score of &lt; 90</li></ul></li><li>Exclusion:<ul><li>Per self report, current diagnosis of Alzheimer’s disease, a significant cognitive impairment, a hearing impairment, and/or a speech impairment</li><li>Per self-report, emergency room admission or hospitalization for an alcohol-or drug-related concern within the past 60 days</li><li>Per self-report, active suicidal ideation within the past 14 days</li></ul></li></ul>"
+    },
+    {
+      "label": "Timeline of Procedures",
+      "html": "<p><em>~PM+ Helper:</em></p><ul><li>T0 / Week 1: Screening / Enrollment / Pre-Training Assessment</li></ul><p>**Week 1 – Week 12: PM+ Training**</p><ul><li>T1 / Week 12: Post-Training Assessment</li></ul><p>**Week 12 – Week 24: Closely Supervised PM+ Delivery**</p><ul><li>T2 / Week 24: Post-Training Assessment</li></ul><p>**Week 24-52: Continued PM+ Delivery**</p><ul><li>T3 / Week 52: Post-Training Assessment and Qualitative Interviews</li></ul><p><em>Participant: </em>All participant assessments evaluate the following outcomes:</p><ol><li>Psychiatric Symptom Severity (e.g., PHQ-9, GAD-7, PCL-5)</li><li>(Additional) Clinical Effectiveness Outcomes (e.g., EQ-5D-5L, ETC.)</li><li>Cost Effectiveness Outcomes</li></ol><ul><li>T0 / Week 1: Screening / Enrollment / Baseline Assessment</li></ul><p>**Week 1 – Week 10: Standard Care OR Receipt of PM+</p><ul><li>T1 / Week 10: Post-Assessment</li><li>T2 / Week 20: Post-Assessment</li><li>T3 / Week 52: Qualitative Interviews</li></ul>"
+    },
+    {
+      "label": "Objectives/ Measure(s)",
+      "html": "<table class=\"ps-sub\"><tr><td></td><td><p><em><strong>Measure(s)</strong></em></p></td></tr><tr><td><p><em><strong>Objective 1</strong></em></p><p><em><strong>(PM+ Helpers):</strong></em></p><p><em><strong>PRIMARY</strong></em></p></td><td><p>~<em>PM+ Helper Competency</em></p><p>Relevant Measures:</p><ul><li>ENhancing Assessment of Common Therapeutic Factors (ENACT)</li><li>Counselor Activity Self-Efficacy Scale (CASES-G)</li><li>Reducing Tension Checklist (RTC)</li><li>Cultural Humility Scale (CHS)</li></ul></td></tr><tr><td><p><em><strong>Objective 1</strong></em></p><p><em><strong>(Participants):</strong></em></p><p><em><strong>PRIMARY</strong></em></p></td><td><p><em>~Psychiatric Symptom Severity / Clinical Effectiveness of PM+</em></p><p>Relevant Measures:</p><ul><li>PSYCHLOPS (PRIMARY OUTCOME MEASURE)</li><li>Patient Health Questionnaire (PHQ-9)</li><li>Generalized Anxiety Disorder Scale (GAD-7)</li><li>PTSD Checklist for DSM-5 (PCL-5)</li><li>EQ-5D-5L</li><li>Reducing Tension Checklist (RTC)</li><li>Intolerance of Uncertainty Scale (IUS-2)</li></ul></td></tr><tr><td><p><em><strong>Objective 2</strong></em></p><p><em><strong>(Participants):</strong></em></p><p><em><strong>SECONDARY</strong></em></p></td><td><p><em>~ Cost Effectiveness of PM+</em></p><p>Relevant Measures:</p><ul><li>EQ-5D-5L</li><li>Client Service Receipt Inventory (CSRI)</li></ul></td></tr><tr><td><p><em><strong>Objective 3:</strong></em></p><p><em><strong>SECONDARY</strong></em></p></td><td><p><em><strong>-</strong>Implementation Parameters of PM+ in Community-Based Organization Settings</em></p><p>-Relevant Measures:</p><ul><li>Qualitative Interviews</li><li>Barriers and Facilitators in Implementation of Task-Sharing in Mental Health (Be-FITS-MH)</li></ul></td></tr></table>"
+    }
+  ]
+}

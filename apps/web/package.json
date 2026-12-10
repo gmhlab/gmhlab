@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "og-image": "node scripts/og-image.mjs"
+    "og-image": "node scripts/og-image.mjs",
+    "project-summaries": "node scripts/project-summaries.mjs"
   },
   "dependencies": {
     "@gmhlab/blocks": "workspace:*",

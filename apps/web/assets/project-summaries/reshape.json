@@ -1,0 +1,39 @@
+{
+  "slug": "reshape",
+  "version": 1,
+  "updated": "2026-11-20T07:13:33.209Z",
+  "sections": [
+    {
+      "label": "Name of Project",
+      "html": "<p>RESHAPE</p>"
+    },
+    {
+      "label": "Funder",
+      "html": "<p>National Institute of Mental Health / R01</p>"
+    },
+    {
+      "label": "Location(s)",
+      "html": "<p>Nepal</p>"
+    },
+    {
+      "label": "Project Summary",
+      "html": "<p>According to literature, there is a disproportionate gap between the number of people with mental illness and the number of people that receive treatment for mental illness in low- and middle-income country (LMIC) settings. Specifically, stigma related to mental illness among primary care providers (PCPs) in these settings is a barrier to accurate diagnosis and, consequently, quality treatment.</p><p>RESHAPE is a cluster-randomized clinical trial that evaluates the efficacy of RESHAPE, an implementation strategy that aims to reduce stigma related to mental illness among primary care providers via the promotion of empathy and reduction of intergroup discrimination. Specifically, RESHAPE aims to assess:</p><p>a.) Stigma Reduction/Attitudinal Change Among PCPs</p><p>b.) Reach (Operationalized As Diagnostic Accuracy) Among Primary Care Patients</p><p>c.) Clinical Effectiveness Among Primary Care Patients</p><p>d.) Cost-Effectiveness</p><p>To do so at power, RESHAPE intends to enroll approximately 215 PCPs and 1100 patients providers and patients across 24 randomized municipalities among the most rural and peri-urban regions of Nepal. At large, RESHAPE hypothesizes that, relative to implementation-as-usual-, the (RESHAPE) implementation strategy will result in the following in a cost-effective, scalable manner:</p><p>a.) Significant reduction in stigma related to mental illness related to PCPs</p><p>b.) Significant increase in reach (i.e., diagnostic accuracy) among primary care patients</p><p>c.) Production of non-inferior clinical effectiveness outcomes among primary care patients</p>"
+    },
+    {
+      "label": "Name/ Description of Implementation Strategy",
+      "html": "<p><strong>Reducing Stigma Among Healthcare Providers (RESHAPE): </strong>RESHAPE is an alternative implementation strategy for Mental Health Gap Action Programme Intervention Plan (mhGAP-IG) training. Created by the World Health Organization (WHO), mhGAP training aims to train LMIC PCPs to more accurately detect fundamental mental illnesses, such as depression, anxiety, alcohol use disorder, and psychosis.</p><p>Specifically, RESHAPE incorporates the use of people with lived experience of mental illness (PWLE) and aspirational healthcare providers (aspirational figures) into standard mhGAP training. Throughout training, these PWLE and aspirational figures utilize a visual narrative method known as PhotoVoice to both provide in-person testimonials regarding mental illness recovery journeys and engage in myth-busting discussions with LMIC PCP trainees.</p>"
+    },
+    {
+      "label": "Inclusion/Exclusion Criteria",
+      "html": "<p><em>~Primary Care Providers</em>:</p><ul><li>Age: 21 – 65</li><li>Valid certificate of practice from Ministry of Health; No prior citations on said licensure</li><li>Fluency in Nepali</li></ul><p><em>~Patients</em>:</p><ul><li>Age: 16+</li><li>Competency in Nepali</li><li>No presentation of emergency medical need</li><li>No presentation of acute psychiatric need</li></ul>"
+    },
+    {
+      "label": "Timeline of Procedures",
+      "html": "<p><em>~Primary Care Provider:</em></p><ul><li>T0 / Month 0 – Day 1: Screening / Enrollment / Pre-Training Assessments</li></ul><p>**Month 0/Day 1 – Month 0/Day 6: IAU Training OR RESHAPE Training**</p><ul><li>T1 / Month 0 – Day 6: Post-Training Assessment</li></ul><p>**Month 0 – Month 3: Supervised Practice**</p><ul><li>T2 / Month 3: Post-Training Assessment</li></ul><p>**Month 4– Month 6: Patient Detection/Diagnosis**</p><ul><li>T3 / Month 6: Post-Training Assessment</li><li>T4 / Month 12: Qualitative Interviews</li></ul><p>~<em>Patients</em>:</p><ul><li>T0 / Month 3 – Month 6: Screening / Enrollment / Baseline Interview for Psychiatric Symptom Severity and Clinical Effectiveness Outcomes</li></ul><p>+</p><p>Initial Visit with PCP</p><ul><li>T1 / Month 7 – Month 9 (3-Month Post-Enrollment): Diagnostic Interview w/ Psychiatrist; Completed with the following types of patients:</li></ul><p>A.) ALL Patients w/ PCP Diagnosis</p><p>B.) ALL Patients w/o PCP Diagnosis BUT Above-Cutoff Score on ≥1 Psychiatric Symptom Tool</p><p>C.) (Random) 10% of Patients w/o PCP Diagnosis AND w/o Above-Cutoff Score on ≥1 Psychiatric Symptom Tool</p><ul><li>T2 / Month 10 – Month 12 (6-Month Post-Enrollment): Follow-Up Interview for Psychiatric Symptom Severity and Clinical Effectiveness Outcomes; Completed with the following types of patients:</li><li>ALL Patients w/ Psychiatrist-Confirmed Diagnosis (i.e., ‘True Positives’)</li></ul><p>- T3 / Month 12: Qualitative Interviews</p>"
+    },
+    {
+      "label": "Objectives/ Measure(s)",
+      "html": "<table class=\"ps-sub\"><tr><td><p><em><strong>Objective 1: PRIMARY</strong></em></p></td><td><p><em>~Stigma Reduction / Attitudinal Changes Among PCPs </em></p><p>Relevant Measures:</p><ul><li>Social Distance Scale (SDS)</li><li>Reported and Intended Behavior Scale (RIBS)</li><li>Implicit Association Test (IAT)</li><li>mhGAP Knowledge and mhGAP Clinical Efficacy</li><li>-ENACT: Observed structured clinical exam that evaluates for foundational provider competencies</li></ul></td></tr><tr><td><p><em><strong>Objective 2: PRIMARY</strong></em></p></td><td><p><em>~Reach (Operationalized As: Accuracy of Diagnosis)</em></p><p>Relevant Measure:</p><ul><li>Structured Clinical Interview for DSM-5 (SCID): Psychiatrist-conducted interview in which a formal diagnosis (or lack thereof) is made; Relative to PCP diagnoses, outcomes include:</li></ul><p>*True Positive / False Positive</p><p>*True Negative / False Negative</p></td></tr><tr><td><p><em><strong>Objective 3: SECONDARY</strong></em></p></td><td><p><em>~Clinical Effectiveness </em></p><p>*NOTE: Non-Inferior Hypothesis- As compared to the implementation-as-usual</p><p>arm (IAU), clinical effectiveness outcomes in the RESHAPE arm will be</p><p>statistically non-inferior</p><p>Relevant Measures: Specifically aim to measure psychiatric symptom severity, day-to-day functioning, and perceived quality of life</p><p>-Patient Health Questionnaire-9 (PHQ-9)</p><p>-Generalized Anxiety Disorder-7 (GAD-7)</p><p>-Positive and Negative Symptom Scale (PANSS)</p><p>-Alcohol Use Disorders Identification Test (AUDIT)</p><p>-World Health Organization Disability Assessment Schedule</p><p>(WHODAS-II)</p><p>-EQ-5D-5L / Quality of Life Years (QLY)</p></td></tr><tr><td><p><em><strong>Objective 4: SECONDARY</strong></em></p></td><td><p><em>~Cost Effectiveness </em></p><p>Relevant Measures:</p><ul><li>Client Service Receipt Inventory (CSRI)</li></ul></td></tr></table>"
+    }
+  ]
+}
