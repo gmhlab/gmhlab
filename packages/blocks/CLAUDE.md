@@ -159,6 +159,15 @@ was rendered from the PDF's vector cover at 4x with its yellow keyed out.
 RECOUP-NY's white "PM+" is Poppins SemiBold, its outlines taken from the
 font subset embedded in the manual (OFL), so the site loads no extra font.
 
+`spotlight` also takes **an array** (2026-12-11): two panels side by side
+from 1000px (stacked below), each laid out for half the width — copy on top,
+the button and facts beside the cover art, which bleeds off the bottom-right
+corner (`[data-paired]`). EQUIP uses it for the two WHO–UNICEF publications,
+with `kind: "site"`: the buttons ("Download from WHO") open WHO's pages in a
+new tab instead of downloading, and the PDFs sit unserved in
+`apps/web/assets/who-manuals/` (its README records the art's extraction).
+Their `ground`s layer the cover's top rule and an orange glow over its peach.
+
 The EQUIP project page is the research; the platform as a product is the
 innovation page (`EQUIP_DETAIL`). They link to each other — keep content on
 its own side.

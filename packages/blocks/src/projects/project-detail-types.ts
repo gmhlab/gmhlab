@@ -167,7 +167,11 @@ export type ProjectSpotlight = {
   subtitle?: string;
   summary: string;
   href: string;
-  /** Defaults to `document`: a file the button downloads. */
+  /**
+   * Defaults to `document`: a file the button downloads. `site` opens the
+   * publisher's own page in a new tab instead (a document it hosts, so
+   * readers get the current edition from the source).
+   */
   kind?: ProjectResource["kind"];
   /** Button label. Defaults to "Download PDF" for a document, else "Open". */
   action?: string;
@@ -241,8 +245,11 @@ export type ProjectDetail = {
    * contour lines. Omit for the contours alone.
    */
   heroImage?: string;
-  /** A resource highlighted under the hero (see `ProjectSpotlight`). */
-  spotlight?: ProjectSpotlight;
+  /**
+   * A resource highlighted under the hero (see `ProjectSpotlight`), or a
+   * pair of them, set side by side as two cover-coloured panels.
+   */
+  spotlight?: ProjectSpotlight | ProjectSpotlight[];
   facts: ProjectFact[];
   figures?: ProjectFigure[];
   /** Paragraphs establishing the problem the study addresses. */

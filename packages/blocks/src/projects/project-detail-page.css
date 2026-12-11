@@ -1474,3 +1474,69 @@
     grid-template-areas: "art copy" "art action";
   }
 }
+
+/* A pair of resources: two panels side by side from 1000px, stacked below.
+   Each is laid out for half the width — copy across the top, then the
+   button and its facts beside the cover art, which bleeds off the panel's
+   bottom-right corner (both WHO covers run their people off that edge).
+   `[data-paired]` outranks the single panel's width rules above. */
+.project-detail-page .pd-spotlights {
+  display: grid;
+  gap: var(--gmh-space-600);
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 1000px) {
+  .project-detail-page .pd-spotlights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.project-detail-page .pd-spotlight[data-paired] {
+  --pd-spotlight-pad: var(--gmh-space-800);
+  align-items: end;
+  gap: var(--gmh-space-600) var(--gmh-space-400);
+  grid-template-areas: "copy copy" "action art";
+  grid-template-columns: minmax(0, 1fr) auto;
+  /* The copy row takes the slack, so both panels' buttons share a line. */
+  grid-template-rows: minmax(0, 1fr) auto;
+  padding: var(--pd-spotlight-pad);
+}
+.project-detail-page .pd-spotlight[data-paired] .pd-spotlight-copy {
+  align-self: start;
+}
+.project-detail-page .pd-spotlight[data-paired] .pd-spotlight-title {
+  font: var(--gmh-typescale-headline-small);
+}
+.project-detail-page .pd-spotlight[data-paired] .pd-spotlight-summary {
+  font: var(--gmh-typescale-body-medium);
+}
+.project-detail-page .pd-spotlight[data-paired] .pd-spotlight-action {
+  align-items: flex-start;
+  align-self: end;
+  flex-direction: column;
+  gap: var(--gmh-space-300);
+}
+.project-detail-page .pd-spotlight[data-paired] .pd-spotlight-illustration {
+  height: clamp(10rem, 15vw, 14rem);
+  justify-self: end;
+  margin: 0 calc(var(--pd-spotlight-pad) * -1) calc(var(--pd-spotlight-pad) * -1) 0;
+  -webkit-mask-image: none;
+  mask-image: none;
+  max-width: min(22rem, 55vw);
+  object-fit: contain;
+  object-position: right bottom;
+  width: auto;
+}
+@media (min-width: 1200px) {
+  .project-detail-page .pd-spotlight[data-paired] {
+    --pd-spotlight-pad: calc(var(--gmh-space-800) + var(--gmh-space-200));
+  }
+}
+/* Narrow: the art closes the panel under the button, as a single one does. */
+@media (max-width: 599.98px) {
+  .project-detail-page .pd-spotlight[data-paired] {
+    --pd-spotlight-pad: var(--gmh-space-600);
+    grid-template-areas: "copy" "action" "art";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+}

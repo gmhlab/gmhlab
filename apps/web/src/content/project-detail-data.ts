@@ -977,6 +977,48 @@ export const EQUIP_PROJECT_DETAIL: ProjectDetail = {
   status: "ongoing",
   statusLabel: "Ongoing",
   heroImage: EQUIP_PROJECT_HERO_IMAGE,
+
+  /* The two WHO–UNICEF publications the programme produced. Both buttons open
+     the WHO page for the publication in a new tab (the user's call), so
+     readers get WHO's current edition and its translations; the PDFs
+     themselves are kept unserved in assets/who-manuals/. Grounds are each
+     cover's own peach, with its two-colour rule across the top and an
+     orange glow standing in for the cover's arcs behind the cut-out art
+     (both cut from the PDFs' cover images with their own alpha masks). */
+  spotlight: [
+    {
+      eyebrow: "Training manual · WHO and UNICEF",
+      title: "Foundational helping skills training manual",
+      subtitle: "A competency-based approach for training helpers to support adults",
+      summary:
+        "Teaches the 15 skills every helper needs, from listening and empathy to setting goals together and giving hope, in eight modules that trainers can run in full or in part. Trainees practise each skill in role plays scored with ENACT, so trainers can see who is ready, spot unhelpful or harmful behaviour early and aim their feedback where it is needed. Piloted in Jordan, Nepal, Peru and Uganda.",
+      href: "https://www.who.int/publications/i/item/9789240105935",
+      kind: "site",
+      action: "Download from WHO",
+      credit:
+        "Written by Brandon Kohrt, Gloria Pedersen and James Underhill · WHO and UNICEF, 2025",
+      meta: ["PDF · 171 pages", "CC BY-NC-SA 3.0 IGO"],
+      ground:
+        "linear-gradient(to right, #212B53 0 22%, #EC682C 22%) top / 100% 6px no-repeat, radial-gradient(circle at 100% 100%, color-mix(in srgb, #EC682C 34%, transparent) 0 26%, transparent 60%), #FCDEC9",
+      illustration: "/resources/who-foundational-helping-skills-helpers.png",
+    },
+    {
+      eyebrow: "Assessment tools · WHO and UNICEF",
+      title: "EQUIP compendium of competency assessment tools",
+      subtitle: "Ensuring Quality in Psychosocial and Mental Health Care",
+      summary:
+        "Every EQUIP assessment tool in one place: ENACT for work with adults, WeACT for children and adolescents, GroupACT for groups, and versions for assessing remotely. It sets out how the tools were built and tested, then how to choose, adapt and score them, run the role plays and turn the results into feedback for trainees.",
+      href: "https://www.who.int/publications/i/item/9789240121041",
+      kind: "site",
+      action: "Download from WHO",
+      credit: "Written by Brandon Kohrt and James Underhill · WHO and UNICEF, 2026",
+      meta: ["PDF · 78 pages", "CC BY-NC-SA 3.0 IGO"],
+      ground:
+        "linear-gradient(to right, #599ECA 0 22%, #172140 22%) top / 100% 6px no-repeat, radial-gradient(circle at 100% 100%, color-mix(in srgb, #E16030 30%, transparent) 0 26%, transparent 60%), #F9D9C0",
+      illustration: "/resources/who-equip-compendium-helper.png",
+    },
+  ],
+
   lede:
     "EQUIP is a WHO–UNICEF initiative, begun in 2018, to make competency assessment standard for anyone delivering psychological and psychosocial support — specialist or not. This is the research behind it: five phases of development, pilots in six countries, two head-to-head comparisons with standard training, and the record of how the platform has been used since its launch.",
 
@@ -1446,6 +1488,16 @@ export const EQUIP_PROJECT_DETAIL: ProjectDetail = {
 
   resources: [
     { label: "EQUIP platform", href: "https://equipcompetency.org", kind: "site" },
+    {
+      label: "Foundational helping skills training manual (WHO and UNICEF, 2025)",
+      href: "https://www.who.int/publications/i/item/9789240105935",
+      kind: "site",
+    },
+    {
+      label: "EQUIP compendium of competency assessment tools (WHO and UNICEF, 2026)",
+      href: "https://www.who.int/publications/i/item/9789240121041",
+      kind: "site",
+    },
     {
       label: "Using EQUIP: the platform, its tools and training",
       href: "/innovations/equip",
