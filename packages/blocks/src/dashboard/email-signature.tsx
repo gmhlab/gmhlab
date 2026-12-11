@@ -30,6 +30,10 @@ export type SignatureLayout = "rule" | "rule-mark" | "mark" | "compact" | "locku
  *  data URLs, so a logo has to be a real file at an absolute address. */
 export type SignatureImages = { mark: string; crest: string };
 
+/** The organisation's site, linked in the contact line. `label` is what the
+ *  reader sees (a bare host reads best: `example.org`). */
+export type SignatureWebsite = { href: string; label: string };
+
 /** Each PNG's width over its height, so `<img>` gets exact width and height
  *  attributes (Outlook ignores CSS sizing on images). */
 const MARK_RATIO = 232 / 192;
@@ -47,7 +51,8 @@ export const SIGNATURE_LAYOUTS: { id: SignatureLayout; label: string; hint: stri
  * The signature as email-safe HTML: tables, inline styles, web-safe font
  * stacks, colours as literal hex (read from the tokens, since mail clients
  * can't resolve CSS variables), and logos as hosted PNGs with explicit sizes.
- * Logo layouts fall back to `rule` when no `images` are given.
+ * Logo layouts fall back to `rule` when no `images` are given. A `website`
+ * joins the contact line, after the email and phone.
  */
 export function signatureHtml(
   d: SignatureDetails,
@@ -55,12 +60,14 @@ export function signatureHtml(
   lines: string[],
   layout: SignatureLayout = "rule",
   images?: SignatureImages,
+  website?: SignatureWebsite,
 ) {
   const muted = tintOverWhite(colors.navy, 0.72);
   const sans = "'Avenir Next', Avenir, 'Segoe UI', Arial, sans-serif";
   const serif = "Baskerville, 'Libre Baskerville', Georgia, serif";
   const table = `cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;font-family:${sans};color:${colors.navy};font-size:13px;line-height:1.45"`;
-  const contact = [d.email && `<a href="mailto:${esc(d.email)}" style="color:${colors.navy};text-decoration:none">${esc(d.email)}</a>`, d.phone && esc(d.phone)]
+  const link = (href: string, label: string) => `<a href="${esc(href)}" style="color:${colors.navy};text-decoration:none">${esc(label)}</a>`;
+  const contact = [d.email && link(`mailto:${d.email}`, d.email), d.phone && esc(d.phone), website && link(website.href, website.label)]
     .filter(Boolean)
     .join(` &nbsp;<span style="color:${colors.gold}">&middot;</span>&nbsp; `);
   const contactRow = (top: number) => (contact ? `<div style="margin-top:${top}px;font-size:12px">${contact}</div>` : "");
@@ -164,6 +171,9 @@ export type EmailSignatureBuilderProps = {
    *  signatures load the logos from the live site, whatever host the
    *  workspace is open on. Defaults to the page's own origin. */
   assetOrigin?: string;
+  /** The organisation's site, added to every layout's contact line. No
+   *  default: it is the adopting organisation's address, not GMH Lab's. */
+  website?: SignatureWebsite;
   /** The layout selected first. Defaults to `mark` when there are images. */
   defaultLayout?: SignatureLayout;
 };
@@ -176,6 +186,7 @@ export function EmailSignatureBuilder({
   description = "One consistent sign-off for everyone. Pick a layout, fill in your details, copy, and paste into your mail settings.",
   images,
   assetOrigin,
+  website,
   defaultLayout,
 }: EmailSignatureBuilderProps) {
   const layouts = SIGNATURE_LAYOUTS.filter((l) => images || !l.logo);
@@ -199,13 +210,13 @@ export function EmailSignatureBuilder({
     }),
     [tokens],
   );
-  const preview = (l: SignatureLayout) => (colors.navy ? signatureHtml(d, colors, lines, l, images) : "");
+  const preview = (l: SignatureLayout) => (colors.navy ? signatureHtml(d, colors, lines, l, images, website) : "");
   const html = useMemo(() => {
     if (!colors.navy) return "";
     const origin = assetOrigin ?? (typeof window === "undefined" ? "" : window.location.origin);
     const abs = images && { mark: new URL(images.mark, origin).href, crest: new URL(images.crest, origin).href };
-    return signatureHtml(d, colors, lines, layout, abs);
-  }, [d, colors, lines, layout, images, assetOrigin]);
+    return signatureHtml(d, colors, lines, layout, abs, website);
+  }, [d, colors, lines, layout, images, assetOrigin, website]);
 
   const flash = (kind: "rich" | "html") => {
     setCopied(kind);
@@ -217,7 +228,7 @@ export function EmailSignatureBuilder({
       await navigator.clipboard.write([
         new ClipboardItem({
           "text/html": new Blob([html], { type: "text/html" }),
-          "text/plain": new Blob([[d.name, d.title, d.unit, ...lines, d.email, d.phone].filter(Boolean).join("\n")], { type: "text/plain" }),
+          "text/plain": new Blob([[d.name, d.title, d.unit, ...lines, d.email, d.phone, website?.label].filter(Boolean).join("\n")], { type: "text/plain" }),
         }),
       ]);
       flash("rich");

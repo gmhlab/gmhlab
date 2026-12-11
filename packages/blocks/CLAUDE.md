@@ -415,6 +415,8 @@ the page shows (`DemoNote`).
   192px tall from the ui logo sources, and points copies at `SITE_ORIGIN`.
   Re-render them if the mark changes, and keep `MARK_RATIO`/`CREST_RATIO` in
   step. Without `images` only the type-only `rule` layout is offered.
+  `website` (`{ href, label }`, no default) closes every layout's contact
+  line; `apps/web` passes `SITE_ORIGIN` shown as `SITE_HOST`.
 - **The sign-in banner is `ContourGlobe centerpiece="mark"` on flat navy.**
   The mark's clearing is painted in `--graphic-ground`, so the panel must be
   a flat colour (depth comes from a vignette *over* the art). The banner is
