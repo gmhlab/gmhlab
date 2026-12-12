@@ -411,6 +411,11 @@ the page shows (`DemoNote`).
   (paper / navy / gold) paints only the pieces after the logo, so it is not in
   the hero: `GroundBar` heads those sections, sticky under the top bar, and
   scrolls away with the last of them.
+- **Big corners need big padding.** The radius classes are the M3 scale, not
+  Tailwind's: `rounded-2xl` is 28px and `rounded-3xl` 32px. A box whose text
+  starts in a corner at `p-3`/`px-4 py-3` takes `rounded-xl` (16px), or the
+  curve cuts in beside the first line; use 2xl and up from `p-5`. Single-line
+  fields and rows are fine, their text sits mid-height.
 - **Exports bake colour.** `bakeSvg` (graphics kit) inlines computed paint so a
   downloaded SVG looks right outside the page; the slide and signature tools
   read hex from the tokens at runtime (`useTokenColors`). Slides are always
@@ -420,10 +425,16 @@ the page shows (`DemoNote`).
 - **Signature logos are hosted PNGs.** Mail clients drop SVG and data URLs,
   so `EmailSignatureBuilder`'s `rule-mark` / `mark` / `lockup` / `compact` layouts take
   `images` (paths for the preview) and `assetOrigin` (prefixed in the copied
-  HTML). `apps/web` serves `public/email/gmh-{mark,crest}.png`, rendered at
-  192px tall from the ui logo sources, and points copies at `SITE_ORIGIN`.
-  Re-render them if the mark changes, and keep `MARK_RATIO`/`CREST_RATIO` in
-  step. Without `images` only the type-only `rule` layout is offered.
+  HTML). `apps/web` serves `public/email/gmh-{mark,crest}-tile.png` and points
+  copies at `SITE_ORIGIN`. **They are the navy and Buff logos on a white
+  tile** because dark inboxes recolour text but never images: a navy logo on
+  a transparent ground vanishes there, while the tile is unseen on a light
+  inbox (the user's choice over a navy tile, which was too heavy on light). Re-render with `pnpm --filter web
+  email-logos` if the mark changes, and keep `MARK_RATIO`/`CREST_RATIO` in
+  step. The untiled `gmh-{mark,crest}.png` stay served: sent mail and
+  signatures installed before 2026-12-12 load them. The preview's "Dark
+  inbox" approximates Gmail's recolouring (`darkInboxHtml`). A logo cell's
+  `width` is the logo's alone, since mail clients add padding on top. Without `images` only the type-only `rule` layout is offered.
   `website` (`{ href, label }`, no default) closes every layout's contact
   line; `apps/web` passes `SITE_ORIGIN` shown as `SITE_HOST`.
 - **The sign-in banner is `ContourGlobe centerpiece="mark"` on flat navy.**

@@ -406,7 +406,7 @@ export function BrandStudio({
         <button
           type="button"
           onClick={() => copy(hex)}
-          className="group flex h-24 w-full flex-col justify-between rounded-2xl p-3 text-left ring-1 ring-outline-variant/60"
+          className="group flex h-24 w-full flex-col justify-between rounded-xl p-3 text-left ring-1 ring-outline-variant/60"
           style={{ background: `var(${s.token})`, color: `var(${s.ink})` }}
           aria-label={`Copy ${s.name} ${hex}`}
           title={`var(${s.token})`}

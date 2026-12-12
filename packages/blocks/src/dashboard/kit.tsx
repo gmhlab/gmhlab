@@ -216,7 +216,7 @@ export function SectionTitle({
 /** "Demo content" disclosure — used wherever copy is invented. */
 export function DemoNote({ children }: { children: ReactNode }) {
   return (
-    <p className="rounded-2xl border border-dashed border-outline-variant bg-surface-container-low px-4 py-3 text-xs text-on-surface-variant">
+    <p className="rounded-xl border border-dashed border-outline-variant bg-surface-container-low px-4 py-3 text-xs text-on-surface-variant">
       {children}
     </p>
   );

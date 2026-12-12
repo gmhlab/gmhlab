@@ -23,11 +23,21 @@ function tintOverWhite(hex: string, weight: number) {
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
+/** The `tel:` address for a phone number as typed, or null if it isn't one.
+ *  No country code is guessed, and an extension stays in the label only. */
+function telHref(phone: string) {
+  const main = phone.replace(/\s*(?:;|,|#|x|ext).*$/i, "").replace("(0)", "");
+  const digits = main.replace(/\D/g, "");
+  return digits.length >= 7 ? `tel:${/^\D*\+/.test(main) ? "+" : ""}${digits}` : null;
+}
+
 /** How the mark and the crest sit against the person's details. */
 export type SignatureLayout = "rule" | "rule-mark" | "mark" | "compact" | "lockup";
 
 /** Hosted PNGs of the mark and the crest lockup. Mail clients drop SVG and
- *  data URLs, so a logo has to be a real file at an absolute address. */
+ *  data URLs, so a logo has to be a real file at an absolute address. Dark
+ *  inboxes recolour text but never images, so each logo sits on its own
+ *  white tile: unseen on a light inbox, a white card on a dark one. */
 export type SignatureImages = { mark: string; crest: string };
 
 /** The organisation's site, linked in the contact line. `label` is what the
@@ -36,8 +46,24 @@ export type SignatureWebsite = { href: string; label: string };
 
 /** Each PNG's width over its height, so `<img>` gets exact width and height
  *  attributes (Outlook ignores CSS sizing on images). */
-const MARK_RATIO = 232 / 192;
-const CREST_RATIO = 793 / 192;
+const MARK_RATIO = 356 / 304;
+const CREST_RATIO = 635 / 184;
+
+/**
+ * Roughly what a dark inbox (Gmail's app) does to a signature, for the
+ * preview: dark text and rules flip to the same hue at the opposite lightness,
+ * light ones stay, and images are left alone.
+ */
+function darkInboxHtml(html: string) {
+  return html.replace(/((?:color:|solid )\s*)(#[0-9a-f]{6})/gi, (_, before: string, hex: string) => {
+    const n = Number.parseInt(hex.slice(1), 16);
+    const rgb = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    const sum = Math.max(...rgb) + Math.min(...rgb);
+    // Adding the same amount to each channel's mirror keeps the hue.
+    const flipped = sum < 255 ? rgb.map((c) => c + 255 - sum) : rgb;
+    return `${before}rgb(${flipped.join(",")})`;
+  });
+}
 
 export const SIGNATURE_LAYOUTS: { id: SignatureLayout; label: string; hint: string; logo: boolean }[] = [
   { id: "rule", label: "Rule", hint: "Type only, on a Buff rule. No images to load", logo: false },
@@ -66,8 +92,13 @@ export function signatureHtml(
   const sans = "'Avenir Next', Avenir, 'Segoe UI', Arial, sans-serif";
   const serif = "Baskerville, 'Libre Baskerville', Georgia, serif";
   const table = `cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;font-family:${sans};color:${colors.navy};font-size:13px;line-height:1.45"`;
-  const link = (href: string, label: string) => `<a href="${esc(href)}" style="color:${colors.navy};text-decoration:none">${esc(label)}</a>`;
-  const contact = [d.email && link(`mailto:${d.email}`, d.email), d.phone && esc(d.phone), website && link(website.href, website.label)]
+  // The colour sits on an inner span too, for clients that restyle the `<a>`.
+  const link = (href: string, label: string) =>
+    `<a href="${esc(href)}" style="color:${colors.navy};text-decoration:none"><span style="color:${colors.navy};text-decoration:none">${esc(label)}</span></a>`;
+  // Gmail and phones turn a bare number into a link in their own blue, so the
+  // phone is linked here first, in navy.
+  const tel = telHref(d.phone);
+  const contact = [d.email && link(`mailto:${d.email}`, d.email), d.phone && (tel ? link(tel, d.phone) : esc(d.phone)), website && link(website.href, website.label)]
     .filter(Boolean)
     .join(` &nbsp;<span style="color:${colors.gold}">&middot;</span>&nbsp; `);
   const contactRow = (top: number) => (contact ? `<div style="margin-top:${top}px;font-size:12px">${contact}</div>` : "");
@@ -88,13 +119,15 @@ ${lines.slice(1).map((l) => `<div style="font-size:12px;color:${muted}">${esc(l)
       : `width:${w}px;min-width:${w}px;max-width:none;height:${h}px`;
     return `<img src="${esc(src)}" alt="${esc(alt)}" width="${w}" height="${h}" style="display:block;border:0;outline:none;text-decoration:none;${size}">`;
   };
-  /** A cell that holds a fixed logo at its full width, plus `pad` of gutter. */
-  const logoCell = (h: number, pad: number) => `width="${Math.round(h * MARK_RATIO) + pad}" valign="middle"`;
+  /** A cell exactly as wide as its logo. The gutter is the cell's padding only:
+   *  mail clients add padding to this width (content-box), though the preview's
+   *  reset doesn't, so counting it here doubles the gap once pasted. */
+  const logoCell = (h: number) => `width="${Math.round(h * MARK_RATIO)}" valign="middle"`;
   const orgName = [lines[0], lines[lines.length - 1]].filter(Boolean).join(", ");
 
   if (layout === "mark" && images) {
     return `<table ${table}><tr>
-<td ${logoCell(64, 16)} style="padding:0 16px 0 0">${img(images.mark, orgName, 64, MARK_RATIO)}</td>
+<td ${logoCell(76)} style="padding:0 12px 0 0">${img(images.mark, orgName, 76, MARK_RATIO)}</td>
 <td valign="middle" style="border-left:1px solid ${colors.gold};padding:2px 0 2px 16px">
 ${name(18)}
 ${role}
@@ -113,7 +146,7 @@ ${name(19)}
 ${role}
 ${contactRow(6)}
 </td></tr>
-<tr><td style="border-top:1px solid ${colors.gold};padding:12px 0 0">${img(images.crest, orgName, 58, CREST_RATIO, true)}</td></tr>
+<tr><td style="border-top:1px solid ${colors.gold};padding:12px 0 0">${img(images.crest, orgName, 74, CREST_RATIO, true)}</td></tr>
 ${between.length ? `<tr><td style="padding:6px 0 0;font-size:11px;letter-spacing:0.4px;color:${muted}">${between.map(esc).join(" &middot; ")}</td></tr>` : ""}
 </table>`;
   }
@@ -123,7 +156,7 @@ ${between.length ? `<tr><td style="padding:6px 0 0;font-size:11px;letter-spacing
     const rows = [22, 16, ...(contact ? [18] : [])];
     const h = rows.reduce((a, b) => a + b, 0);
     return `<table ${table}><tr>
-<td ${logoCell(h, 12)} style="padding:0 12px 0 0">${img(images.mark, orgName, h, MARK_RATIO)}</td>
+<td ${logoCell(h)} style="padding:0 8px 0 0">${img(images.mark, orgName, h, MARK_RATIO)}</td>
 <td valign="middle">
 <div style="line-height:22px"><span style="font-family:${serif};font-size:16px;color:${colors.navy}">${esc(d.name || "Your name")}</span>${d.title ? `<span style="color:${colors.gold}"> &nbsp;|&nbsp; </span><span style="font-weight:600">${esc(d.title)}</span>` : ""}</div>
 <div style="font-size:11px;line-height:16px;letter-spacing:0.4px;color:${muted}">${esc(orgName)}</div>
@@ -138,7 +171,7 @@ ${contact ? `<div style="margin-top:2px;font-size:12px;line-height:16px">${conta
     return `<table ${table}>
 <tr><td style="border-left:3px solid ${colors.gold};padding:2px 0 2px 14px">
 <table ${table}><tr>
-<td ${logoCell(h, 10)} style="padding:0 10px 0 0">${img(images.mark, orgName, h, MARK_RATIO)}</td>
+<td ${logoCell(h)} style="padding:0 8px 0 0">${img(images.mark, orgName, h, MARK_RATIO)}</td>
 <td valign="middle">
 <div style="font-family:${serif};font-size:18px;line-height:24px;color:${colors.navy}">${esc(d.name || "Your name")}${d.pronouns ? ` <span style="font-family:${sans};font-size:12px;line-height:12px;color:${muted}">(${esc(d.pronouns)})</span>` : ""}</div>
 ${d.title ? `<div style="font-weight:600;line-height:19px">${esc(d.title)}</div>` : ""}
@@ -276,7 +309,7 @@ export function EmailSignatureBuilder({
                   aria-checked={layout === l.id}
                   onClick={() => setLayout(l.id)}
                   className={cn(
-                    "flex flex-col rounded-3xl text-left ring-1 transition",
+                    "flex flex-col rounded-xl text-left ring-1 transition",
                     layout === l.id
                       ? "bg-surface-container-lowest shadow-level2 ring-2 ring-primary"
                       : "bg-surface-container-low ring-outline-variant hover:ring-outline",
@@ -312,8 +345,7 @@ export function EmailSignatureBuilder({
             }
           />
           <div className={cn("overflow-x-auto rounded-[28px] p-4 shadow-level2 sm:p-8 ring-1 ring-outline-variant transition-colors", dark ? "bg-neutral-900" : "bg-white")}>
-            {/* Mail clients invert dark-mode signatures; this shows roughly what readers see. */}
-            <div className={cn("w-max min-w-full", dark && "rounded-xl bg-white/95 p-3")} dangerouslySetInnerHTML={{ __html: preview(layout) }} />
+            <div className="w-max min-w-full" dangerouslySetInnerHTML={{ __html: dark ? darkInboxHtml(preview(layout)) : preview(layout) }} />
           </div>
           <div className="flex flex-wrap gap-3">
             <Button size="lg" className="lit-shine" onClick={copyRich} disabled={!html}>

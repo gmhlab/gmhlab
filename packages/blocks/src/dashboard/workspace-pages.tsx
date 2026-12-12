@@ -385,7 +385,7 @@ function MessageBoard({
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder="Share an update, a deadline or a new file."
-            className="w-full rounded-2xl border border-outline-variant bg-surface-container-lowest px-3 py-2 text-sm outline-none focus:border-primary"
+            className="w-full rounded-xl border border-outline-variant bg-surface-container-lowest px-3 py-2 text-sm outline-none focus:border-primary"
           />
           {error && (
             <p role="alert" className="text-sm text-error">
@@ -399,7 +399,7 @@ function MessageBoard({
       )}
 
       {messages.length === 0 ? (
-        <p className="mt-5 rounded-2xl bg-surface-container-low px-4 py-3 text-sm text-on-surface-variant">No messages yet.</p>
+        <p className="mt-5 rounded-xl bg-surface-container-low px-4 py-3 text-sm text-on-surface-variant">No messages yet.</p>
       ) : (
         <ul className="mt-5 space-y-3">
           <AnimatePresence initial={false}>
@@ -662,7 +662,7 @@ function JoinCard({
                 value={text}
                 onChange={(e) => setText(e.target.value)}
                 placeholder="Your role on the project, and what you need from the room."
-                className="w-full rounded-2xl border border-outline-variant bg-surface-container-lowest px-3 py-2 text-sm outline-none focus:border-primary"
+                className="w-full rounded-xl border border-outline-variant bg-surface-container-lowest px-3 py-2 text-sm outline-none focus:border-primary"
               />
               <div className="flex gap-2">
                 <Button size="sm" type="submit" disabled={busy}>

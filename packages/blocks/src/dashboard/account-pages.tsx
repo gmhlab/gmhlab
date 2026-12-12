@@ -205,7 +205,7 @@ export function AccountProfilePage({
                 <span className="mb-1.5 flex justify-between text-sm font-semibold">
                   Bio <span className="font-normal tabular-nums text-on-surface-variant">{form.bio.length}/3000</span>
                 </span>
-                <textarea rows={8} maxLength={3000} value={form.bio} onChange={set("bio")} className={cn(input, "py-2.5")} />
+                <textarea rows={8} maxLength={3000} value={form.bio} onChange={set("bio")} className={cn(input, "rounded-xl py-2.5")} />
               </label>
             </div>
             <div className="flex flex-wrap items-center gap-3">
@@ -394,7 +394,7 @@ function AccessSection({
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 placeholder={kind === "project" ? "Your role on the project." : "Your role in the lab, and who you report to."}
-                className="w-full rounded-2xl border border-outline-variant bg-surface-container-lowest px-3 py-2.5 text-sm outline-none focus:border-primary"
+                className="w-full rounded-xl border border-outline-variant bg-surface-container-lowest px-3 py-2.5 text-sm outline-none focus:border-primary"
               />
               <Button type="submit" disabled={busy || (kind === "staff" && pendingFor("staff"))}>
                 <UserPlus aria-hidden /> {kind === "staff" && pendingFor("staff") ? "Request pending" : busy ? "Sending…" : "Send request"}
@@ -504,7 +504,7 @@ export function ReviewQueuePage({ queue, projects, onDecideSubmission, onDecideR
                         <div className="mt-4 text-sm">
                           Wants: <strong>{r.kind === "staff" ? "the staff role" : `to join ${nameOf(r.project)}`}</strong>
                         </div>
-                        <blockquote className="mt-2 rounded-2xl bg-surface-container p-3 text-sm italic">{r.note}</blockquote>
+                        <blockquote className="mt-2 rounded-xl bg-surface-container p-3 text-sm italic">{r.note}</blockquote>
                         <div className="mt-auto flex gap-2 pt-4">
                           <Button size="sm" onClick={() => onDecideRequest(r.id, true)}>
                             <Check aria-hidden /> Approve
@@ -727,7 +727,7 @@ function ProjectAdminCard({
       </div>
 
       {admins.length === 0 ? (
-        <p className="mt-4 rounded-2xl bg-surface-container-low px-4 py-3 text-sm text-on-surface-variant">
+        <p className="mt-4 rounded-xl bg-surface-container-low px-4 py-3 text-sm text-on-surface-variant">
           No project admins yet. Site admins manage it.
         </p>
       ) : (

@@ -800,7 +800,7 @@ export function PracticeStudio({
                 >
                   <div
                     className={cn(
-                      "max-w-[85%] rounded-3xl px-4 py-3 text-sm",
+                      "max-w-[85%] rounded-xl px-4 py-3 text-sm",
                       helper ? "rounded-bl-md bg-secondary-container text-on-secondary-container" : "rounded-br-md bg-surface-container-highest",
                     )}
                   >

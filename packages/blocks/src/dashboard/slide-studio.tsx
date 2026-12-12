@@ -407,7 +407,7 @@ export function SlideStudio({
                   type="button"
                   onClick={() => update({ layout: l.id })}
                   className={cn(
-                    "rounded-2xl border px-3 py-2 text-left text-sm transition",
+                    "rounded-xl border px-3 py-2 text-left text-sm transition",
                     current.layout === l.id ? "border-primary bg-primary text-on-primary" : "border-outline-variant hover:bg-surface-container",
                   )}
                 >
@@ -573,7 +573,7 @@ function TextField({
     <label className="block">
       <span className="mb-1.5 block text-sm font-semibold">{label}</span>
       {multiline ? (
-        <textarea rows={3} value={value} onChange={(e) => onChange(e.target.value)} className={cls} />
+        <textarea rows={3} value={value} onChange={(e) => onChange(e.target.value)} className={cn(cls, "rounded-xl")} />
       ) : (
         <input value={value} onChange={(e) => onChange(e.target.value)} className={cls} />
       )}
