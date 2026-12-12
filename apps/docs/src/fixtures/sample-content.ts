@@ -802,6 +802,25 @@ export const HOME_CONTENT: HomeContent = {
       image: { src: img(`gmhlab-focus-${i}`, 900, 560), alt: "" },
     })),
   },
+  /* The map needs real coordinates and ISO codes to light real land; the
+     projects and their sites stay invented, and say so. */
+  map: {
+    eyebrow: "Where we work",
+    heading: "A world of sample sites",
+    lede: "Invented projects pinned to arbitrary places, to exercise the map.",
+    projects: PROJECTS.slice(0, 4).map((project, i) => ({
+      slug: project.slug,
+      name: project.name,
+      tagline: project.tagline,
+      href: `/blocks/projects/${project.slug}`,
+      worldwide: i === 3,
+      sites: [
+        { country: "Sample country A", countryCode: "MG", place: "Sample site 1", lat: -19, lng: 47 },
+        { country: "Sample country B", countryCode: "IS", place: "Sample site 2", lat: 65, lng: -18 },
+        { country: "Sample country C", countryCode: "NZ", lat: -42, lng: 172 },
+      ].slice(0, i + 1),
+    })),
+  },
   quote: {
     eyebrow: "Education",
     quote: "A trial that ends when the grant does was only ever a rehearsal.",

@@ -114,6 +114,51 @@ export type HomeSectionHead = {
   lede?: string;
 };
 
+/** A place the work happens. */
+export type HomeMapSite = {
+  /** Country name, as the page should say it. */
+  country: string;
+  /** ISO 3166-1 alpha-2 code ("NP"): which of the map's dots are this country. */
+  countryCode: string;
+  /**
+   * The city or district, where the source names one. Omit it and the marker is
+   * labelled with the country alone, so the map never claims more precision
+   * than the record has. `lat`/`lng` are then just somewhere sensible inside it.
+   */
+  place?: string;
+  lat: number;
+  lng: number;
+};
+
+export type HomeMapProject = {
+  slug: string;
+  name: string;
+  tagline: string;
+  href: string;
+  /** The project's own square logo. */
+  logo?: string;
+  /** Small label over the name ("Active"). */
+  status?: string;
+  sites: HomeMapSite[];
+  /**
+   * The project runs everywhere rather than at its sites: all the land glows,
+   * the camera stays back, and the row says `reach`.
+   */
+  worldwide?: boolean;
+  /** Replaces the row's derived "Nepal" / "3 countries". */
+  reach?: string;
+  /** Says what the marked sites are ("Piloted in"). Default "Sites". */
+  sitesLabel?: string;
+};
+
+/**
+ * The interactive world map: the projects down the side, the world as a field
+ * of dots that lights up where the chosen one works.
+ */
+export type HomeMap = HomeSectionHead & {
+  projects: HomeMapProject[];
+};
+
 export type HomeQuote = {
   /** Kicker above the quote. The quote itself is the heading here. */
   eyebrow?: string;
@@ -146,6 +191,7 @@ export type HomeContent = {
     action?: HomeLink;
   };
   focus?: HomeSectionHead & { items: HomeFocusItem[] };
+  map?: HomeMap;
   quote?: HomeQuote;
   partners?: HomeSectionHead & { items: HomePartner[] };
   cta?: HomeCallToAction;
@@ -187,4 +233,55 @@ export function gapLitCells(total: number, reached: number): Set<number> {
   // Collisions are only possible when stride is 1; fill any shortfall.
   for (let i = 0; lit.size < n; i++) lit.add(i);
   return lit;
+}
+
+/** The project's countries, each once, in the record's order. */
+export function mapProjectCountries(project: HomeMapProject): string[] {
+  return [...new Set(project.sites.map((site) => site.country))];
+}
+
+/** The short "where" beside a project's name in the map's list. */
+export function mapProjectReach(project: HomeMapProject): string {
+  if (project.reach) return project.reach;
+  if (project.worldwide) return "Worldwide";
+  const countries = mapProjectCountries(project);
+  return countries.length === 1 ? countries[0] : `${countries.length} countries`;
+}
+
+export type HomeMapCountry = {
+  code: string;
+  name: string;
+  lat: number;
+  lng: number;
+  /** Slugs of the projects that work there, in portfolio order. */
+  projects: string[];
+};
+
+/**
+ * The map's lights at rest: one per country, at the middle of its sites, west
+ * to east (the order the arrow keys walk them).
+ */
+export function mapCountries(projects: HomeMapProject[]): HomeMapCountry[] {
+  const found = new Map<string, { name: string; sites: HomeMapSite[]; projects: Set<string> }>();
+  for (const project of projects) {
+    for (const site of project.sites) {
+      const entry = found.get(site.countryCode) ?? {
+        name: site.country,
+        sites: [],
+        projects: new Set<string>(),
+      };
+      entry.sites.push(site);
+      entry.projects.add(project.slug);
+      found.set(site.countryCode, entry);
+    }
+  }
+  return [...found]
+    .map(([code, { name, sites, projects: slugs }]) => ({
+      code,
+      name,
+      lat: sites.reduce((sum, s) => sum + s.lat, 0) / sites.length,
+      lng: sites.reduce((sum, s) => sum + s.lng, 0) / sites.length,
+      projects: [...slugs],
+    }))
+    .sort((a, b) => a.lng - b.lng);
 }

@@ -31,6 +31,8 @@
  *     which nothing about the photos confirms. Consultation's is the Center's
  *     own: Brandon Kohrt at the CUGH 2025 podium (2026-12-03), so its alt
  *     text names him.
+ *   - The world map's sites are in `./home-map-data`, which says where each one
+ *     comes from.
  *   - There is no pull quote. The reference's quote is unattributed design
  *     copy; putting it under a GW role would invent a statement. `HomePage`
  *     renders a `quote` record when there is a real one to give it.
@@ -43,17 +45,22 @@ import {
   type SceneName,
 } from "@gmhlab/blocks";
 import { HOME_HERO_IMAGE } from "./hero-images";
+import { HOME_MAP_PROJECTS } from "./home-map-data";
 import { PROJECTS } from "./projects-data";
 import { PUBLICATIONS } from "./publications-data";
 
 /** Location labels on project pages that are not a single country. */
 const NOT_A_COUNTRY = new Set(["Worldwide", "Multi-country", "Africa"]);
 
-const COUNTRIES = new Set(
-  PROJECTS.flatMap((project) => project.locations ?? []).filter(
+/** Every country a project names, plus the map's sites: EQUIP's `locations`
+    say "Worldwide", and its pilot countries are only on the map. The stat band
+    and the map's lights then always agree. */
+const COUNTRIES = new Set([
+  ...PROJECTS.flatMap((project) => project.locations ?? []).filter(
     (location) => !NOT_A_COUNTRY.has(location),
   ),
-);
+  ...HOME_MAP_PROJECTS.flatMap((project) => project.sites.map((site) => site.country)),
+]);
 
 const FIRST_YEAR = Math.min(...PUBLICATIONS.map((p) => p.year));
 const OPEN_ACCESS_SHARE = Math.round(
@@ -216,6 +223,12 @@ export const HOME_CONTENT: HomeContent = {
       glyph: PUBLICATION_THEME_GLYPHS[theme],
       scene: THEME_SCENES[theme],
     })),
+  },
+  map: {
+    eyebrow: "Where we work",
+    heading: "See where the work happens",
+    lede: "Choose a project to find its sites, or a light on the map to see who works there.",
+    projects: HOME_MAP_PROJECTS,
   },
   partners: {
     eyebrow: "Who we work with",

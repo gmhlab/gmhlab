@@ -314,6 +314,37 @@ server-safe: the hero rises in through CSS (`lit-enter`), and `useLitReveal`
 marks on-screen elements visible *before* enabling the hidden state.
 Everything is off under `prefers-reduced-motion`.
 
+**The world map** (`home-map.tsx`, 2026-12-12) is the band under the research
+lines: the projects down the side, the world as a field of dots. `content.map`
+is the record; `apps/web`'s sites are in `content/home-map-data.ts`.
+
+- **Every light is a real site.** A site gets a `place` only where the
+  project's detail record names one; otherwise it is the country, labelled so.
+  Never add a dot for effect. A new project needs its sites added there.
+- **The files**: `home-map.tsx` (state, list, card, and the markers and labels
+  as DOM), `home-map-engine.ts` (the canvas: dots, waves, lines, camera; no
+  React), `home-map-projection.ts` (Equal Earth, so Africa and South Asia are
+  true to size) and the generated `home-map-dots.ts` (`pnpm --filter
+  @gmhlab/blocks script:world-dots`; three levels of detail). The dots are a
+  static import, decoded once by `home-map-land.ts`.
+- **The map must be in the server's HTML.** `StillMap` draws the resting world
+  and its lights as a 1-path SVG, framed exactly as the engine's camera frames
+  it, and the canvas takes over (`data-live` on the band). The first version
+  had only the canvas: until hydration, or with any script stalled, the
+  section was everything but a map. Check it with JavaScript off.
+  Projection and script share a formula.
+- **Lines join a project's sites to each other**, never out from Washington.
+- **Pointing at the map never moves the camera**; pointing at the list does.
+  A press keeps a choice and ends the tour; Escape or "Whole world" clears it.
+- The tour's clock is the row's CSS animation (`onAnimationEnd` advances it),
+  so pausing is `animation-play-state`. It needs its pause button (WCAG 2.2.2)
+  and never starts under reduced motion.
+- The canvas loop stops itself when nothing moves. `.home-map-card` has a
+  `min-height` per breakpoint sized to the longest tagline, so the tour never
+  shifts the page; re-measure if a tagline grows.
+- The research band above dusks into the map's deep navy
+  (`.home-focus-band:has(+ .home-map-band)`), so there is no seam.
+
 New ui pieces it introduced, all reusable: `TextEyebrow`, `TextBlockquote`, the
 `eyebrow` prop on `TextContentHeading`/`TextContentTitle`, `Image treatment="duotone"`
 (navy shadows, gold highlights), `Button`/`Badge` `variant="accent"`,

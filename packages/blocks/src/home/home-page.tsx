@@ -22,6 +22,7 @@ import { type CSSProperties, type ReactNode, useMemo } from "react";
 import { Aurora, TiltCard, toneAt, useLitReveal } from "../shared/lit";
 import { Cover } from "../shared/ornaments";
 import { Scene } from "../shared/scenes";
+import { HomeMapSection } from "./home-map";
 import {
   gapLitCells,
   type HomeContent,
@@ -40,7 +41,8 @@ import "./home-page.css";
  * it; the "care gap" field figure on a glass panel in a lit navy band, as the
  * research lines are; how
  * the organisation works (photographs in natural colour); the research lines
- * as tilt cards with kit cover art on a lit band; a pull quote; and a closing
+ * as tilt cards with kit cover art on a lit band; the interactive world map
+ * (./home-map.tsx); a pull quote; and a closing
  * lit card over the care rings.
  *
  * Record-driven — see `home-types.ts`. Page content only: the site header and
@@ -55,7 +57,7 @@ import "./home-page.css";
  */
 export function HomePage({ content }: { content: HomeContent }) {
   const rootRef = useLitReveal();
-  const { hero, stats, gap, approach, focus, quote, partners, cta } = content;
+  const { hero, stats, gap, approach, focus, map, quote, partners, cta } = content;
 
   return (
     <div className="home-page lit-canvas" ref={rootRef}>
@@ -202,6 +204,8 @@ export function HomePage({ content }: { content: HomeContent }) {
           </Flex>
         </Section>
       )}
+
+      {map && map.projects.length > 0 && <HomeMapSection map={map} />}
 
       {quote && (
         <Section padding="1600">
