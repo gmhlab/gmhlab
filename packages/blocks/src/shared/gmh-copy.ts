@@ -21,9 +21,13 @@ import type { PageCta } from "./page-copy";
 
 export const GMH_CONTACT_EMAIL = "globalmh@gwu.edu";
 
-const emailTheCenter = {
-  label: "Email the Center",
-  href: `mailto:${GMH_CONTACT_EMAIL}`,
+/**
+ * The contact form rather than a `mailto:`, which does nothing visible on a
+ * computer with no mail app set up. The form emails the same inbox.
+ */
+const writeToTheCenter = {
+  label: "Write to the Center",
+  href: "/contact#contact-form",
 };
 
 export const GMH_PROJECTS_COPY = {
@@ -35,7 +39,7 @@ export const GMH_PROJECTS_COPY = {
     heading: "Looking to collaborate?",
     body: "We partner with universities, ministries, and community organizations to adapt, deliver, and evaluate mental health care in low-resource settings.",
     actions: [
-      emailTheCenter,
+      writeToTheCenter,
       { label: "Read our publications", href: "/publications", variant: "secondary" },
     ],
   } satisfies PageCta,
@@ -49,7 +53,7 @@ export const GMH_PUBLICATIONS_COPY = {
     heading: "Work with our researchers",
     body: "We collaborate on trials, measurement studies, and implementation research across low- and middle-income settings.",
     actions: [
-      emailTheCenter,
+      writeToTheCenter,
       { label: "Browse our projects", href: "/projects", variant: "secondary" },
     ],
   } satisfies PageCta,
@@ -117,7 +121,7 @@ export const GMH_TEAM_COPY = {
     heading: "Looking to collaborate?",
     body: "We work with universities, ministries and community organizations, and welcome enquiries from prospective students and fellows.",
     actions: [
-      emailTheCenter,
+      writeToTheCenter,
       { label: "Browse our projects", href: "/projects", variant: "secondary" },
     ],
   } satisfies PageCta,
@@ -162,7 +166,7 @@ export function gmhProjectDetailCta(detail: {
             },
           ]
         : []),
-      { ...emailTheCenter, variant: "outline" as const },
+      { ...writeToTheCenter, variant: "outline" as const },
     ],
   };
 }

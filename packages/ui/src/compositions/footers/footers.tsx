@@ -119,8 +119,10 @@ export type SocialNetwork =
   | "email";
 export type SocialLink = {
   network: SocialNetwork;
-  /** For `email`, a `mailto:` URL. */
+  /** For `email`, a `mailto:` URL or a contact page. */
   href: string;
+  /** The button's accessible name. Defaults to the network's. */
+  label?: string;
 };
 
 const SOCIAL_NETWORKS: Record<
@@ -139,13 +141,13 @@ const SOCIAL_NETWORKS: Record<
 export function SocialButtons({ links }: { links: SocialLink[] }) {
   return (
     <Flex alignSecondary="center" gap="100" className="social-buttons">
-      {links.map(({ network, href }) => (
+      {links.map(({ network, href, label }) => (
         <Button
           key={network}
           size="icon"
           variant="ghost"
           nativeButton={false}
-          aria-label={SOCIAL_NETWORKS[network].label}
+          aria-label={label ?? SOCIAL_NETWORKS[network].label}
           className="rounded-full hover:[--icon-color:var(--gmh-color-on-surface)]"
           render={<a href={href} {...externalLinkProps(href)} />}
         >
