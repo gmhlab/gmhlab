@@ -150,9 +150,9 @@ const HEROES: LibraryPhoto[] = [
 /* ── Workspace: Unsplash, also the innovations / EQUIP / IDEA heroes ─────── */
 
 const WORKSPACE_USE: Record<keyof typeof WORKSPACE_PHOTOS, LibraryPhoto["usedOn"]> = {
-  circle: [{ label: "Workspace home hero", href: "/dashboard" }],
-  groupSession: [{ label: "EQUIP project hero", href: "/projects/equip" }],
-  helpingSkills: [{ label: "IDEA project hero", href: "/projects/idea" }],
+  circle: [{ label: "Workspace home hero", href: "/dashboard" }, { label: "EQUIP innovation", href: "/innovations/equip" }],
+  groupSession: [{ label: "EQUIP project hero", href: "/projects/equip" }, { label: "EQUIP innovation", href: "/innovations/equip" }],
+  helpingSkills: [{ label: "IDEA project hero", href: "/projects/idea" }, { label: "EQUIP innovation", href: "/innovations/equip" }],
   homeVisit: [{ label: "EQUIP innovation hero", href: "/innovations/equip" }],
   fieldDiscussion: [{ label: "Innovations hero", href: "/innovations" }],
 };
@@ -258,11 +258,11 @@ const NEWS_IMAGES = [...newsImages.values()];
 /* ── EQUIP: the "How do I use it?" illustrations ─────────────────────── */
 
 const EQUIP_STEPS = [
-  ["prepare", "Prepare — set up your team on the platform", null],
-  ["observe", "Observe — watch provider sessions", "Supervised Practice"],
-  ["rate", "Rate — check off the observed behaviours", "Baseline Assessment"],
-  ["visualize", "Visualize — generate charts and graphs", "Ongoing Evaluation"],
-  ["feedback", "Feedback — give competency-based feedback", "Targeted Training"],
+  ["prepare", "Prepare — set up your team on the platform", "step 1"],
+  ["observe", "Observe — watch provider sessions", "step 2"],
+  ["rate", "Rate — check off the observed behaviours", "step 3"],
+  ["visualize", "Visualize — generate charts and graphs", "step 4"],
+  ["feedback", "Feedback — give competency-based feedback", "step 5"],
 ] as const;
 
 const EQUIP: LibraryPhoto[] = EQUIP_STEPS.map(([file, caption, stage]) => ({
@@ -271,7 +271,7 @@ const EQUIP: LibraryPhoto[] = EQUIP_STEPS.map(([file, caption, stage]) => ({
   alt: `EQUIP illustration: ${caption}`,
   caption,
   credit: "EQUIP's “How do I use it?” illustrations",
-  usedOn: stage ? [{ label: `EQUIP · ${stage}`, href: "/innovations/equip" }] : [],
+  usedOn: [{ label: `EQUIP · ${stage}`, href: "/innovations/equip" }],
   tags: ["EQUIP", "Illustration"],
 }));
 

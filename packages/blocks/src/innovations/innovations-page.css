@@ -24,21 +24,17 @@
   width: 100%;
 }
 
-/* The wireframe lifts the card on hover. Card's own `interactionProps` would
- * give it that for free, but it renders an absolutely-positioned overlay
- * anchor that swallows the "Learn more" link underneath — so the elevation is
- * visual only and the link stays the click target. */
-.innovation-card {
-  transition:
-    box-shadow 0.2s,
-    transform 0.2s;
+/* A linked card is one target and lifts on hover; ui's Card does both through
+ * `interactionProps`. A card with no page yet stays still. */
+.innovation-card-cta {
+  color: var(--gmh-color-primary);
 }
-.innovation-card:hover {
-  box-shadow:
-    inset 0 0 0 var(--gmh-stroke-border)
-      var(--gmh-color-outline-variant),
-    var(--gmh-elevation-level5);
-  transform: translateY(-2px);
+.innovation-card-arrow {
+  display: inline-block;
+  transition: translate 0.2s;
+}
+.innovation-card:hover .innovation-card-arrow {
+  translate: 0.25rem 0;
 }
 
 /* Card content is a 24px-gap column; the meta pair sits on its own hairline
@@ -81,9 +77,13 @@
   box-shadow: inset 0 0 0 var(--gmh-stroke-border)
     color-mix(in srgb, var(--gmh-color-tertiary-container) 35%, var(--gmh-color-surface));
   display: flex;
-  height: 4rem;
+  height: 6rem;
   justify-content: center;
-  width: 4rem;
+  width: 6rem;
+}
+/* A logo's tile matches the glyph tiles beside it. */
+.innovation-card .innovation-card-mark {
+  --project-mark-size: 6rem;
 }
 
 /* Colour comes from Badge's info/warning/success variants now; this only adds

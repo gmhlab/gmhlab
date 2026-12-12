@@ -7,7 +7,6 @@ import {
   Section,
   Text,
   TextHeading,
-  TextLink,
   TextSmall,
   WaveDivider,
 } from "@gmhlab/ui";
@@ -60,12 +59,16 @@ function InnovationCard({
       className="innovation-card"
       variant="stroke"
       padding="800"
+      /* The whole panel is the link. Only innovations with a detail record
+         get one: a card that offers a 404 is worse than one that offers
+         nothing. */
+      interactionProps={href ? { href, "aria-label": heading } : undefined}
       asset={
         logo ? (
-          <ProjectMark src={logo} />
+          <ProjectMark src={logo} className="innovation-card-mark" />
         ) : (
           <span className="innovation-card-icon">
-            <ResearchGlyph name={glyph} size={40} />
+            <ResearchGlyph name={glyph} size={60} />
           </span>
         )
       }
@@ -89,14 +92,11 @@ function InnovationCard({
           <dd>{publications}</dd>
         </div>
       </dl>
-      {/* Only innovations with a detail record get a link — the rest have no
-          page yet, and a card that offers a 404 is worse than one that offers
-          nothing. Wrapped because `.card-content > *` is forced to width:100%,
-          which would stretch the link's hit area across the card. */}
+      {/* Decorative when linked: the card-wide link carries the name. */}
       {href ? (
-        <Flex>
-          <TextLink href={href}>Learn more →</TextLink>
-        </Flex>
+        <TextSmall className="innovation-card-cta" aria-hidden="true">
+          Learn more <span className="innovation-card-arrow">→</span>
+        </TextSmall>
       ) : (
         <Flex>
           <TextSmall className="innovation-card-pending">

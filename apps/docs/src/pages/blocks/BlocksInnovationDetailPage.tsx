@@ -34,7 +34,7 @@ export function BlocksInnovationDetailPage() {
   return (
     <DemoFrame
       component="InnovationDetailPage"
-      blurb="Adoption-shaped: a stat hero, a numbered process cycle, the parts it ships as, its deployments, evidence resolved from the bibliography, related work, and a closing CTA. Every section is conditional on its data."
+      blurb="One continuous navy page, headed by the reader's own questions: what it is, how to use it, what's in it, where it runs, how it was tested, what builds on it. Every section is conditional on its data, and at most five publications are listed."
       props={`<InnovationDetailPage
   basePath="/blocks/innovations"
   detail={INNOVATION_DETAILS[slug]}

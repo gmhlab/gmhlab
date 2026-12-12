@@ -7,19 +7,19 @@ embed of an earlier build of this repo, so the files are served from
 under its original filename. Nothing in this folder is served: it is the
 source of `apps/web/public/innovations/equip/`.
 
-The section has five steps; the rebuilt EQUIP page's cycle has four, so four
-illustrations are used, matched by meaning rather than position:
+The EQUIP page uses all five, in the live section's order (since 2026-12-12;
+before that a four-stage cycle used four of them):
 
-| Original        | Size      | Live step                                     | Used under                   |
-| --------------- | --------- | --------------------------------------------- | ---------------------------- |
-| `rate.png`      | 2048²     | 3 · Rate — check off the observed behaviors   | 1 · Baseline Assessment      |
-| `feedback.png`  | 2048²     | 5 · Feedback — give competency-based feedback | 2 · Targeted Training        |
-| `observe.png`   | 2048²     | 2 · Observe — watch provider sessions         | 3 · Supervised Practice      |
-| `visualize.png` | 2048²     | 4 · Visualize — generate charts and graphs    | 4 · Ongoing Evaluation       |
-| `prepare.png`   | 2048²     | 1 · Prepare — set up your team on the platform | not used (shipped, unreferenced) |
+| Original        | Size  | Step                                          |
+| --------------- | ----- | --------------------------------------------- |
+| `prepare.png`   | 2048² | 1 · Prepare — set up your team on the platform |
+| `observe.png`   | 2048² | 2 · Observe — watch provider sessions          |
+| `rate.png`      | 2048² | 3 · Rate — check off the observed behaviors    |
+| `visualize.png` | 2048² | 4 · Visualize — generate charts and graphs     |
+| `feedback.png`  | 2048² | 5 · Feedback — give competency-based feedback  |
 
 All five are shipped as **720×720 WebP** (q88, 18–31KB, down from ~3MB PNGs).
-That is 3× the 15rem (240px) tile the page draws them in. The navy and gold
+That is 4× the 11rem (176px) tile the page draws them in. The navy and gold
 ink is untouched; the edits are to the ground and the framing:
 
 - **Ground cleaned.** The grounds were a noisy off-white (values 237–255 with

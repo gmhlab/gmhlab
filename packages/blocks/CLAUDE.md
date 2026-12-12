@@ -172,6 +172,41 @@ The EQUIP project page is the research; the platform as a product is the
 innovation page (`EQUIP_DETAIL`). They link to each other — keep content on
 its own side.
 
+### The innovation detail page looks nothing like a project page (2026-12-12)
+
+The user's call: innovations must read as a different kind of page. A project
+page is a paper document with navy bands; `InnovationDetailPage` is **one
+continuous navy page** (`.navy` on the root, the same in light and dark), with
+white `.paper` panels set into it, centred headings that are the reader's
+questions ("What is it?", "How do I use it?", "How have we tested it?", "Who
+has used it?", "What builds on it?", "How do I get it?"), a jump bar of those
+questions, and a Buff closing panel instead of the lit CTA card. Don't give it
+paper bands or a hero card on a stage.
+
+- The questions are fixed in the component; every section is conditional, and
+  the jump bar lists only what renders.
+- **At most five publications** (`INNOVATION_PUBLICATION_LIMIT`), the record's
+  first five; the resolver then shows them newest first. The full list belongs
+  to the project page.
+- **No map** for now (its placeholder slot and `mapCaption`/`sitesListHeading`
+  are gone); `sites` still renders as a plain list.
+- `related[].logo` puts each project's mark on its card; the whole card links.
+- `testing.results` takes sourced figures only, each with its sample or period
+  in `note`. `story` is a real person from a published account, with a
+  monogram, never stock, when there is no portrait.
+- **A result's `chart` is drawn with Recharts** (`innovation-chart.tsx` →
+  lazy `innovation-chart-plot.tsx`). Only that lazy import may reference the
+  plot file: a static import puts Recharts (and Redux with it) into every page
+  that uses any block. It loads when the chart scrolls into view. Charts plot
+  real data only, use Buff then GW Potomac 80% (Buff beside sky is too close
+  to tell apart), and always carry the "See the numbers" table, which is also
+  what the server HTML and no-JS readers get. `react-is` is a dependency
+  because Recharts peers on it.
+- `EQUIP_DETAIL`'s header lists which numbers on the older EQUIP page were
+  placeholders. Don't copy them back.
+
+On the index, a card with a detail page is one link (`interactionProps`).
+
 A design-system trap this page hit, which fails silently (a second one —
 the default border matching the neutral band — was retired by the 2026-10-07
 re-skin; the `border-default-secondary` call sites it left are still fine): grid children of a `Flex container` need
@@ -352,9 +387,8 @@ Where it is applied: `PageHero` (every index page; lit card on a neutral
 stage; `ground="paper"` for contact, whose care notice overlaps it),
 `PageCtaSection` (a lit card on a stage; `variant` is now the stage's ground,
 and `PageActions lit` makes the primary the gold accent with a shine and the
-rest glass), the project and innovation detail heroes (breadcrumb folded
-onto the stage; facts and figures as dark glass; the innovation visual is a
-gold `Cover`), the index list bands (`lit-band lit-cards`), and `HomePage`.
+rest glass), the project detail hero (breadcrumb folded
+onto the stage; facts and figures as dark glass), the index list bands (`lit-band lit-cards`), and `HomePage`.
 
 ## The member workspace (`dashboard/`, 2026-10-31)
 

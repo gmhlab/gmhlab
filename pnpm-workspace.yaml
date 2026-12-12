@@ -28,6 +28,8 @@ catalog:
   lucide-react: "^1.23.0"
   motion: "^12.42.2"
   "@base-ui/react": "^1.6.0"
+  recharts: "^3.11.3"
+  react-is: "^19.0.0"
 
   # tooling (dev-only shared)
   next: "^16.0.0"

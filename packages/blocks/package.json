@@ -61,6 +61,8 @@
     "motion": "catalog:",
     "radix-ui": "catalog:",
     "react-aria-components": "catalog:",
+    "react-is": "catalog:",
+    "recharts": "catalog:",
     "tailwind-merge": "catalog:"
   },
   "devDependencies": {

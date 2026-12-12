@@ -1,29 +1,73 @@
 /* Page-local styling for InnovationDetailPage.
  *
- * Same rules as `innovations-page.css`: every selector is a uniquely-prefixed
- * class, so nothing here can leak into other consumers of
- * @gmhlab/blocks/styles.css the way the wireframe's `*` reset, `body` rule and
- * generic `.header`/`.hero`/`.btn` names would. No element selectors, no names
- * the design system already owns.
+ * Every selector is a uniquely-prefixed class, so nothing here can leak into
+ * other consumers of @gmhlab/blocks/styles.css.
  *
- * Only the things the design system has no component for live here: the
- * placeholder tiles, the numbered process steps, the country list, and the
- * journal-logo tile. */
+ * The page is one continuous navy island (`.navy` on the root), the same in
+ * light and dark: that, the centred questions and the white panels are what
+ * set it apart from a project page. Ordinary colour roles are right
+ * everywhere; white panels carry `paper`, which hands the page's own scheme
+ * back. No literal brand colours: pigment uses the fixed tokens. */
 
-/* Deliberately not the wireframe's 75rem `.wireframe-container` frame — that
- * capped every section *background* too, so the neutral bands and the brand
- * CTA stopped short of the viewport edge. `.section` is width:100% and the
- * `Flex container` inside each one caps the *content* at
- * --global-container-max-width, which gives full-bleed bands with the content
- * still aligned to one column. */
 .innovation-detail-page {
+  --text-heading-color: currentColor;
+  --text-heading-em-color: var(--gmh-color-tertiary);
+  --text-eyebrow-color: var(--gmh-color-tertiary);
+  background:
+    radial-gradient(60rem 50rem at 100% 24%, color-mix(in srgb, var(--gmh-color-primary-fixed-dim) 16%, transparent), transparent 70%),
+    radial-gradient(54rem 48rem at 0% 52%, color-mix(in srgb, var(--gmh-color-fixed-gold) 12%, transparent), transparent 70%),
+    radial-gradient(60rem 50rem at 100% 80%, color-mix(in srgb, var(--gmh-color-primary-fixed-dim) 14%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--gmh-color-fixed-navy), var(--gmh-color-fixed-navy-deep) 30%);
+  color: var(--gmh-color-on-surface);
+  isolation: isolate;
+  /* `clip`, not `hidden`: hidden would make this a scroll container. */
+  overflow-x: clip;
+  position: relative;
   width: 100%;
 }
+.innovation-detail-page::after {
+  background-image: var(--graphic-grain);
+  content: "";
+  inset: 0;
+  mix-blend-mode: overlay;
+  opacity: 0.16;
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+}
+.innovation-detail-page .paper {
+  --text-heading-color: var(--gmh-color-on-surface);
+}
 
-/* The breadcrumb sits on the hero stage's neutral ground, so the two read
-   as one header; the stage's own top padding is folded into it. */
-.innovation-detail-breadcrumb + .lit-stage {
-  padding-top: 0;
+/* Hero ------------------------------------------------------------------ */
+
+.innovation-detail-hero {
+  isolation: isolate;
+  padding: var(--gmh-space-400) var(--gmh-space-600) var(--gmh-space-1200);
+  position: relative;
+}
+/* The photo sits at the top of the page and dissolves into its navy, so the
+   hero has no edge: the page starts inside it. */
+.innovation-detail-hero-photo {
+  inset: 0;
+  mask-image: linear-gradient(180deg, #000 20%, transparent 96%);
+  opacity: 0.4;
+  position: absolute;
+  z-index: -3;
+}
+.innovation-detail-hero-globe {
+  --graphic-ink: var(--gmh-color-on-surface);
+  --graphic-ground: transparent;
+  inset: 0;
+  mask-image: linear-gradient(180deg, #000 45%, transparent 95%);
+  opacity: 0.3;
+  overflow: hidden;
+  position: absolute;
+  z-index: -2;
+}
+.innovation-detail-hero .lit-aurora {
+  inset: 0;
+  opacity: 0.3;
 }
 
 .innovation-detail-badge {
@@ -31,307 +75,752 @@
   text-transform: uppercase;
 }
 
-/* Hero ------------------------------------------------------------------ */
-
-/* A lit hero (../shared/lit.css). Its striations run quieter than an index
-   hero's, since this band carries the visual and stats on the right. */
-.innovation-detail-striations {
-  mask-image: linear-gradient(90deg, #000 0%, #000 50%, transparent 80%);
-  opacity: 0.8;
+.innovation-detail-title {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gmh-space-400);
+  margin-inline: auto;
+  max-width: 56rem;
+  padding-block: var(--gmh-space-1200) var(--gmh-space-800);
+  text-align: center;
+}
+.innovation-detail-title .text-subheading {
+  color: var(--gmh-color-on-surface-variant);
+}
+.innovation-detail-tagline {
+  color: var(--gmh-color-tertiary);
+  font: var(--gmh-typescale-headline-small);
+  margin: 0;
+  text-wrap: balance;
 }
 
-.innovation-detail-hero-copy {
-  color: color-mix(in srgb, var(--gmh-color-on-surface) 88%, transparent);
-  max-width: 38rem;
+/* The page's questions as a row of glass pills. */
+.innovation-detail-jumps ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gmh-space-200);
+  justify-content: center;
+  list-style: none;
+  margin: 0 auto;
+  max-width: 64rem;
+  padding: 0;
 }
-.innovation-detail-hero .text-subheading {
-  color: color-mix(in srgb, var(--gmh-color-on-surface) 86%, transparent);
+.innovation-detail-jumps a {
+  background: color-mix(in srgb, white 8%, transparent);
+  border-radius: var(--gmh-shape-corner-full);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, white 20%, transparent);
+  color: inherit;
+  display: block;
+  font: var(--gmh-typescale-label-large);
+  padding: var(--gmh-space-300) var(--gmh-space-400);
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+.innovation-detail-jumps a:hover {
+  background: var(--gmh-color-tertiary-container);
+  color: var(--gmh-color-on-tertiary-container);
+}
+.innovation-detail-page a:focus-visible,
+.innovation-detail-highlights summary:focus-visible {
+  outline: 2px solid var(--gmh-color-tertiary);
+  outline-offset: 2px;
 }
 
-/* Stands in for the screenshot/demo slot: the kit's cover art, lifted off
-   the hero like the workspace's module covers, captioned under it. */
+/* Sections -------------------------------------------------------------- */
+
+/* Clears the site's sticky header when a question is jumped to. */
+.innovation-detail-section {
+  scroll-margin-top: 4rem;
+}
+.innovation-detail-question {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gmh-space-300);
+  margin-inline: auto;
+  max-width: 44rem;
+  text-align: center;
+}
+.innovation-detail-question .text-subheading {
+  color: var(--gmh-color-on-surface-variant);
+}
+
+/* The white panel: the page's one solid surface. */
+.innovation-detail-panel {
+  background: var(--gmh-color-surface);
+  border-radius: var(--gmh-shape-corner-extra-large);
+  box-shadow: 0 30px 60px -30px black;
+  box-sizing: border-box;
+  color: var(--gmh-color-on-surface);
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+.innovation-detail-glass {
+  background: color-mix(in srgb, white 5%, transparent);
+  border-radius: var(--gmh-shape-corner-extra-large);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, white 16%, transparent);
+  box-sizing: border-box;
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+/* What is it? ----------------------------------------------------------- */
+
+.innovation-detail-intro {
+  display: grid;
+  gap: var(--gmh-space-800);
+}
+.innovation-detail-intro > * {
+  min-width: 0;
+}
+.innovation-detail-intro > .innovation-detail-panel {
+  align-content: start;
+  display: grid;
+  gap: var(--gmh-space-600);
+}
+@media (min-width: 1000px) {
+  .innovation-detail-intro:not([data-solo]) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.innovation-detail-highlights details {
+  border-top: 1px solid var(--gmh-color-outline-variant);
+}
+.innovation-detail-highlights details:last-child {
+  border-bottom: 1px solid var(--gmh-color-outline-variant);
+}
+.innovation-detail-highlights summary {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  font: var(--gmh-typescale-title-medium);
+  gap: var(--gmh-space-400);
+  justify-content: space-between;
+  list-style: none;
+  padding-block: var(--gmh-space-400);
+}
+.innovation-detail-highlights summary::-webkit-details-marker {
+  display: none;
+}
+.innovation-detail-highlights summary::after {
+  border-bottom: 2px solid var(--gmh-color-tertiary);
+  border-right: 2px solid var(--gmh-color-tertiary);
+  content: "";
+  flex: none;
+  height: 0.5rem;
+  margin-right: 0.25rem;
+  rotate: 45deg;
+  transition: rotate 0.25s;
+  width: 0.5rem;
+}
+.innovation-detail-highlights details[open] summary::after {
+  rotate: 225deg;
+}
+.innovation-detail-highlights details > :not(summary) {
+  display: block;
+  padding-bottom: var(--gmh-space-600);
+}
+
+.innovation-detail-aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gmh-space-400);
+}
+/* The photos take whatever height the panel leaves, so both columns end on
+   one line whichever highlight is open. */
+.innovation-detail-photos {
+  display: grid;
+  flex: 1;
+  gap: var(--gmh-space-400);
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: minmax(15rem, 1.7fr) minmax(9rem, 1fr);
+}
+.innovation-detail-photos img {
+  border-radius: var(--gmh-shape-corner-large);
+  box-shadow: 0 0 0 1px color-mix(in srgb, white 20%, transparent);
+  height: 100%;
+  /* Taken out of the row's sizing: the tracks decide, never the file. */
+  min-height: 0;
+  contain: size;
+  object-fit: cover;
+  width: 100%;
+}
+.innovation-detail-photos img:first-child {
+  grid-column: 1 / -1;
+}
+.innovation-detail-photos[data-count="2"] img {
+  grid-column: 1 / -1;
+}
+.innovation-detail-photos[data-count="1"] {
+  grid-template-rows: minmax(20rem, 1fr);
+}
+
 .innovation-detail-visual {
   margin: 0;
-
-  figcaption {
-    color: color-mix(in srgb, var(--gmh-color-on-surface) 80%, transparent);
-    padding: var(--gmh-space-300) var(--gmh-space-100) 0;
-  }
+}
+.innovation-detail-visual figcaption {
+  color: var(--gmh-color-on-surface-variant);
+  padding-top: var(--gmh-space-300);
 }
 .innovation-detail-visual-art {
   aspect-ratio: 16 / 10;
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, white 22%, transparent),
-    0 30px 60px -28px black;
   width: 100%;
 }
 
-/* The workspace's glass stat tiles. */
-.innovation-detail-stat {
-  align-items: center;
-  backdrop-filter: blur(4px);
-  background: color-mix(in srgb, white 8%, transparent);
-  border-radius: 1.25rem;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, white 12%, transparent);
+/* Figures: `dt` label, `dd` value, the value set first. */
+.innovation-detail-stats,
+.innovation-detail-facts,
+.innovation-detail-story-stats {
+  display: grid;
+  gap: var(--gmh-space-400);
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  margin: 0;
+}
+.innovation-detail-stats > div,
+.innovation-detail-facts > div,
+.innovation-detail-story-stats > div {
   display: flex;
   flex-direction: column;
   gap: var(--gmh-space-050);
-  padding: var(--gmh-space-400);
-  text-align: center;
 }
-
-.innovation-detail-stat-value {
-  color: var(--gmh-color-on-surface);
-  font-size: var(--gmh-typescale-headline-small-size);
-  /* Serif figures, regular weight: the same voice as the system StatsCard. */
+.innovation-detail-stats dd,
+.innovation-detail-facts dd,
+.innovation-detail-story-stats dd {
+  font: var(--gmh-typescale-headline-medium);
   font-family: var(--gmh-ref-typeface-brand);
-  font-weight: var(--gmh-ref-typeface-weight-regular);
-  line-height: 1.2;
+  margin: 0;
+  order: -1;
+}
+.innovation-detail-stats dt,
+.innovation-detail-facts dt,
+.innovation-detail-story-stats dt {
+  color: var(--gmh-color-on-surface-variant);
+  font: var(--gmh-typescale-body-medium);
+}
+.innovation-detail-stats > div {
+  background: color-mix(in srgb, white 8%, transparent);
+  border-radius: var(--gmh-shape-corner-large);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, white 16%, transparent);
+  padding: var(--gmh-space-400);
 }
 
-.innovation-detail-stat-label {
-  color: color-mix(in srgb, var(--gmh-color-on-surface) 78%, transparent);
-  font-size: var(--gmh-typescale-label-medium-size);
-  letter-spacing: 0.03125rem;
-  line-height: 1.4;
-  text-transform: uppercase;
-}
-
-/* How it works ---------------------------------------------------------- */
-
-.innovation-detail-step {
-  position: relative;
-}
-
-/* The steps are the graphics kit's pathway rule: navy milestones ringed in
-   gold, joined by a dotted gold path, ending on a gold goal. */
-.innovation-detail-step-number {
-  align-items: center;
-  --text-heading-color: currentColor; /* brand panel: headings follow on-brand */
-  background: var(--gmh-color-surface);
-  border-radius: var(--gmh-shape-corner-full);
-  /* A surface-coloured gap, then the gold ring. */
-  box-shadow:
-    0 0 0 0.3125rem var(--gmh-color-surface),
-    0 0 0 0.40625rem var(--gmh-color-gold-rule);
-  color: var(--gmh-color-on-surface);
-  display: flex;
-  flex-shrink: 0;
-  font-size: var(--gmh-typescale-body-large-size);
-  font-weight: var(--gmh-ref-typeface-weight-semibold);
-  height: 3rem;
-  justify-content: center;
-  line-height: 1;
-  position: relative;
-  width: 3rem;
-  z-index: 1;
-}
-/* The goal: gold, with the kit's soft halo. Navy ink on the gold fill
-   (on-tertiary-container), which is what GW allows on Buff. */
-.innovation-detail-step:last-child .innovation-detail-step-number {
-  background: var(--gmh-color-tertiary-container);
-  box-shadow: 0 0 0 0.625rem
-    color-mix(in srgb, var(--gmh-color-tertiary-container) 22%, transparent);
-  color: var(--gmh-color-on-tertiary-container);
-}
-
-/* The path between milestones. Only drawn where the row is actually 4-up —
-   below 1024px `flex-type-quarter` collapses to 2-up and then 1-up (see
-   --gmh-responsive-ratio-column-quarter-*), where a path running into the
-   next row would be nonsense. It spans from this node's ring to the next
-   one's: half a step, the 24px (space-600) gutter, half a step, less two
-   node radii and rings (2rem each side). */
-@media (min-width: 1024px) {
-  .innovation-detail-step:not(:last-child)::after {
-    background: radial-gradient(
-        circle,
-        var(--gmh-color-gold-rule) 1px,
-        transparent 1.5px
-      )
-      0 50% / 10px 4px repeat-x;
-    content: "";
-    height: 4px;
-    left: calc(50% + 2rem);
-    position: absolute;
-    top: 1.5rem;
-    translate: 0 -50%;
-    width: calc(100% + var(--gmh-space-600) - 4rem);
+/* On a phone three tiles leave one alone on a second row: run them as rows. */
+@media (max-width: 599px) {
+  .innovation-detail-stats {
+    gap: var(--gmh-space-200);
+    grid-template-columns: 1fr;
+  }
+  .innovation-detail-stats > div {
+    align-items: center;
+    flex-direction: row;
+    gap: var(--gmh-space-400);
+  }
+  .innovation-detail-stats dd {
+    min-width: 5rem;
   }
 }
 
-/* The illustration under each step. The row stretches its columns (the Flex
-   has alignSecondary="stretch"), the column fills its FlexItem, and the figure
-   takes the leftover height as top margin — so tiles line up along the bottom
-   of the row however long each step's body is. */
-.innovation-detail-step-body {
-  height: 100%;
+/* Partners -------------------------------------------------------------- */
+
+.innovation-detail-partners ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gmh-space-300) var(--gmh-space-800);
+  justify-content: center;
+  list-style: none;
+  margin: 0;
+  max-width: 64rem;
+  padding: 0;
 }
-.innovation-detail-step-figure {
-  margin: auto 0 0;
-  padding-top: var(--gmh-space-600);
-  width: min(100%, 15rem);
+.innovation-detail-partners li {
+  color: var(--gmh-color-on-surface-variant);
+  font: var(--gmh-typescale-title-medium);
+  font-family: var(--gmh-ref-typeface-brand);
 }
-/* The illustrations are navy and gold line art on their own white ground, so
-   the tile is that white in both modes — after dark it reads as a paper card
-   rather than the art going navy-on-navy. The hairline gives it an edge on
-   the light page surface, which is nearly white itself. */
-.innovation-detail-step-figure img {
+.innovation-detail-partners strong {
+  color: var(--gmh-color-tertiary);
+}
+
+/* How do I use it? ------------------------------------------------------ */
+
+/* One column, read downward: a big Buff number, the drawing on its white
+   tile, the instruction. The kit's dotted gold path joins the tiles. */
+.innovation-detail-steps {
+  --step-tile: clamp(6rem, 22vw, 11rem);
+  --step-number: clamp(2rem, 8vw, 5rem);
+  --step-gap: clamp(1rem, 3vw, 2.5rem);
+  --step-path: 4.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--step-path);
+  list-style: none;
+  margin: 0 auto;
+  max-width: 50rem;
+  padding: 0;
+  width: 100%;
+}
+.innovation-detail-step {
+  align-items: center;
+  display: grid;
+  gap: var(--step-gap);
+  grid-template-columns: var(--step-number) var(--step-tile) minmax(0, 1fr);
+  position: relative;
+}
+.innovation-detail-step:not(:has(img)) {
+  grid-template-columns: var(--step-number) minmax(0, 1fr);
+}
+.innovation-detail-step-number {
+  color: var(--gmh-color-tertiary);
+  font-family: var(--gmh-ref-typeface-brand);
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  line-height: 1;
+  text-align: center;
+}
+/* White in both modes: the drawings are navy and gold line art on their own
+   white ground. The padding is the tile's margin around the art. */
+.innovation-detail-step > img {
   aspect-ratio: 1;
-  background: #fff;
-  border-radius: var(--gmh-shape-corner-large);
-  box-shadow:
-    var(--gmh-elevation-level1),
-    0 0 0 var(--gmh-stroke-border) var(--gmh-color-outline-variant);
+  background: white;
+  border-radius: var(--gmh-shape-corner-extra-large);
+  box-shadow: 0 24px 40px -24px black;
   box-sizing: border-box;
   display: block;
   height: auto;
-  /* Several drawings run to their own edges; the padding is the tile's white
-     margin around the art (percentages resolve against the width, so it
-     stays square). */
   padding: 12%;
   width: 100%;
 }
-/* The goal's tile carries the goal node's gold, so the path ends on it. */
-.innovation-detail-step:last-child .innovation-detail-step-figure img {
-  box-shadow:
-    var(--gmh-elevation-level1),
-    0 0 0 0.1875rem var(--gmh-color-surface),
-    0 0 0 0.3125rem var(--gmh-color-gold-rule);
+.innovation-detail-step-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gmh-space-200);
+}
+.innovation-detail-step-copy .text-body-base {
+  color: var(--gmh-color-on-surface-variant);
+}
+.innovation-detail-step:has(img):not(:last-child)::after {
+  background: radial-gradient(circle, var(--gmh-color-tertiary) 1.5px, transparent 2px)
+    50% 0 / 4px 12px repeat-y;
+  content: "";
+  height: calc(var(--step-path) - 1.5rem);
+  left: calc(var(--step-number) + var(--step-gap) + var(--step-tile) / 2);
+  position: absolute;
+  top: calc(100% + 0.75rem);
+  translate: -50% 0;
+  width: 4px;
 }
 
-/* Each tile rises in as it scrolls into view, staggered along the path.
-   Scroll-driven, so no JS and nothing hidden in the server HTML: browsers
-   without view timelines, and anyone who prefers reduced motion, just see
-   the tiles. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .innovation-detail-step-figure {
-      animation: innovation-detail-step-rise linear both;
-      animation-range: entry calc(var(--step-index, 0) * 8%)
-        cover calc(30% + var(--step-index, 0) * 8%);
-      animation-timeline: view();
-    }
-  }
-}
-@keyframes innovation-detail-step-rise {
-  from {
-    opacity: 0;
-    scale: 0.94;
-    translate: 0 1.5rem;
-  }
-}
-
-/* Core components ------------------------------------------------------- */
+/* What's in it? / Where is it used? ------------------------------------- */
 
 /* The kit's glyph on a pale gold wash — the same tile as the index cards. */
 .innovation-detail-icon {
   align-items: center;
   background: color-mix(in srgb, var(--gmh-color-tertiary-container) 24%, var(--gmh-color-surface));
   border-radius: var(--gmh-shape-corner-medium);
-  box-shadow: inset 0 0 0 var(--gmh-stroke-border)
-    color-mix(in srgb, var(--gmh-color-tertiary-container) 35%, var(--gmh-color-surface));
   display: flex;
+  flex: none;
   height: 4rem;
   justify-content: center;
   width: 4rem;
 }
 
-/* Where it's used ------------------------------------------------------- */
-
-.innovation-detail-map {
-  align-items: center;
-  background: var(--gmh-color-secondary-container);
-  border-radius: var(--gmh-shape-corner-small);
-  box-shadow: inset 0 0 0 var(--gmh-stroke-border)
-    color-mix(in srgb, var(--gmh-color-primary) 35%, var(--gmh-color-surface));
-  color: var(--gmh-color-primary);
-  display: flex;
-  justify-content: center;
-  min-height: 22.5rem;
-  padding: var(--gmh-space-600);
-  text-align: center;
-}
-
-.innovation-detail-countries {
-  background: var(--gmh-color-surface);
-  border-radius: var(--gmh-shape-corner-small);
-  box-shadow: inset 0 0 0 var(--gmh-stroke-border)
-    var(--gmh-color-outline-variant);
-  /* Clips the header's fill and the rows' hairlines to the rounded corner. */
-  overflow: hidden;
-}
-
-.innovation-detail-countries-header {
-  background: var(--gmh-color-surface-container-low);
-  border-bottom: var(--gmh-stroke-border) solid
-    var(--gmh-color-outline-variant);
-  padding: var(--gmh-space-400) var(--gmh-space-600);
-}
-
-.innovation-detail-country-list {
+.innovation-detail-sites {
+  display: grid;
+  gap: var(--gmh-space-400);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   list-style: none;
   margin: 0;
   padding: 0;
 }
-
-.innovation-detail-country {
-  border-bottom: var(--gmh-stroke-border) solid
-    var(--gmh-color-outline);
-  padding: var(--gmh-space-300) var(--gmh-space-600);
+.innovation-detail-sites li {
+  align-items: center;
+  background: color-mix(in srgb, white 6%, transparent);
+  border-radius: var(--gmh-shape-corner-large);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, white 16%, transparent);
+  display: flex;
+  gap: var(--gmh-space-400);
+  padding: var(--gmh-space-400);
 }
-.innovation-detail-country:last-child {
-  border-bottom: none;
+.innovation-detail-sites li > div {
+  display: flex;
+  flex-direction: column;
 }
 
-.innovation-detail-flag {
-  font-size: var(--gmh-typescale-body-medium-size);
-  line-height: 1;
+/* How have we tested it? ------------------------------------------------ */
+
+.innovation-detail-testing {
+  display: grid;
+  gap: var(--gmh-space-1200);
+}
+.innovation-detail-challenge {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gmh-space-200);
+  text-align: center;
+}
+.innovation-detail-challenge-eyebrow {
+  color: var(--gmh-color-tertiary);
+  font: var(--gmh-typescale-title-medium);
+}
+.innovation-detail-challenge-value {
+  font-family: var(--gmh-ref-typeface-brand);
+  font-size: clamp(3.5rem, 12vw, 7rem);
+  line-height: 1.05;
+}
+.innovation-detail-challenge small {
+  color: var(--gmh-color-on-surface-variant);
+}
+.innovation-detail-results {
+  display: grid;
+  gap: var(--gmh-space-600);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+/* Five shared rows (head, legend, plot, table, foot), so the plots and their
+   baselines line up across a row of cards whatever each card leaves out. */
+.innovation-detail-result {
+  background: color-mix(in srgb, white 6%, transparent);
+  border-radius: var(--gmh-shape-corner-large);
+  display: grid;
+  grid-row: span 5;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: subgrid;
+  padding: var(--gmh-space-600);
+  row-gap: 0;
+}
+.innovation-detail-result small {
+  color: var(--gmh-color-on-surface-variant);
+}
+.innovation-detail-result-value {
+  color: var(--gmh-color-tertiary);
+  font-family: var(--gmh-ref-typeface-brand);
+  font-size: clamp(2.25rem, 4vw, 3rem);
+  line-height: 1.15;
+}
+.innovation-detail-result-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gmh-space-200);
+}
+.innovation-detail-result-foot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gmh-space-300);
+  grid-row: 5;
+}
+.innovation-detail-result-foot:not(:empty) {
+  padding-top: var(--gmh-space-400);
+}
+.innovation-detail-result .innovation-detail-facts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-/* Evidence base --------------------------------------------------------- */
+/* Charts. The plot's height is fixed here, so nothing moves when Recharts
+   arrives. */
+.innovation-chart {
+  display: grid;
+  grid-row: 2 / span 3;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: subgrid;
+  margin: 0;
+  min-width: 0;
+}
+.innovation-chart-plot {
+  grid-row: 2;
+  height: 15rem;
+  margin-top: var(--gmh-space-300);
+  min-width: 0;
+}
+.innovation-chart-plot .recharts-surface:focus-visible {
+  outline: 2px solid var(--gmh-color-tertiary);
+  outline-offset: 2px;
+}
+.innovation-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  font: var(--gmh-typescale-body-medium);
+  gap: var(--gmh-space-100) var(--gmh-space-600);
+  grid-row: 1;
+  list-style: none;
+  margin: 0;
+  padding: var(--gmh-space-400) 0 0;
+}
+.innovation-chart-legend li {
+  align-items: center;
+  display: flex;
+  gap: var(--gmh-space-200);
+}
+.innovation-chart-legend li::before {
+  background: var(--gmh-color-tertiary-container);
+  border-radius: 2px;
+  content: "";
+  height: 0.75rem;
+  width: 0.75rem;
+}
+.innovation-chart-legend li:nth-child(2)::before {
+  background: var(--gmh-ref-gw-potomac-80);
+}
+.innovation-chart-tooltip {
+  background: var(--gmh-color-fixed-navy-deep);
+  border-radius: var(--gmh-shape-corner-small);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, white 24%, transparent),
+    0 12px 28px -12px black;
+  color: var(--gmh-color-on-surface-variant);
+  display: flex;
+  flex-direction: column;
+  font: var(--gmh-typescale-body-medium);
+  gap: var(--gmh-space-050);
+  padding: var(--gmh-space-300) var(--gmh-space-400);
+}
+.innovation-chart-tooltip strong {
+  color: var(--gmh-color-on-surface);
+}
+.innovation-chart-tooltip i {
+  border-radius: 1px;
+  display: inline-block;
+  height: 3px;
+  margin-right: var(--gmh-space-200);
+  vertical-align: middle;
+  width: 0.75rem;
+}
+.innovation-chart-table {
+  color: var(--gmh-color-on-surface-variant);
+  font: var(--gmh-typescale-body-medium);
+  grid-row: 3;
+  margin-top: var(--gmh-space-300);
+}
+.innovation-chart-table summary {
+  cursor: pointer;
+  width: fit-content;
+}
+.innovation-chart-table > div {
+  margin-top: var(--gmh-space-300);
+  max-height: 16rem;
+  overflow: auto;
+}
+.innovation-chart-table table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.innovation-chart-table caption {
+  padding-bottom: var(--gmh-space-200);
+  text-align: start;
+}
+.innovation-chart-table :is(th, td) {
+  border-top: 1px solid var(--gmh-color-outline-variant);
+  font-weight: inherit;
+  padding: var(--gmh-space-200) var(--gmh-space-400) var(--gmh-space-200) 0;
+  text-align: start;
+}
+.innovation-chart-table td {
+  font-variant-numeric: tabular-nums;
+}
+.innovation-detail-takeaway {
+  margin-inline: auto;
+  max-width: 46rem;
+  text-align: center;
+}
+.innovation-detail-challenge a,
+.innovation-detail-result a {
+  color: inherit;
+  text-decoration-color: var(--gmh-color-tertiary);
+  text-underline-offset: 0.2em;
+}
 
-/* Card horizontal only sets flex-direction; the content column has to be told
-   to take the rest of the row or it shrinks to its text. */
-.innovation-detail-publication > .card-content {
+.innovation-detail-evidence {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gmh-space-600);
+}
+.innovation-detail-evidence > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.innovation-detail-publication {
+  align-items: center;
+  border-top: 1px solid color-mix(in srgb, white 18%, transparent);
+  display: flex;
+  gap: var(--gmh-space-600);
+  padding-block: var(--gmh-space-600);
+}
+.innovation-detail-publication .publication-cover {
+  --publication-cover-size: 4.5rem;
+  flex: none;
+}
+.innovation-detail-publication > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gmh-space-100);
+  min-width: 0;
+}
+.innovation-detail-publication small {
+  color: var(--gmh-color-on-surface-variant);
+}
+.innovation-detail-publication-note {
+  color: var(--gmh-color-tertiary);
+  font: var(--gmh-typescale-label-large);
+}
+.innovation-detail-publication a {
+  color: inherit;
+  text-decoration: none;
+}
+.innovation-detail-publication a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--gmh-color-tertiary);
+  text-underline-offset: 0.2em;
+}
+
+/* Who has used it? ------------------------------------------------------ */
+
+.innovation-detail-story {
+  display: grid;
+  overflow: hidden;
+  padding: 0;
+}
+.innovation-detail-story-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gmh-space-400);
+  padding: clamp(1.5rem, 4vw, 3rem);
+}
+.innovation-detail-story-stats {
+  border-top: 1px solid var(--gmh-color-outline-variant);
+  margin-top: var(--gmh-space-400);
+  padding-top: var(--gmh-space-600);
+}
+.innovation-detail-story-person {
+  align-items: center;
+  background:
+    radial-gradient(90% 70% at 100% 0%, color-mix(in srgb, var(--gmh-color-fixed-gold) 34%, transparent), transparent 70%),
+    var(--gmh-color-fixed-navy);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gmh-space-600);
+  justify-content: center;
+  margin: 0;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  text-align: center;
+}
+.innovation-detail-story-person > img,
+.innovation-detail-monogram {
+  border-radius: 50%;
+  height: 8rem;
+  object-fit: cover;
+  width: 8rem;
+}
+.innovation-detail-monogram {
+  background: var(--gmh-color-tertiary-container);
+  color: var(--gmh-color-on-tertiary-container);
+  display: grid;
+  font-family: var(--gmh-ref-typeface-brand);
+  font-size: 3rem;
+  place-items: center;
+}
+.innovation-detail-story-person blockquote {
+  font: var(--gmh-typescale-headline-medium);
+  font-family: var(--gmh-ref-typeface-brand);
+  font-style: italic;
+  margin: 0;
+  text-wrap: balance;
+}
+.innovation-detail-story-person figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gmh-space-050);
+}
+.innovation-detail-story-org {
+  color: var(--gmh-color-tertiary);
+}
+@media (min-width: 1000px) {
+  .innovation-detail-story {
+    grid-template-columns: 3fr 2fr;
+  }
+}
+
+/* What builds on it? ---------------------------------------------------- */
+
+.innovation-detail-related {
+  align-items: center;
+}
+.innovation-detail-related > .card-content {
   flex: 1;
   min-width: 0;
 }
-
-.innovation-detail-publication > .card-asset {
+.innovation-detail-related > .card-asset {
   flex-shrink: 0;
 }
-
-.innovation-detail-publication-body {
-  min-width: 0;
+.innovation-detail-more {
+  color: var(--gmh-color-primary);
 }
 
-.innovation-detail-publication .publication-cover {
-  --publication-cover-size: 3.75rem;
+/* How do I get it? ------------------------------------------------------ */
+
+.innovation-detail-resources {
+  display: grid;
+  gap: var(--gmh-space-800);
+}
+.innovation-detail-resources > div {
+  display: grid;
+  gap: var(--gmh-space-200);
+  max-width: 44rem;
+}
+.innovation-detail-resources > ul {
+  display: grid;
+  gap: 0 var(--gmh-space-800);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.innovation-detail-resources li a {
+  align-items: center;
+  border-top: 1px solid var(--gmh-color-outline-variant);
+  box-sizing: border-box;
+  color: inherit;
+  display: flex;
+  gap: var(--gmh-space-400);
+  height: 100%;
+  padding-block: var(--gmh-space-400);
+  text-decoration: none;
+}
+.innovation-detail-resources li a > span:last-child {
+  display: flex;
+  flex-direction: column;
+}
+.innovation-detail-resources li a:hover strong {
+  text-decoration: underline;
+  text-decoration-color: var(--gmh-color-gold-rule);
+  text-underline-offset: 0.2em;
+}
+.innovation-detail-resources li small {
+  color: var(--gmh-color-on-surface-variant);
 }
 
-/* Related projects ------------------------------------------------------ */
+/* Closing --------------------------------------------------------------- */
 
-/* The wireframe lifts the card on hover. Card's own `interactionProps` would
- * give it that for free, but it renders an absolutely-positioned overlay
- * anchor that swallows the "View Project" link underneath — so the elevation
- * is visual only and the link stays the click target. */
-.innovation-detail-related {
-  transition:
-    box-shadow 0.2s,
-    transform 0.2s;
+/* A solid Buff panel, where every other page closes on navy. Buff is the
+   same in both modes, so its ink is the fixed navy, buttons included. */
+.innovation-detail-page .innovation-detail-closing {
+  --text-heading-color: currentColor;
+  --gmh-color-primary: var(--gmh-color-fixed-navy);
+  --gmh-color-on-primary: white;
+  --gmh-color-on-surface: var(--gmh-color-fixed-navy);
+  align-items: center;
+  background: linear-gradient(120deg, var(--gmh-color-fixed-gold), var(--gmh-color-fixed-gold-pale));
+  border-radius: var(--gmh-shape-corner-extra-large);
+  color: var(--gmh-color-fixed-navy);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gmh-space-800);
+  justify-content: space-between;
+  padding: clamp(1.5rem, 5vw, 4rem);
 }
-.innovation-detail-related:hover {
-  box-shadow:
-    inset 0 0 0 var(--gmh-stroke-border)
-      var(--gmh-color-outline-variant),
-    var(--gmh-elevation-level5);
-  transform: translateY(-2px);
-}
-
-/* CTA ------------------------------------------------------------------- */
-
-/* Measure cap for the CTA paragraph only — the heading above it runs the full
-   container width so it stays on one line. */
-.innovation-detail-cta-copy {
-  max-width: 34rem;
+.innovation-detail-closing > div:first-child {
+  display: grid;
+  flex: 1 1 24rem;
+  gap: var(--gmh-space-300);
+  max-width: 40rem;
 }

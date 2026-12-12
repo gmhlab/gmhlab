@@ -697,8 +697,6 @@ export const ATLAS_DETAIL: InnovationDetail = {
   ],
   sitesNote:
     "Deployments run the platform themselves; the collaborative holds no participant data.",
-  mapCaption: "Deployment map — four active sites",
-  sitesListHeading: "Active deployments",
   publications: [
     {
       slug: "competency-rating-across-four-languages-a-validation-study",
