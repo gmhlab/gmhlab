@@ -39,10 +39,9 @@ import "./home-page.css";
  * kit's contours behind the copy; a navy stat band carved in by the gold
  * wave, the figures counting up, the partners drifting by in a strip under
  * it; the "care gap" field figure on a glass panel in a lit navy band, as the
- * research lines are; how
+ * research lines are; the interactive world map (./home-map.tsx); how
  * the organisation works (photographs in natural colour); the research lines
- * as tilt cards with kit cover art on a lit band; the interactive world map
- * (./home-map.tsx); a pull quote; and a closing
+ * as tilt cards with kit cover art on a lit band; a pull quote; and a closing
  * lit card over the care rings.
  *
  * Record-driven — see `home-types.ts`. Page content only: the site header and
@@ -93,6 +92,8 @@ export function HomePage({ content }: { content: HomeContent }) {
       )}
 
       {gap && <HomeGapSection gap={gap} />}
+
+      {map && map.projects.length > 0 && <HomeMapSection map={map} />}
 
       {approach && approach.items.length > 0 && (
         <Section padding="1600" className="home-approach-band">
@@ -204,8 +205,6 @@ export function HomePage({ content }: { content: HomeContent }) {
           </Flex>
         </Section>
       )}
-
-      {map && map.projects.length > 0 && <HomeMapSection map={map} />}
 
       {quote && (
         <Section padding="1600">

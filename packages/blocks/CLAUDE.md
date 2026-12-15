@@ -314,8 +314,8 @@ server-safe: the hero rises in through CSS (`lit-enter`), and `useLitReveal`
 marks on-screen elements visible *before* enabling the hidden state.
 Everything is off under `prefers-reduced-motion`.
 
-**The world map** (`home-map.tsx`, 2026-12-12) is the band under the research
-lines: the projects down the side, the world as a field of dots. `content.map`
+**The world map** (`home-map.tsx`, 2026-12-12) is the band under the care-gap
+field (moved up from under the research lines on 2026-12-15, the user's call): the projects down the side, the world as a field of dots. `content.map`
 is the record; `apps/web`'s sites are in `content/home-map-data.ts`.
 
 - **Every light is a real site.** A site gets a `place` only where the
@@ -342,8 +342,10 @@ is the record; `apps/web`'s sites are in `content/home-map-data.ts`.
 - The canvas loop stops itself when nothing moves. `.home-map-card` has a
   `min-height` per breakpoint sized to the longest tagline, so the tour never
   shifts the page; re-measure if a tagline grows.
-- The research band above dusks into the map's deep navy
-  (`.home-focus-band:has(+ .home-map-band)`), so there is no seam.
+- The navy band above dusks into the map's deep navy
+  (`.home-gap-band:has(+ .home-map-band)`; the same rule covers
+  `.home-focus-band` should the map return under the research lines), so
+  there is no seam.
 
 New ui pieces it introduced, all reusable: `TextEyebrow`, `TextBlockquote`, the
 `eyebrow` prop on `TextContentHeading`/`TextContentTitle`, `Image treatment="duotone"`

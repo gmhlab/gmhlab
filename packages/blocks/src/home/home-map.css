@@ -1,6 +1,6 @@
 /* The home page's world map (home-map.tsx). Everything is `home-map-`-prefixed.
  *
- * A navy band like the research lines above it, gone to night: the deep navy
+ * A navy band like the care-gap band above it, gone to night: the deep navy
  * they end on, with the light coming from the land itself. The dots and the
  * lines are drawn on the canvas (home-map-engine.ts); this file is the layout,
  * the lights and labels riding on the map, and the list and card beside it.
@@ -18,8 +18,10 @@
 .home-map-band.section-variant-brand::before {
   content: none;
 }
-/* No aurora: the only light here is the land's. The band above dusks into
-   this one, so the two read as one evening and there is no seam. */
+/* No aurora: the only light here is the land's. The navy band above (the
+   care gap; the research lines, if a page sets the map after them) dusks
+   into this one, so the two read as one evening and there is no seam. */
+.home-gap-band.section-variant-brand:has(+ .home-map-band)::before,
 .home-focus-band.section-variant-brand:has(+ .home-map-band)::before {
   background: linear-gradient(transparent, var(--gmh-color-fixed-navy-deep));
   content: "";
