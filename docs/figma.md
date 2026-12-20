@@ -40,6 +40,73 @@ Light and Dark. Binding a variable to a paint resets that paint's opacity, so
 set opacity *after* `setBoundVariableForPaint`; `Scrim/Navy 40` needed exactly
 that fix.
 
+## Foundations & UI, combined (2026-12-20)
+
+**`ttXInpexyfzTaZoI4VmCzP` ("Foundations and UI")** ([open](https://www.figma.com/design/ttXInpexyfzTaZoI4VmCzP/Foundations-and-UI))
+is the token layer and the `@gmhlab/ui` library in one file, rebuilt from
+the code as it stands. It covers everything GMH - Foundations and GMH - UI
+held, but on the **navy-island model** the standalone GMH Dashboard
+introduced. Blocks comes next, as a separate file. On 2026-12-20 it was checked
+item by item against both old files: every component, variant axis, state,
+variable and text style they held is here. The exceptions are axes that
+modes replace (`Ground=Paper/Brand`, the logo's `Colorway=Navy/White`) and
+the retired `brand-band*` and `navy*` colours. GMH - Foundations and GMH - UI
+can be deleted once Blocks, Apps and Dashboard no longer subscribe to them.
+
+- **Variables, 398 in eight collections**: Palette (159, M3 tonal palettes
+  plus `gw/*`), Color (87 roles, modes **Light / Dark / Navy**), Typography,
+  Shape, Size, State, Motion and Responsive (Mobile / Tablet / Desktop).
+  Every variable's WEB code syntax is its `--gmh-*` name. The `fixed/*`
+  group is for artwork only. The 17 shadcn aliases from `tailwind.css`
+  are under `shadcn/*`, and `utility/text-heading` stands for
+  `--text-heading-color`: primary in Light and Dark, on-surface in Navy.
+  `utility/focus-ring` is `--global-focus-ring-color` (tertiary), and
+  `layout/{container,dialog,tooltip}-max-width` are the `--global-*` widths.
+  `brand-band*`, `navy`, `navy-deep` and `mark-gold` do not exist here.
+  There are 29 text styles and 5 `Elevation/Level` effect styles:
+  - the 15 M3 roles
+  - `Code/Medium`
+  - 13 `Component/*` styles for the component-specific type: Button (XS/LG),
+    Badge, Label, Eyebrow, Blockquote, Emphasis, Stat, Overline, Wordmark,
+    Utility, Nav link.
+- **Pages**: Cover, Getting started (the eight rules, the contrast traps
+  and a map of the file), then:
+  - FOUNDATIONS: Color, Typography, Shape & elevation, Spacing & size,
+    State & motion, Brand marks (`GMH Logo`, `GMH Crest`), Icons.
+  - UI: Buttons, Badges & labels, Form controls, Menus & overlays,
+    Navigation & disclosure, Calendar, Text, Image, Section & layout, Cards,
+    Site chrome (Utility bar, Header Desktop/Mobile, Newsletter signup,
+    Footer), Heroes & panels (Hero Default/Brand/Image, Panel, Card grid),
+    Graphics kit.
+
+  The variant matrices follow the code's states. Button is Variant ×
+  Size (XS/SM/Default/LG) × State (Default/Hover/Focus/Disabled), 112
+  variants. Header has five layouts, including the mobile sheet and the
+  signed-in row.
+
+  Each page ends with its component in Light, Dark and Navy, as instances
+  with the frame's Color mode switched. There are no duplicate Dark frames
+  and no navy variants.
+- **Copy is the site's own**: taglines from `projects-data.ts`, the footer
+  columns and newsletter text from `site-footer.tsx`, and the counts 11
+  projects, 17 countries and 395 publications. No invented copy sits under
+  a real person's name; the dropdown says "My account". The one photo
+  (Image, Panel, the image hero) is the Unsplash `circle-hingoli.jpg` and
+  carries no caption.
+- **Translucency is never a bound paint's own opacity.** A wash, ring or
+  surface mix is a separate layer with layer opacity. Every fading gradient
+  in the graphics kit (the brand shapes' ink falloff, the care rings' and
+  globe's Buff glows, and the mark's clearing) is a bound solid under a
+  black alpha-gradient mask. The clearing was a gradient whose first stop
+  alone was bound, and it rendered white on navy until this was fixed.
+  Audit for gradients with unbound stops after any import.
+- Three traps found while building it. First, cloning a variant drops
+  `componentPropertyReferences`, so re-set them on every variant after
+  cloning. The other two: calling `resize()` after
+  `primaryAxisSizingMode = 'AUTO'` resets the axis to FIXED. That left 15
+  type-scale label columns 10px tall and clipped. TEXT nodes also have no
+  padding properties: pad their wrapper instead.
+
 ## The libraries and the app
 
 All five files live in the GMH Lab team's **GMH Library** folder:
