@@ -46,7 +46,7 @@ that fix.
 is the token layer and the `@gmhlab/ui` library in one file, rebuilt from
 the code as it stands. It covers everything GMH - Foundations and GMH - UI
 held, but on the **navy-island model** the standalone GMH Dashboard
-introduced. Blocks comes next, as a separate file. On 2026-12-20 it was checked
+introduced. Blocks is its own file (next section). On 2026-12-20 it was checked
 item by item against both old files: every component, variant axis, state,
 variable and text style they held is here. The exceptions are axes that
 modes replace (`Ground=Paper/Brand`, the logo's `Colorway=Navy/White`) and
@@ -69,8 +69,10 @@ can be deleted once Blocks, Apps and Dashboard no longer subscribe to them.
   - 13 `Component/*` styles for the component-specific type: Button (XS/LG),
     Badge, Label, Eyebrow, Blockquote, Emphasis, Stat, Overline, Wordmark,
     Utility, Nav link.
-- **Pages**: Cover, Getting started (the eight rules, the contrast traps
-  and a map of the file), then:
+- **Pages**: Cover (the same layout as Blocks': navy, the detailed white
+  mark, the Baskerville title, the Wave divider under the mark, a meta line
+  ending "Library 1 of 2"), Getting started (the eight rules, the contrast
+  traps and a map of the file), then:
   - FOUNDATIONS: Color, Typography, Shape & elevation, Spacing & size,
     State & motion, Brand marks (`GMH Logo`, `GMH Crest`), Icons.
   - UI: Buttons, Badges & labels, Form controls, Menus & overlays,
@@ -106,6 +108,92 @@ can be deleted once Blocks, Apps and Dashboard no longer subscribe to them.
   `primaryAxisSizingMode = 'AUTO'` resets the axis to FIXED. That left 15
   type-scale label columns 10px tall and clipped. TEXT nodes also have no
   padding properties: pad their wrapper instead.
+
+## Blocks (2026-12-21)
+
+**`mu8nnK0dzy9m90C5skh3ec` ("Blocks")** ([open](https://www.figma.com/design/mu8nnK0dzy9m90C5skh3ec/Blocks))
+is `@gmhlab/blocks` rebuilt from the code as it stands, on the same
+navy-island model. It subscribes to Foundations and UI and is built from
+that library's instances (Button, Badge, Input, GMH Logo, Research glyph,
+Contour globe, Care rings…), with every colour, radius and gap bound to its
+variables. It replaces GMH - Blocks and also covers what GMH - Blocks never
+held: News and the whole member workspace.
+
+- **Pages**: Cover (GMH - Blocks' cover layout — navy, the detailed white
+  mark, Baskerville title — with the kit's Wave divider running under the
+  mark), Getting started (what is here, how a page reads, navy
+  as a scope, the invented content, using a block, keeping it faithful),
+  then:
+  - SHARED: Lit (ground, aurora, grain, glass panel and stat, lit action,
+    lit gold text, art tile), Ornaments & scenes (Cover, Scene with the
+    module scenes, photo frames, rules, ornaments, Lesson path), Page hero &
+    CTA (with Breadcrumb and Project mark).
+  - PAGE BLOCKS: Home (including the world map), Projects, Project detail,
+    Publications, Innovations, Innovation detail, Team, Contact, News (the
+    index and the typed article blocks).
+  - SLIDES: Slide header, Slide footer, Brand slide.
+  - DASHBOARD: Shell (sidebar, top bar, command palette, account menu,
+    toasts, skeleton, and the 57 lucide icons the dashboard uses as local
+    `Icon/*` components), Kit & home, Workspace (project rooms, photo
+    library, handbook), Learning, Studios (email signature, slide studio,
+    brand studio, graphics kit), Store & account (plans, cart, locked
+    module, profile, reviews, project admins), Sign in.
+- **Each page** has a doc header naming the source files, then sections of
+  components, each with a description, then Light / Dark / Navy schemes by
+  Color mode. There are no Dark copies. **Blocks only**: page bands and
+  dashboard modules are drawn, whole pages and screens are not — those
+  belong to the apps (the Apps file), so the dashboard pages have no
+  composed module views and Innovation detail keeps only its hero.
+- **The content is invented**: the `apps/docs` corpus (the Halden Centre:
+  HARBOUR, LANTERN, COMPASS, ATLAS, QUARRY, Meridian, Karsa, Vantu…), the
+  core mock seed's four accounts, and invented names. There are no GW
+  records and no real people. Stock photos are captioned as places. The
+  courses are a synthetic "Halden Academy"; learning is off in the app
+  (`EQUIP_ENABLED`), and Learning's doc header says so. The storefront and
+  cart say no payment is taken.
+- **Checked against GMH - Blocks on 2026-12-21**, component by component.
+  Everything it held is here, some of it under the current code name: Topic
+  card is now Route card, Route chip is Topic chip, Featured project is
+  Projects spotlight, Partner tile is Partner name, Gap figure person is Gap
+  figure, People strip and Partner strip are now the partners sections.
+  The project card's Meta rows are its `.project-meta` list (Show method /
+  where / funder / publications). A few components are gone because the
+  code no longer has them: Deployment row, Evidence base row (now Site card
+  and Key publication), and the standalone Section heading (contact's own
+  heading now sits in its bands). Two were retired by the model change:
+  `Brand band ground` (now `Lit ground` with the Navy mode) and `Hero stat`
+  (now `Glass stat`). The check turned up gaps, filled the same day: Page
+  hero's children slot (Show stats → Page hero stats, Show note / Note, as
+  Publications uses it; the card now grows with its content), Team avatar
+  Content = Photo / Monogram, Person card Show role / location / bio,
+  Objective row Rank = None, the Evidence row's citation count, Home hero
+  Show eyebrow / secondary action, Home quote's eyebrow toggle and exposed
+  quote, the innovation intro aside (`Intro aside`: photos, or the gold
+  Cover with a caption, then figures), the `Lit/Card` and `Lit/Card on band`
+  effect styles and the `Component/Team name|tag|toggle` text styles, and
+  text properties on Breadcrumb, Projects toolbar, Track legend, the home
+  bands and CTA, and the contact form and aside.
+  GMH - Blocks can be deleted once Apps and Dashboard stop subscribing to
+  it.
+- **Traps found while building it**:
+  - A variable-bound paint drops its opacity. Set the opacity after
+    binding, then copy the main component's paint opacities onto its
+    instances. Each page was swept that way; the server render (`get_screenshot`)
+    often shows stale solid fills where the plugin's own screenshot is right.
+  - Gradient stops bound to variables ignore alpha. Every fade (photo washes,
+    the article hero, the feature card) is a bound solid under an alpha mask.
+  - A child inside an instance can't be resized, so a block that must vary
+    in height (the photo tile) is fixed-height with its image set to FILL,
+    and the instance is resized instead.
+  - Variant sets share one default per text property, so set each
+    instance's text explicitly.
+  - Instances take the set's name, not the variant's: find a nested
+    instance through `mainComponent.parent.name`.
+  - A helper that throws after creating a node leaves it on the page. Check
+    every page for stray top-level nodes.
+  - `setFileThumbnailNodeAsync` isn't available through the MCP, so the
+    Cover has to be set as the thumbnail by hand (right-click the Cover
+    frame → Set as thumbnail).
 
 ## The libraries and the app
 
