@@ -7,7 +7,20 @@ import {
   type RoomMessage,
   tierAtLeast,
 } from "@gmhlab/core";
-import { Button, cn, externalLinkProps, isExternalHref } from "@gmhlab/ui";
+import {
+  Button,
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogTitle,
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetTitle,
+  cn,
+  externalLinkProps,
+  isExternalHref,
+} from "@gmhlab/ui";
 import {
   BookMarked,
   CheckCircle2,
@@ -775,7 +788,9 @@ export function PhotoLibrary({
 }: PhotoLibraryProps) {
   const [query, setQuery] = useState("");
   const [tag, setTag] = useState<string | null>(null);
+  // The entry outlives `viewing`, so the photo stays up while the box closes.
   const [open, setOpen] = useState<WallEntry | null>(null);
+  const [viewing, setViewing] = useState(false);
   const [uploading, setUploading] = useState(false);
 
   const entries = useMemo<WallEntry[]>(
@@ -891,7 +906,10 @@ export function PhotoLibrary({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.45, ease: EASE, delay: Math.min(i * 0.04, 0.3) }}
-                onClick={() => setOpen(e)}
+                onClick={() => {
+                  setOpen(e);
+                  setViewing(true);
+                }}
                 className="group relative mb-4 block w-full break-inside-avoid overflow-hidden rounded-3xl bg-surface-container-high text-left shadow-level1"
               >
                 {e.mark ? (
@@ -911,124 +929,110 @@ export function PhotoLibrary({
         </motion.div>
       )}
 
-      <AnimatePresence>
+      <Dialog open={viewing} onOpenChange={setViewing}>
         {open && (
-          <motion.div
-            className="fixed inset-0 z-[80] grid place-items-center bg-scrim/80 p-4 backdrop-blur"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setOpen(null)}
-            role="dialog"
-            aria-modal="true"
-            aria-label={open.caption}
+          <DialogContent
+            showCloseButton={false}
+            overlayClassName="bg-scrim/80 supports-backdrop-filter:backdrop-blur"
+            className="max-h-[90vh] gap-0 overflow-y-auto rounded-[28px] bg-surface-container-low p-0 text-base ring-0 sm:max-w-5xl md:grid-cols-[1fr_20rem] md:overflow-hidden"
           >
-            <motion.div
-              className="grid max-h-[90vh] w-full max-w-5xl overflow-hidden rounded-[28px] bg-surface-container-low md:grid-cols-[1fr_20rem]"
-              initial={{ scale: 0.94, y: 20 }}
-              animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.96, opacity: 0 }}
-              transition={{ type: "spring", stiffness: 260, damping: 26 }}
-              onClick={(ev) => ev.stopPropagation()}
-            >
-              <img
-                src={open.src}
-                alt={open.alt}
-                className={cn("max-h-[90vh] w-full object-contain", open.mark ? "min-h-80 bg-white p-12" : "bg-black")}
-              />
-              <div className="flex flex-col gap-4 overflow-y-auto p-6">
-                <div className="flex justify-end">
-                  <button type="button" onClick={() => setOpen(null)} className="rounded-full p-2 hover:bg-surface-container-high" aria-label="Close">
-                    <X className="size-5" />
-                  </button>
+            <img
+              src={open.src}
+              alt={open.alt}
+              className={cn("max-h-[90vh] w-full object-contain", open.mark ? "min-h-80 bg-white p-12" : "bg-black")}
+            />
+            <div className="flex flex-col gap-4 overflow-y-auto p-6">
+              <div className="flex justify-end">
+                <DialogClose render={<Button variant="ghost" size="icon" className="rounded-full" aria-label="Close" />}>
+                  <X className="size-5" />
+                </DialogClose>
+              </div>
+              <DialogTitle className="font-serif text-2xl leading-tight">{open.caption}</DialogTitle>
+              <dl className="space-y-2 text-sm">
+                <div>
+                  <dt className="text-on-surface-variant">Credit</dt>
+                  <dd className="font-semibold">{open.credit}</dd>
                 </div>
-                <h2 className="font-serif text-2xl">{open.caption}</h2>
-                <dl className="space-y-2 text-sm">
-                  <div>
-                    <dt className="text-on-surface-variant">Credit</dt>
-                    <dd className="font-semibold">{open.credit}</dd>
-                  </div>
-                  {open.upload && (
-                    <div>
-                      <dt className="text-on-surface-variant">Uploaded by</dt>
-                      <dd>{open.upload.uploadedBy} · {new Date(open.upload.at).toLocaleDateString()}</dd>
-                    </div>
-                  )}
-                  {open.asset?.licence && (
-                    <div>
-                      <dt className="text-on-surface-variant">Licence</dt>
-                      <dd>{open.asset.licence}</dd>
-                    </div>
-                  )}
-                  {open.asset && (
-                    <div>
-                      <dt className="text-on-surface-variant">Used on</dt>
-                      <dd>
-                        {open.asset.usedOn?.length ? (
-                          <ul className="space-y-0.5">
-                            {open.asset.usedOn.map((u) => (
-                              <li key={u.label}>
-                                {u.href ? (
-                                  <a href={u.href} className="font-semibold text-primary underline-offset-2 hover:underline">
-                                    {u.label}
-                                  </a>
-                                ) : (
-                                  u.label
-                                )}
-                              </li>
-                            ))}
-                          </ul>
-                        ) : (
-                          "Not in use — kept for later"
-                        )}
-                      </dd>
-                    </div>
-                  )}
-                </dl>
-                {open.asset?.note && <p className="text-sm text-on-surface-variant">{open.asset.note}</p>}
                 {open.upload && (
-                  <div className="flex items-center gap-2 rounded-2xl bg-success-container px-3 py-2 text-sm text-on-success-container">
-                    <ShieldCheck className="size-4" aria-hidden /> Consent recorded
+                  <div>
+                    <dt className="text-on-surface-variant">Uploaded by</dt>
+                    <dd>{open.upload.uploadedBy} · {new Date(open.upload.at).toLocaleDateString()}</dd>
                   </div>
                 )}
-                <div className="flex flex-wrap gap-1.5">
-                  {open.tags.map((t) => (
-                    <Chip key={t}>{t}</Chip>
-                  ))}
+                {open.asset?.licence && (
+                  <div>
+                    <dt className="text-on-surface-variant">Licence</dt>
+                    <dd>{open.asset.licence}</dd>
+                  </div>
+                )}
+                {open.asset && (
+                  <div>
+                    <dt className="text-on-surface-variant">Used on</dt>
+                    <dd>
+                      {open.asset.usedOn?.length ? (
+                        <ul className="space-y-0.5">
+                          {open.asset.usedOn.map((u) => (
+                            <li key={u.label}>
+                              {u.href ? (
+                                <a href={u.href} className="font-semibold text-primary underline-offset-2 hover:underline">
+                                  {u.label}
+                                </a>
+                              ) : (
+                                u.label
+                              )}
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        "Not in use — kept for later"
+                      )}
+                    </dd>
+                  </div>
+                )}
+              </dl>
+              {open.asset?.note && <p className="text-sm text-on-surface-variant">{open.asset.note}</p>}
+              {open.upload && (
+                <div className="flex items-center gap-2 rounded-2xl bg-success-container px-3 py-2 text-sm text-on-success-container">
+                  <ShieldCheck className="size-4" aria-hidden /> Consent recorded
                 </div>
-                <div className="mt-auto flex flex-wrap gap-2">
-                  <a href={open.src} download={`${open.caption || "photo"}`} className="inline-flex h-9 items-center rounded-md bg-primary px-4 text-sm font-semibold text-on-primary">
-                    Download
-                  </a>
-                  {open.asset?.source && (
-                    <a
-                      href={open.asset.source}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex h-9 items-center gap-1.5 rounded-md px-3 text-sm font-semibold text-primary hover:bg-surface-container-high"
-                    >
-                      Source <ExternalLink className="size-3.5" aria-hidden />
-                      <span className="sr-only">(opens in a new tab)</span>
-                    </a>
-                  )}
-                  {open.upload && (canModerate || open.upload.uploadedBy === uploaderName) && (
-                    <Button
-                      variant="ghost"
-                      className="text-error"
-                      onClick={async () => {
-                        await onRemove(open.id);
-                        setOpen(null);
-                      }}
-                    >
-                      <Trash2 aria-hidden /> Remove
-                    </Button>
-                  )}
-                </div>
+              )}
+              <div className="flex flex-wrap gap-1.5">
+                {open.tags.map((t) => (
+                  <Chip key={t}>{t}</Chip>
+                ))}
               </div>
-            </motion.div>
-          </motion.div>
+              <div className="mt-auto flex flex-wrap gap-2">
+                <a href={open.src} download={`${open.caption || "photo"}`} className="inline-flex h-9 items-center rounded-md bg-primary px-4 text-sm font-semibold text-on-primary">
+                  Download
+                </a>
+                {open.asset?.source && (
+                  <a
+                    href={open.asset.source}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-md px-3 text-sm font-semibold text-primary hover:bg-surface-container-high"
+                  >
+                    Source <ExternalLink className="size-3.5" aria-hidden />
+                    <span className="sr-only">(opens in a new tab)</span>
+                  </a>
+                )}
+                {open.upload && (canModerate || open.upload.uploadedBy === uploaderName) && (
+                  <Button
+                    variant="ghost"
+                    className="text-error"
+                    onClick={async () => {
+                      await onRemove(open.id);
+                      setViewing(false);
+                    }}
+                  >
+                    <Trash2 aria-hidden /> Remove
+                  </Button>
+                )}
+              </div>
+            </div>
+          </DialogContent>
         )}
-      </AnimatePresence>
+      </Dialog>
 
       <UploadSheet open={uploading} onClose={() => setUploading(false)} onUpload={onUpload} suggestedTags={[...new Set([...suggestedTags, ...tags])]} />
       {note !== null && note !== undefined && <DemoNote>{note}</DemoNote>}
@@ -1091,123 +1095,113 @@ function UploadSheet({
   };
 
   return (
-    <AnimatePresence>
-      {open && (
-        <>
-          <motion.div className="fixed inset-0 z-[70] bg-scrim/40 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
-          <motion.form
-            onSubmit={submit}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Upload photos"
-            className="fixed inset-y-0 right-0 z-[71] flex w-[min(32rem,100vw)] flex-col overflow-y-auto bg-surface-container-low p-6 shadow-level5"
-            initial={{ x: "100%" }}
-            animate={{ x: 0 }}
-            exit={{ x: "100%" }}
-            transition={{ type: "spring", stiffness: 320, damping: 34 }}
+    <Sheet open={open} onOpenChange={(next) => !next && onClose()}>
+      <SheetContent
+        showCloseButton={false}
+        className="gap-0 overflow-y-auto bg-surface-container-low text-base data-[side=right]:w-[min(32rem,100vw)] data-[side=right]:border-l-0 data-[side=right]:sm:max-w-none"
+      >
+        <form onSubmit={submit} className="flex min-h-full flex-col p-6">
+          <div className="mb-6 flex items-center justify-between">
+            <SheetTitle className="font-serif text-2xl">Upload photos</SheetTitle>
+            <SheetClose render={<Button variant="ghost" size="icon" className="rounded-full" aria-label="Close" />}>
+              <X className="size-5" />
+            </SheetClose>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => input.current?.click()}
+            onDragOver={(e) => {
+              e.preventDefault();
+              setOver(true);
+            }}
+            onDragLeave={() => setOver(false)}
+            onDrop={(e) => {
+              e.preventDefault();
+              setOver(false);
+              add(e.dataTransfer.files);
+            }}
+            className={cn(
+              "grid place-items-center rounded-3xl border-2 border-dashed p-8 text-center transition",
+              over ? "border-primary bg-primary/8 scale-[1.01]" : "border-outline-variant hover:border-outline",
+            )}
           >
-            <div className="mb-6 flex items-center justify-between">
-              <h2 className="font-serif text-2xl">Upload photos</h2>
-              <button type="button" onClick={onClose} className="rounded-full p-2 hover:bg-surface-container-high" aria-label="Close">
-                <X className="size-5" />
-              </button>
+            <UploadCloud className="mb-2 size-9 text-primary" aria-hidden />
+            <span className="font-semibold">Drop images here, or browse</span>
+            <span className="text-sm text-on-surface-variant">JPEG or PNG. Large images are resized.</span>
+          </button>
+          <input ref={input} type="file" accept="image/*" multiple hidden onChange={(e) => add(e.target.files)} />
+
+          {files.length > 0 && (
+            <div className="mt-4 grid grid-cols-4 gap-2">
+              {files.map((f, i) => (
+                <div key={f.preview} className="group relative aspect-square overflow-hidden rounded-xl">
+                  <img src={f.preview} alt="" className="size-full object-cover" />
+                  <button
+                    type="button"
+                    onClick={() => setFiles((list) => list.filter((_, j) => j !== i))}
+                    className="absolute right-1 top-1 rounded-full bg-black/60 p-1 text-white opacity-0 transition group-hover:opacity-100 focus-visible:opacity-100"
+                    aria-label="Remove image"
+                  >
+                    <X className="size-3" />
+                  </button>
+                </div>
+              ))}
             </div>
+          )}
 
-            <button
-              type="button"
-              onClick={() => input.current?.click()}
-              onDragOver={(e) => {
-                e.preventDefault();
-                setOver(true);
-              }}
-              onDragLeave={() => setOver(false)}
-              onDrop={(e) => {
-                e.preventDefault();
-                setOver(false);
-                add(e.dataTransfer.files);
-              }}
-              className={cn(
-                "grid place-items-center rounded-3xl border-2 border-dashed p-8 text-center transition",
-                over ? "border-primary bg-primary/8 scale-[1.01]" : "border-outline-variant hover:border-outline",
-              )}
-            >
-              <UploadCloud className="mb-2 size-9 text-primary" aria-hidden />
-              <span className="font-semibold">Drop images here, or browse</span>
-              <span className="text-sm text-on-surface-variant">JPEG or PNG. Large images are resized.</span>
-            </button>
-            <input ref={input} type="file" accept="image/*" multiple hidden onChange={(e) => add(e.target.files)} />
-
-            {files.length > 0 && (
-              <div className="mt-4 grid grid-cols-4 gap-2">
-                {files.map((f, i) => (
-                  <div key={f.preview} className="group relative aspect-square overflow-hidden rounded-xl">
-                    <img src={f.preview} alt="" className="size-full object-cover" />
-                    <button
-                      type="button"
-                      onClick={() => setFiles((list) => list.filter((_, j) => j !== i))}
-                      className="absolute right-1 top-1 rounded-full bg-black/60 p-1 text-white opacity-0 transition group-hover:opacity-100"
-                      aria-label="Remove image"
-                    >
-                      <X className="size-3" />
-                    </button>
-                  </div>
+          <div className="mt-6 space-y-4">
+            {(
+              [
+                ["Caption", caption, setCaption, "What is happening, where"],
+                ["Credit", credit, setCredit, "Photographer or organisation"],
+              ] as const
+            ).map(([label, value, set, ph]) => (
+              <label key={label} className="block">
+                <span className="mb-1.5 block text-sm font-semibold">{label}</span>
+                <input
+                  required
+                  value={value}
+                  placeholder={ph}
+                  onChange={(e) => set(e.target.value)}
+                  className="h-11 w-full rounded-2xl border border-outline-variant bg-surface-container-lowest px-3 text-sm outline-none focus:border-primary"
+                />
+              </label>
+            ))}
+            <div>
+              <span className="mb-1.5 block text-sm font-semibold">Tags</span>
+              <div className="flex flex-wrap gap-1.5">
+                {suggestedTags.map((t) => (
+                  <button
+                    key={t}
+                    type="button"
+                    aria-pressed={tags.includes(t)}
+                    onClick={() => setTags((list) => (list.includes(t) ? list.filter((x) => x !== t) : [...list, t]))}
+                    className={cn("rounded-full px-3 py-1 text-sm", tags.includes(t) ? "bg-primary text-on-primary" : "bg-surface-container-high")}
+                  >
+                    {t}
+                  </button>
                 ))}
               </div>
-            )}
-
-            <div className="mt-6 space-y-4">
-              {(
-                [
-                  ["Caption", caption, setCaption, "What is happening, where"],
-                  ["Credit", credit, setCredit, "Photographer or organisation"],
-                ] as const
-              ).map(([label, value, set, ph]) => (
-                <label key={label} className="block">
-                  <span className="mb-1.5 block text-sm font-semibold">{label}</span>
-                  <input
-                    required
-                    value={value}
-                    placeholder={ph}
-                    onChange={(e) => set(e.target.value)}
-                    className="h-11 w-full rounded-2xl border border-outline-variant bg-surface-container-lowest px-3 text-sm outline-none focus:border-primary"
-                  />
-                </label>
-              ))}
-              <div>
-                <span className="mb-1.5 block text-sm font-semibold">Tags</span>
-                <div className="flex flex-wrap gap-1.5">
-                  {suggestedTags.map((t) => (
-                    <button
-                      key={t}
-                      type="button"
-                      aria-pressed={tags.includes(t)}
-                      onClick={() => setTags((list) => (list.includes(t) ? list.filter((x) => x !== t) : [...list, t]))}
-                      className={cn("rounded-full px-3 py-1 text-sm", tags.includes(t) ? "bg-primary text-on-primary" : "bg-surface-container-high")}
-                    >
-                      {t}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <label className={cn("flex gap-3 rounded-2xl p-4 transition", consent ? "bg-success-container text-on-success-container" : "bg-warning-container text-on-warning-container")}>
-                <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 size-4 accent-current" />
-                <span className="text-sm">
-                  <strong className="block">Consent is recorded</strong>
-                  Everyone identifiable in these photos agreed to their use by the lab, and the consent forms are filed with the project.
-                </span>
-              </label>
             </div>
+            <label className={cn("flex gap-3 rounded-2xl p-4 transition", consent ? "bg-success-container text-on-success-container" : "bg-warning-container text-on-warning-container")}>
+              <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 size-4 accent-current" />
+              <span className="text-sm">
+                <strong className="block">Consent is recorded</strong>
+                Everyone identifiable in these photos agreed to their use by the lab, and the consent forms are filed with the project.
+              </span>
+            </label>
+          </div>
 
-            {error && <p className="mt-4 text-sm text-error">{error}</p>}
-            <div className="mt-auto flex gap-3 pt-6">
-              <Button type="submit" size="lg" className="flex-1" disabled={busy || files.length === 0 || !consent}>
-                {busy ? "Uploading…" : <><CheckCircle2 aria-hidden /> Upload {files.length || ""} photo{files.length === 1 ? "" : "s"}</>}
-              </Button>
-            </div>
-          </motion.form>
-        </>
-      )}
-    </AnimatePresence>
+          {error && <p role="alert" className="mt-4 text-sm text-error">{error}</p>}
+          <div className="mt-auto flex gap-3 pt-6">
+            <Button type="submit" size="lg" className="flex-1" disabled={busy || files.length === 0 || !consent}>
+              {busy ? "Uploading…" : <><CheckCircle2 aria-hidden /> Upload {files.length || ""} photo{files.length === 1 ? "" : "s"}</>}
+            </Button>
+          </div>
+        </form>
+      </SheetContent>
+    </Sheet>
   );
 }
 

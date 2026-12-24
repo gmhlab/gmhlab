@@ -283,6 +283,8 @@
   inset: 0;
   max-width: 100%;
   padding: var(--gmh-space-800) var(--gmh-space-600);
+  /* It covers the whole screen, so it opens at once: no fade or scale. */
+  transition: none;
   translate: none;
   width: 100%;
 }

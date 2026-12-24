@@ -83,6 +83,14 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
   DropdownMenu,
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
@@ -1030,6 +1038,31 @@ export function ComponentsPage() {
                   </DialogFooter>
                 </DialogContent>
               </Dialog>
+            </Spec>
+          </SpecCell>
+          <SpecCell>
+            <Spec label="Sheet (right and left)">
+              <Flex gap="200" wrap>
+                {(["right", "left"] as const).map((side) => (
+                  <Sheet key={side}>
+                    <SheetTrigger render={<Button variant="outline" />}>
+                      Open {side}
+                    </SheetTrigger>
+                    <SheetContent side={side}>
+                      <SheetHeader>
+                        <SheetTitle>Filters</SheetTitle>
+                        <SheetDescription>
+                          Slides in from the {side} edge. Esc or a click outside
+                          closes it.
+                        </SheetDescription>
+                      </SheetHeader>
+                      <SheetFooter>
+                        <SheetClose render={<Button />}>Done</SheetClose>
+                      </SheetFooter>
+                    </SheetContent>
+                  </Sheet>
+                ))}
+              </Flex>
             </Spec>
           </SpecCell>
           <SpecCell>

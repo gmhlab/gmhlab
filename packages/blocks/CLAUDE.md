@@ -436,6 +436,11 @@ rules on purpose**, so know which:
 - **It renders its own chrome.** `DashboardShell` (sidebar, top bar, ⌘K
   palette, toaster) and `AuthScreen` are full-height layouts mounted *instead
   of* the site header and footer, in their own route groups.
+- **Panels over the page are ui's `Sheet` or `Dialog`, never hand-built**: the
+  cart, photo upload and phone menu are sheets; the lightbox and search palette
+  are dialogs. They render in a portal, **outside `.dash`**, so `.dash …` rules
+  and `--dash-*` variables don't reach them: scope such CSS to the piece itself
+  (`.dash-sidebar`).
 
 Everything else holds: records are props (`DashboardModule`, `Course`,
 `PracticeScenario`, `ProjectRoom`, `HandbookSection` in `dashboard-types.ts`;

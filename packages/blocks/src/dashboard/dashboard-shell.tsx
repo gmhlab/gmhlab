@@ -7,7 +7,15 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
+  Button,
+  Dialog,
+  DialogContent,
+  DialogTitle,
   GmhLogo,
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetTitle,
   cn,
 } from "@gmhlab/ui";
 import {
@@ -38,7 +46,7 @@ import {
   X,
 } from "lucide-react";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
-import { type ReactNode, useEffect, useMemo, useState } from "react";
+import { type ReactNode, useEffect, useId, useMemo, useRef, useState } from "react";
 import { GMH_DASHBOARD_COPY } from "../shared/gmh-copy";
 import {
   type DashboardLinkComponent,
@@ -245,6 +253,10 @@ function CommandPalette({
 }) {
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState(0);
+  const input = useRef<HTMLInputElement>(null);
+  const list = useRef<HTMLUListElement>(null);
+  const listId = useId();
+  const optionId = (i: number) => `${listId}-${i}`;
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
     return q ? commands.filter((c) => `${c.label} ${c.hint ?? ""}`.toLowerCase().includes(q)) : commands;
@@ -257,6 +269,11 @@ function CommandPalette({
     }
   }, [open]);
 
+  // Keep the highlighted result in view as the arrow keys move past the fold.
+  useEffect(() => {
+    list.current?.children[index]?.scrollIntoView({ block: "nearest" });
+  }, [index]);
+
   const choose = (c: PaletteCommand | undefined) => {
     if (!c) return;
     onClose();
@@ -264,92 +281,91 @@ function CommandPalette({
   };
 
   return (
-    <AnimatePresence>
-      {open && (
-        <motion.div
-          className="fixed inset-0 z-[80] flex items-start justify-center bg-scrim/40 px-4 pt-[12vh] backdrop-blur-sm"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={onClose}
+    <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
+      <DialogContent
+        showCloseButton={false}
+        initialFocus={input}
+        overlayClassName="bg-scrim/40 supports-backdrop-filter:backdrop-blur-sm"
+        className="lit-panel top-[12vh] block translate-y-0 overflow-hidden p-0 text-base ring-0 sm:max-w-xl"
+      >
+        <DialogTitle className="sr-only">Search modules and actions</DialogTitle>
+        <div className="flex items-center gap-3 border-b border-outline-variant px-4">
+          <Search className="size-4 text-on-surface-variant" aria-hidden />
+          <input
+            ref={input}
+            value={query}
+            role="combobox"
+            aria-expanded={results.length > 0}
+            aria-controls={listId}
+            aria-autocomplete="list"
+            aria-activedescendant={results[index] ? optionId(index) : undefined}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setIndex(0);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "ArrowDown") {
+                e.preventDefault();
+                setIndex((i) => Math.min(results.length - 1, i + 1));
+              } else if (e.key === "ArrowUp") {
+                e.preventDefault();
+                setIndex((i) => Math.max(0, i - 1));
+              } else if (e.key === "Enter") {
+                choose(results[index]);
+              }
+            }}
+            placeholder="Jump to a module or action…"
+            aria-label="Search modules and actions"
+            className="h-14 flex-1 bg-transparent text-base outline-none placeholder:text-on-surface-variant"
+          />
+          <kbd className="rounded-md border border-outline-variant px-1.5 py-0.5 text-[11px] text-on-surface-variant">
+            esc
+          </kbd>
+        </div>
+        {results.length === 0 && (
+          <p role="status" className="px-5 py-8 text-center text-sm text-on-surface-variant">
+            Nothing matches “{query}”.
+          </p>
+        )}
+        <ul
+          ref={list}
+          id={listId}
+          hidden={results.length === 0}
+          className="max-h-[50vh] overflow-y-auto p-2"
+          role="listbox"
+          aria-label="Results"
         >
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Command palette"
-            className="lit-panel w-[min(36rem,100%)] overflow-hidden"
-            initial={{ opacity: 0, y: -12, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.98 }}
-            transition={{ duration: 0.25, ease: EASE }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center gap-3 border-b border-outline-variant px-4">
-              <Search className="size-4 text-on-surface-variant" aria-hidden />
-              <input
-                autoFocus
-                value={query}
-                onChange={(e) => {
-                  setQuery(e.target.value);
-                  setIndex(0);
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === "ArrowDown") {
-                    e.preventDefault();
-                    setIndex((i) => Math.min(results.length - 1, i + 1));
-                  } else if (e.key === "ArrowUp") {
-                    e.preventDefault();
-                    setIndex((i) => Math.max(0, i - 1));
-                  } else if (e.key === "Enter") {
-                    choose(results[index]);
-                  } else if (e.key === "Escape") {
-                    onClose();
-                  }
-                }}
-                placeholder="Jump to a module or action…"
-                aria-label="Search modules and actions"
-                className="h-14 flex-1 bg-transparent text-base outline-none placeholder:text-on-surface-variant"
-              />
-              <kbd className="rounded-md border border-outline-variant px-1.5 py-0.5 text-[11px] text-on-surface-variant">
-                esc
-              </kbd>
-            </div>
-            <ul className="max-h-[50vh] overflow-y-auto p-2" role="listbox" aria-label="Results">
-              {results.length === 0 && (
-                <li className="px-3 py-6 text-center text-sm text-on-surface-variant">Nothing matches “{query}”.</li>
-              )}
-              {results.map((c, i) => {
-                const Icon = c.icon;
-                return (
-                  <li key={c.id} role="option" aria-selected={i === index}>
-                    <button
-                      type="button"
-                      onMouseEnter={() => setIndex(i)}
-                      onClick={() => choose(c)}
-                      className={cn(
-                        "relative isolate flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm",
-                        i === index && "text-on-primary",
-                      )}
-                    >
-                      {i === index && (
-                        <motion.span
-                          layoutId="dash-cmd-pill"
-                          className="absolute inset-0 -z-10 rounded-xl bg-primary"
-                          transition={{ type: "spring", stiffness: 500, damping: 38 }}
-                        />
-                      )}
-                      <Icon className="size-4 shrink-0" aria-hidden />
-                      <span className="flex-1 font-semibold">{c.label}</span>
-                      {c.hint && <span className="truncate text-xs opacity-70">{c.hint}</span>}
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+          {results.map((c, i) => {
+            const Icon = c.icon;
+            return (
+              <li
+                key={c.id}
+                id={optionId(i)}
+                role="option"
+                aria-selected={i === index}
+                onMouseMove={() => setIndex(i)}
+                onClick={() => choose(c)}
+                className={cn(
+                  "relative isolate flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm",
+                  i === index && "text-on-primary",
+                )}
+              >
+                {i === index && (
+                  <motion.span
+                    layoutId="dash-cmd-pill"
+                    className="absolute inset-0 -z-10 rounded-xl bg-primary"
+                    transition={{ type: "spring", stiffness: 500, damping: 38 }}
+                  />
+                )}
+                <Icon className="size-4 shrink-0" aria-hidden />
+                <span className="flex-1 font-semibold">{c.label}</span>
+                {c.hint && <span className="truncate text-xs opacity-70">{c.hint}</span>}
+              </li>
+            );
+          })}
+        </ul>
+      </DialogContent>
+    </Dialog>
   );
 }
 
@@ -461,6 +477,15 @@ export function DashboardShell({
 
   useEffect(() => setDrawer(false), [pathname]);
 
+  // The menu is for screens without the sidebar: close it if the window grows
+  // to lg, or it would sit over the sidebar and keep the page locked.
+  useEffect(() => {
+    const wide = window.matchMedia("(min-width: 1024px)");
+    const onWide = () => wide.matches && setDrawer(false);
+    wide.addEventListener("change", onWide);
+    return () => wide.removeEventListener("change", onWide);
+  }, []);
+
   const commands: PaletteCommand[] = useMemo(
     () => [
       { id: "home", label: "Home", icon: LayoutDashboard, run: () => onNavigate(basePath) },
@@ -512,36 +537,28 @@ export function DashboardShell({
 
         <aside className="sticky top-0 hidden h-screen self-start lg:block">{sidebar()}</aside>
 
-        <AnimatePresence>
-          {drawer && (
-            <>
-              <motion.div
-                className="fixed inset-0 z-[60] bg-scrim/50 backdrop-blur-sm lg:hidden"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                onClick={() => setDrawer(false)}
-              />
-              <motion.aside
-                className="navy fixed inset-y-0 left-0 z-[61] w-[min(var(--dash-sidebar-w),86vw)] lg:hidden"
-                initial={{ x: "-100%" }}
-                animate={{ x: 0 }}
-                exit={{ x: "-100%" }}
-                transition={{ type: "spring", stiffness: 340, damping: 34 }}
-              >
-                <button
-                  type="button"
-                  onClick={() => setDrawer(false)}
-                  className="absolute right-3 top-4 z-10 rounded-full p-2 text-on-surface hover:bg-white/10"
+        <Sheet open={drawer} onOpenChange={setDrawer}>
+          <SheetContent
+            side="left"
+            showCloseButton={false}
+            className="navy gap-0 text-base data-[side=left]:w-[min(17.5rem,86vw)] data-[side=left]:border-r-0"
+          >
+            <SheetTitle className="sr-only">Workspace menu</SheetTitle>
+            <SheetClose
+              render={
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="absolute right-3 top-4 z-10 rounded-full"
                   aria-label="Close menu"
-                >
-                  <X className="size-5" />
-                </button>
-                {sidebar(() => setDrawer(false))}
-              </motion.aside>
-            </>
-          )}
-        </AnimatePresence>
+                />
+              }
+            >
+              <X className="size-5" />
+            </SheetClose>
+            {sidebar(() => setDrawer(false))}
+          </SheetContent>
+        </Sheet>
 
         <div className="min-w-0">
           <header className="sticky top-0 z-40 flex items-center gap-2 border-b border-outline-variant/50 bg-surface/70 px-4 py-3 backdrop-blur-xl sm:px-6 lg:px-10">

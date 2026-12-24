@@ -228,6 +228,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .dash-sidebar,
+  .dash-sidebar::before,
   .dash *,
   .dash *::before,
   .dash *::after {
@@ -239,7 +241,9 @@
 /* The GMH mark on the navy sidebar: white ink, a little smaller. logo.css
    sets the roles on `.logo-gmh > svg` itself (and again under .dark), so the
    override targets the svg, with enough specificity to beat both. */
-.dash .dash-sidebar-brand .logo-gmh > svg {
+/* Scoped to the sidebar, not `.dash`: the phone menu renders in a portal,
+   outside the `.dash` wrapper. */
+.dash-sidebar .dash-sidebar-brand .logo-gmh > svg {
   --logo-gmh-height: 2.25rem;
   --logo-mark-ink: var(--gmh-color-on-surface);
 }

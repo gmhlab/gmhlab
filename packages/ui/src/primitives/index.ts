@@ -20,6 +20,7 @@ export * from "./navigation-menu";
 export * from "./radio-group";
 export * from "./select"
 export * from "./separator";
+export * from "./sheet";
 export * from "./slider";
 export * from "./switch";
 export * from "./text/text";

@@ -28,6 +28,17 @@ then rename this section to the new version with today's date and open a fresh
 
 ### Added
 
+- `ui` — `Sheet` (shadcn's, with the GMH motion and scrim): a panel from an edge.
+  `blocks`' `DashboardCart` is built on it, so Esc closes it, focus stays inside
+  and returns to the button that opened it, and the page behind stops scrolling.
+- `blocks` — the workspace's other hand-built panels now stand on the same
+  primitives: the photo upload form and phone menu on `Sheet`, the photo
+  lightbox and search palette on `Dialog`. Esc closes each one, focus stays
+  inside and returns where it was, and the page behind neither scrolls nor
+  reads out. The search palette announces its highlighted result, and the
+  phone menu closes if the window widens to show the sidebar.
+- `ui` — `DialogContent` takes `overlayClassName`, and `Dialog` now fades and
+  scales: its old animation classes came from a package we don't install.
 - `ui` — `AspectRatio` (shadcn's) and `Duotone`, the graphics kit's navy/gold
   photo treatment.
 
