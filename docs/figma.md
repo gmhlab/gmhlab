@@ -75,7 +75,8 @@ can be deleted once Blocks, Apps and Dashboard no longer subscribe to them.
   traps and a map of the file), then:
   - FOUNDATIONS: Color, Typography, Shape & elevation, Spacing & size,
     State & motion, Brand marks (`GMH Logo`, `GMH Crest`), Icons.
-  - UI: Buttons, Badges & labels, Form controls, Menus & overlays,
+  - UI: Buttons, Badges & labels, Form controls, Menus & overlays (`Sheet`,
+    Side = Right/Left/Top/Bottom, and `Sheet overlay` added 2026-12-24),
     Navigation & disclosure, Calendar, Text, Images (`Aspect ratio`, `Duotone`),
     Section & layout, Cards,
     Site chrome (Utility bar, Header Desktop/Mobile, Newsletter signup,
