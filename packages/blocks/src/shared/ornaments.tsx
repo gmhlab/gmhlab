@@ -1,4 +1,4 @@
-import { BrandShape, type BrandShapeName, FigureBand, Image, ResearchGlyph, cn } from "@gmhlab/ui";
+import { BrandShape, type BrandShapeName, Duotone, FigureBand, ResearchGlyph, cn } from "@gmhlab/ui";
 import { Camera } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
 import type { LitArt } from "./lit";
@@ -183,7 +183,9 @@ export function PhotoFrame({
     <div className={cn("lit-photo relative size-full overflow-hidden", crop)}>
       {src ? (
         duotone ? (
-          <Image src={src} alt={alt} treatment="duotone" aspectRatio="fill" variant="default" className="!h-full" />
+          <Duotone>
+            <img src={src} alt={alt} />
+          </Duotone>
         ) : (
           <img src={src} alt={alt} className="size-full object-cover" />
         )

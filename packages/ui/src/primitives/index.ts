@@ -1,4 +1,5 @@
 export * from "./accordion";
+export * from "./aspect-ratio";
 export * from "./avatar";
 export * from "./badge";
 export * from "./button"
@@ -8,7 +9,6 @@ export * from "./dialog";
 export * from "./dropdown-menu";
 export * from "./field";
 export * from "./icon/icon";
-export * from "./image/image";
 export * from "./input";
 export * from "./input-group";
 export * from "./kbd";

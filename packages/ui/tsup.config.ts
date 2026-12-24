@@ -12,8 +12,7 @@ export default defineConfig({
   },
   esbuildOptions(options) {
     options.loader = {
-      ".css": "copy",
-      ".svg": "dataurl"
+      ".css": "copy"
     }
   }
 })

@@ -287,8 +287,6 @@ function Steps({ detail }: { detail: InnovationDetail }) {
           <span className="innovation-detail-step-number" aria-hidden="true">
             {index + 1}
           </span>
-          {/* A plain `<img>` with its intrinsic size, rather than the `Image`
-              primitive, whose fade-in waits on a load event. */}
           {step.image ? (
             <img
               alt={step.image.alt}

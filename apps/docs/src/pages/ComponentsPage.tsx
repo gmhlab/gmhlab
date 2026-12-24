@@ -37,14 +37,15 @@ import {
   ButtonGroup,
   ButtonGroupSeparator,
   ButtonGroupText,
+  AspectRatio,
   BRAND_SHAPES,
   BrandShape,
   CareRings,
   ContourGlobe,
+  Duotone,
   FigureBand,
   GmhCrestLogo,
   GmhLogo,
-  Image,
   PathwayRule,
   RESEARCH_GLYPHS,
   ResearchGlyph,
@@ -1306,63 +1307,37 @@ export function ComponentsPage() {
       <Demo
         id="images"
         title="Images"
-        description="Aspect ratios, sizes, variants, and the built-in loading placeholder."
+        description="A plain img in an AspectRatio, and the brand Duotone treatment."
       >
         <SpecRow type="third">
           <SpecCell>
-            <Spec label='aspectRatio="1-1"'>
-              <Image
-                src={img("sq", 400, 400)}
-                alt="Square"
-                aspectRatio="1-1"
-                size="medium"
-              />
+            <Spec label='AspectRatio ratio={1}'>
+              <AspectRatio ratio={1} className="overflow-hidden rounded-sm">
+                <img src={img("sq", 400, 400)} alt="Square" className="size-full object-cover" />
+              </AspectRatio>
             </Spec>
           </SpecCell>
           <SpecCell>
-            <Spec label='aspectRatio="16-9"'>
-              <Image
-                src={img("wide", 640, 360)}
-                alt="Wide"
-                aspectRatio="16-9"
-                size="medium"
-              />
+            <Spec label='AspectRatio ratio={16 / 9}'>
+              <AspectRatio ratio={16 / 9} className="overflow-hidden rounded-sm">
+                <img src={img("wide", 640, 360)} alt="Wide" className="size-full object-cover" />
+              </AspectRatio>
             </Spec>
           </SpecCell>
           <SpecCell>
-            <Spec label='aspectRatio="4-3"'>
-              <Image
-                src={img("std", 640, 480)}
-                alt="Standard"
-                aspectRatio="4-3"
-                size="medium"
-              />
+            <Spec label='AspectRatio ratio={4 / 3}'>
+              <AspectRatio ratio={4 / 3} className="overflow-hidden rounded-sm">
+                <img src={img("std", 640, 480)} alt="Standard" className="size-full object-cover" />
+              </AspectRatio>
             </Spec>
           </SpecCell>
           <SpecCell>
-            <Spec label='variant="default" (no radius)'>
-              <Image
-                src={img("sharp", 640, 360)}
-                alt="Sharp corners"
-                aspectRatio="16-9"
-                size="medium"
-                variant="default"
-              />
-            </Spec>
-          </SpecCell>
-          <SpecCell>
-            <Spec label='size="small"'>
-              <Image
-                src={img("small", 320, 240)}
-                alt="Small"
-                aspectRatio="4-3"
-                size="small"
-              />
-            </Spec>
-          </SpecCell>
-          <SpecCell>
-            <Spec label="no src (loading placeholder)">
-              <Image alt="Placeholder" aspectRatio="16-9" size="medium" />
+            <Spec label='Duotone in an AspectRatio'>
+              <AspectRatio ratio={4 / 3} className="overflow-hidden rounded-sm">
+                <Duotone>
+                  <img src={img("duo", 640, 480)} alt="Duotone" />
+                </Duotone>
+              </AspectRatio>
             </Spec>
           </SpecCell>
         </SpecRow>
@@ -1469,18 +1444,19 @@ export function ComponentsPage() {
 
         <SpecRow>
           <SpecCell>
-            <Spec label='Card direction="horizontal" with an Image asset'>
+            <Spec label='Card direction="horizontal" with an image asset'>
               <Card
                 variant="stroke"
                 padding="600"
                 direction="horizontal"
                 asset={
-                  <Image
-                    src={img("cardh", 640, 480)}
-                    alt=""
-                    aspectRatio="4-3"
-                    size="fill"
-                  />
+                  <AspectRatio ratio={4 / 3} className="w-full overflow-hidden rounded-sm">
+                    <img
+                      src={img("cardh", 640, 480)}
+                      alt=""
+                      className="size-full object-cover"
+                    />
+                  </AspectRatio>
                 }
               >
                 <TextHeading>Horizontal card</TextHeading>
@@ -1614,12 +1590,13 @@ export function ComponentsPage() {
                 rating={4.8}
                 description="Closed-back reference headphones with a flat response curve and a detachable cable."
                 asset={
-                  <Image
-                    src={img("product", 640, 480)}
-                    alt="Studio Headphones"
-                    aspectRatio="4-3"
-                    className="product-info-card-asset"
-                  />
+                  <AspectRatio ratio={4 / 3} className="w-full overflow-hidden rounded-sm">
+                    <img
+                      src={img("product", 640, 480)}
+                      alt="Studio Headphones"
+                      className="size-full object-cover"
+                    />
+                  </AspectRatio>
                 }
               />
             </FlexItem>

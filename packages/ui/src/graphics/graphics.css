@@ -350,6 +350,44 @@
   .graphic-ring-2 { animation-delay: 0.15s; }
   .graphic-ring-3 { animation-delay: 0.3s; }
 }
+/* Duotone: a grayscale photo multiplied onto gold, then navy laid over with
+   `lighten`, so the darks go navy and the lights stay gold. `isolation` keeps
+   the blend inside the wrapper. Slow, eased zoom on hover of the wrapper or of
+   any card or link containing it. */
+.graphic-duotone {
+  background: var(--gmh-color-tertiary-container);
+  display: block;
+  height: 100%;
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+
+  &::after {
+    background: var(--gmh-color-fixed-navy);
+    content: "";
+    inset: 0;
+    mix-blend-mode: lighten;
+    pointer-events: none;
+    position: absolute;
+  }
+
+  > img {
+    display: block;
+    filter: grayscale(1) contrast(1.08) brightness(1.04);
+    height: 100%;
+    mix-blend-mode: multiply;
+    object-fit: cover;
+    transition: transform 1.1s var(--global-ease-out);
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .graphic-duotone:hover > img,
+  :is(a, .card):hover .graphic-duotone > img {
+    transform: scale(1.045);
+  }
+}
 @keyframes graphic-draw {
   from { stroke-dashoffset: 1; }
   to { stroke-dashoffset: 0; }

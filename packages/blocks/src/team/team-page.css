@@ -97,9 +97,12 @@
 
 /* Several source headshots are 4:5 portraits; bias the square crop upward so
  * it keeps the face rather than the shoulders. */
-.team-avatar .image {
+.team-photo {
+  display: block;
   height: 100%;
+  object-fit: cover;
   object-position: center 25%;
+  width: 100%;
 }
 
 .team-monogram {

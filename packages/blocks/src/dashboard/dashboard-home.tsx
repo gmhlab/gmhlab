@@ -8,7 +8,7 @@ import {
   courseCompletion,
   planAtLeast,
 } from "@gmhlab/core";
-import { Button, ContourGlobe, GmhLogo, Image, PhotoBackdrop, cn } from "@gmhlab/ui";
+import { Button, ContourGlobe, Duotone, GmhLogo, PhotoBackdrop, cn } from "@gmhlab/ui";
 import { ArrowRight, Check, ShoppingBag, Sparkles } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useMemo, useState } from "react";
@@ -357,7 +357,9 @@ export function DashboardHome({
                   <TiltCard className="lit-panel group relative isolate flex h-full flex-col gap-4 overflow-hidden p-5">
                     {course.image && (
                       <div className="lit-card-photo" aria-hidden>
-                        <Image src={course.image} alt="" treatment="duotone" aspectRatio="fill" variant="default" className="!h-full" />
+                        <Duotone>
+                          <img src={course.image} alt="" />
+                        </Duotone>
                       </div>
                     )}
                     <div className="flex items-center gap-4">

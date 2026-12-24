@@ -76,7 +76,8 @@ can be deleted once Blocks, Apps and Dashboard no longer subscribe to them.
   - FOUNDATIONS: Color, Typography, Shape & elevation, Spacing & size,
     State & motion, Brand marks (`GMH Logo`, `GMH Crest`), Icons.
   - UI: Buttons, Badges & labels, Form controls, Menus & overlays,
-    Navigation & disclosure, Calendar, Text, Image, Section & layout, Cards,
+    Navigation & disclosure, Calendar, Text, Images (`Aspect ratio`, `Duotone`),
+    Section & layout, Cards,
     Site chrome (Utility bar, Header Desktop/Mobile, Newsletter signup,
     Footer), Heroes & panels (Hero Default/Brand/Image, Panel, Card grid),
     Graphics kit.
@@ -93,7 +94,7 @@ can be deleted once Blocks, Apps and Dashboard no longer subscribe to them.
   columns and newsletter text from `site-footer.tsx`, and the counts 11
   projects, 17 countries and 395 publications. No invented copy sits under
   a real person's name; the dropdown says "My account". The one photo
-  (Image, Panel, the image hero) is the Unsplash `circle-hingoli.jpg` and
+  (Images, Panel, the image hero) is the Unsplash `circle-hingoli.jpg` and
   carries no caption.
 - **Translucency is never a bound paint's own opacity.** A wash, ring or
   surface mix is a separate layer with layer opacity. Every fading gradient

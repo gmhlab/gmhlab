@@ -517,7 +517,7 @@ the page shows (`DemoNote`).
   corner, behind content) or **cover art** (`Cover`: a shape cropped large off
   the bottom-right, or a glyph big-and-faint behind a crisp one, plus an icon
   badge) — never a small centred icon. Blob, arch, pill and bracket are
-  **photo frames** (`PhotoFrame`, through ui's `Image` duotone); with no photo
+  **photo frames** (`PhotoFrame`, through ui's `Duotone`); with no photo
   they show a labelled "Photo to come" placeholder, never a stock stand-in.
   Dividers: `WaveRule` (the wave as a rule, no carve), `FigureRule` (the
   figure band, faded), `LessonPath` (the pathway rule as progress: one node

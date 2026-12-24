@@ -4,11 +4,11 @@ import { useMediaQuery } from "../../hooks";
 import { IconStar } from "../../icons";
 import { Flex } from "../../layouts";
 import {
+  AspectRatio,
   Avatar,
   AvatarFallback,
   AvatarImage,
   Button,
-  Image,
   Text,
   TextHeading,
   TextList,
@@ -327,12 +327,13 @@ export function productToProductInfoCardProps(
     description: product.description,
     rating: product.rating,
     asset: (
-      <Image
-        src={product.imageUrl}
-        alt={product.name}
-        aspectRatio="4-3"
-        className="product-info-card-asset"
-      />
+      <AspectRatio ratio={4 / 3} className="w-full overflow-hidden rounded-sm">
+        <img
+          src={product.imageUrl}
+          alt={product.name}
+          className="size-full object-cover"
+        />
+      </AspectRatio>
     ),
   };
 }
@@ -368,10 +369,9 @@ export function ProductInfoCardSkeleton({}: {}) {
       direction="vertical"
       variant="stroke"
       asset={
-        <Image
-          aspectRatio="4-3"
-          alt="Placeholder image"
-          className="product-info-card-asset"
+        <AspectRatio
+          ratio={4 / 3}
+          className="w-full rounded-sm bg-surface-container-low"
         />
       }
     >

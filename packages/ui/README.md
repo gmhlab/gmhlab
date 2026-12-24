@@ -44,7 +44,7 @@ export function Example() {
 The package deliberately contains two, and it matters which one you're extending:
 
 - **shadcn/Tailwind primitives** (`Button`, `Dialog`, `DropdownMenu`, `Input`, `Accordion`, …) — Tailwind v4 utilities via `class-variance-authority`, themed by the Tailwind color variables. These emit `data-slot` attributes and **no semantic class name**: target `[data-slot="navigation-menu"]`, not `.navigation`.
-- **Layout primitives** (`Flex`, `Grid`, `Section`, `Image`) — plain co-located CSS driven by `--gmh-*` tokens and component-local custom properties. Note `Flex` emits the class **`flex-gmh`**, and `Grid` emits `grid-gmh`.
+- **Layout primitives** (`Flex`, `Grid`, `Section`) — plain co-located CSS driven by `--gmh-*` tokens and component-local custom properties. Note `Flex` emits the class **`flex-gmh`**, and `Grid` emits `grid-gmh`.
 
 ## Gotchas
 

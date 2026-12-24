@@ -247,13 +247,6 @@
     0 0 80px -20px color-mix(in srgb, var(--gmh-color-fixed-gold) 60%, transparent);
   overflow: hidden;
 }
-.home-hero-image {
-  aspect-ratio: 4 / 5;
-  display: block;
-  height: auto;
-  object-fit: cover;
-  width: 100%;
-}
 .home-hero-figure .home-caption {
   color: color-mix(in srgb, var(--gmh-color-on-surface) 75%, transparent);
   margin-top: var(--gmh-space-300);
@@ -484,13 +477,10 @@
   color: var(--gmh-color-fixed-navy-deep);
 }
 
-/* Without a treatment `Image` is the bare img (no wrapper), so it is sized
-   and cropped directly. */
+/* Its AspectRatio wrapper sets the 4:5 shape. */
 .home-approach-image {
-  aspect-ratio: 4 / 5;
-  border-radius: 0;
   display: block;
-  height: auto;
+  height: 100%;
   object-fit: cover;
   transition: scale 1.2s var(--gmh-motion-easing-emphasized-decelerate);
   width: 100%;
@@ -637,13 +627,6 @@
 }
 .home-focus-link:hover .home-arrow-link {
   border-color: var(--gmh-color-gold-rule);
-}
-
-/* ── Pull quote ─────────────────────────────────────────────────────── */
-
-/* The photo is cropped to the kit's blob. */
-.home-quote-art .image {
-  aspect-ratio: 1;
 }
 
 /* ── Partners ───────────────────────────────────────────────────────── */

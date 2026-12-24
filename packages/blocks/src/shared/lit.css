@@ -540,9 +540,6 @@
   opacity: 0.45;
   transform: scale(1.04);
 }
-.lit-card-photo .image-duotone {
-  height: 100%;
-}
 
 /* The mark heading the home hero, like a letterhead: the simple drawing (the
    detailed one's coastlines turn to noise at this size), white ink on the

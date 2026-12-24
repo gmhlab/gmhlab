@@ -1,11 +1,12 @@
 import {
   externalLinkProps,
+  AspectRatio,
   Button,
   CareRings,
   ContourGlobe,
+  Duotone,
   Flex,
   GmhMark,
-  Image,
   PhotoBackdrop,
   Section,
   StatsCard,
@@ -108,13 +109,15 @@ export function HomePage({ content }: { content: HomeContent }) {
                 >
                   {item.image && (
                     <figure className="home-approach-figure">
-                      <Image
-                        aspectRatio="natural"
-                        className="home-approach-image"
-                        src={item.image.src}
-                        alt={item.image.alt}
-                        loading="lazy"
-                      />
+                      <AspectRatio ratio={4 / 5}>
+                        <img
+                          className="home-approach-image"
+                          src={item.image.src}
+                          alt={item.image.alt}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </AspectRatio>
                       <span className="home-approach-index" aria-hidden="true">
                         {String(i + 1).padStart(2, "0")}
                       </span>
@@ -212,13 +215,16 @@ export function HomePage({ content }: { content: HomeContent }) {
             <div className="home-split home-split-quote">
               {quote.image && (
                 <div className="lit-reveal home-quote-art graphic-mask-blob">
-                  <Image
-                    treatment="duotone"
-                    aspectRatio="1-1"
-                    src={quote.image.src}
-                    alt={quote.image.alt}
-                    loading="lazy"
-                  />
+                  <AspectRatio ratio={1}>
+                    <Duotone>
+                      <img
+                        src={quote.image.src}
+                        alt={quote.image.alt}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </Duotone>
+                  </AspectRatio>
                 </div>
               )}
               <Flex direction="column" gap="600" className="lit-reveal">
@@ -348,13 +354,14 @@ function HomeHeroSection({ hero }: { hero: HomeContent["hero"] }) {
               style={{ "--lit-i": 2 } as CSSProperties}
             >
               <div className="home-hero-frame">
-                <Image
-                  aspectRatio="natural"
-                  className="home-hero-image"
-                  src={hero.image.src}
-                  alt={hero.image.alt}
-                  fetchPriority="high"
-                />
+                <AspectRatio ratio={4 / 5}>
+                  <img
+                    className="size-full object-cover"
+                    src={hero.image.src}
+                    alt={hero.image.alt}
+                    fetchPriority="high"
+                  />
+                </AspectRatio>
               </div>
               {hero.image.caption && (
                 <figcaption className="home-caption">

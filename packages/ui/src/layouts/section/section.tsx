@@ -1,5 +1,4 @@
 import clsx from "clsx";
-import { Image } from "../../primitives/image/image";
 import { ComponentPropsWithoutRef } from "react";
 import "./section.css";
 
@@ -45,14 +44,7 @@ export function Section({
   );
   const image =
     props.variant === "image" ? (
-      <Image
-        alt="Background image"
-        role="presentation"
-        src={props.src}
-        size="fill"
-        aspectRatio="fill"
-        className="section-image"
-      />
+      <img alt="" src={props.src} className="section-image" />
     ) : null;
   switch (elementType) {
     case "section":

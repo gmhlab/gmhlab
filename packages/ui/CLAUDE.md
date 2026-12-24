@@ -52,10 +52,10 @@ not a readable pill.
 
 ## Two component styling systems coexist in `@gmhlab/ui`
 
-Be deliberate about which one you're extending. `src/primitives/` components are now mostly **flat single files** (`src/primitives/button.tsx`) — only `icon`, `image`, `logo`, and `text` keep their own subdir; the `layouts/` and `compositions/` groups still use per-component directories (`src/<group>/<name>/<name>.tsx`):
+Be deliberate about which one you're extending. `src/primitives/` components are now mostly **flat single files** (`src/primitives/button.tsx`) — only `icon`, `logo`, and `text` keep their own subdir; the `layouts/` and `compositions/` groups still use per-component directories (`src/<group>/<name>/<name>.tsx`):
 
 1. **shadcn/Tailwind primitives** (most of `src/primitives/` — button, dialog, dropdown-menu, input, navigation, accordion, …) — Tailwind v4 utility classes via `class-variance-authority` (`cva`), merged with `cn()` (`clsx` + `tailwind-merge`) from `src/lib/utils.ts`. Built on `@base-ui/react` (`button`, `dialog`, `dropdown-menu` — composition via the `render` prop) plus `radix-ui`/`react-aria-components` elsewhere, with `data-slot`/`data-variant`/`data-size` attributes for styling hooks. Theme is driven by the Tailwind color vars in `tailwind.css`.
-2. **CSS layout/primitive components** (`src/layouts/` — `flex`, `grid`, `section`; plus `src/primitives/image`) — plain co-located `*.css` files imported directly by each `.tsx`, driven by `--gmh-*` tokens and component-local CSS custom properties (e.g. `--flex-*`). Props map to BEM-ish class names (`flex-gap-600`, `section-variant-stroke`). Not Tailwind-based.
+2. **CSS layout/primitive components** (`src/layouts/` — `flex`, `grid`, `section`) — plain co-located `*.css` files imported directly by each `.tsx`, driven by `--gmh-*` tokens and component-local CSS custom properties (e.g. `--flex-*`). Props map to BEM-ish class names (`flex-gap-600`, `section-variant-stroke`). Not Tailwind-based.
 
 **Selector traps when writing CSS against these**, all of which fail silently — the rule simply never matches, or the layout quietly does the wrong thing:
 
@@ -91,7 +91,7 @@ Per `README.md`, add components from the consuming app and they land in `package
 pnpm dlx shadcn@latest add button -c apps/docs
 ```
 
-shadcn config (`style: base-vega` — the Base UI variant, which is what `button`/`dialog`/`dropdown-menu` were pulled from; `radix-vega` would give you Radix-based versions of the same components — `baseColor: neutral`, lucide icons) and the `@gmhlab/ui` aliases (`utils: @gmhlab/ui/lib/utils`, `ui: @gmhlab/ui/components`) live in `components.json` files kept under `.files/` (a gitignored working-files scratch dir — `.files` is in `.gitignore`). After adding a component, keep it as a **flat** `src/primitives/<name>.tsx` file (the current convention — only `icon`/`image`/`logo`/`text` retain their own subdirs), export it from `src/primitives/index.ts`, and rebuild `ui`.
+shadcn config (`style: base-vega` — the Base UI variant, which is what `button`/`dialog`/`dropdown-menu` were pulled from; `radix-vega` would give you Radix-based versions of the same components — `baseColor: neutral`, lucide icons) and the `@gmhlab/ui` aliases (`utils: @gmhlab/ui/lib/utils`, `ui: @gmhlab/ui/components`) live in `components.json` files kept under `.files/` (a gitignored working-files scratch dir — `.files` is in `.gitignore`). After adding a component, keep it as a **flat** `src/primitives/<name>.tsx` file (the current convention — only `icon`/`logo`/`text` retain their own subdirs), export it from `src/primitives/index.ts`, and rebuild `ui`.
 
 Three wrinkles when adding or editing exports:
 
@@ -131,6 +131,10 @@ Ported from the designer's "GMH Graphics Kit — v1" (the bundled HTML lives in 
 - **Every `Section variant="brand"` except the footer and the home stats and research bands carries the contour texture** (footers.css, `.home-stats-band` and `.home-focus-band` switch it off with `::before { content: none }`) as a `::before` (mask `--graphic-contour-mask` from graphics.css, on-brand ink, top 28rem), and is `isolation: isolate`. Don't give brand sections another `::before`. `.graphic-contours` applies the same texture to any element (the glyph panels on the home research cards and the innovation detail hero).
 - **`WaveDivider`** is the first child of a brand section that follows a light one; it carves the band's top in `--graphic-wave-fill` (default page surface; `.innovations-page` sets the neutral hero surface) and the section adds top padding for it.
 - **Where it is applied**: since 2026-11-08 every public hero and closing CTA is a **lit** card (the member workspace's look, shared through `@gmhlab/blocks`' `shared/lit.css` — see `packages/blocks/CLAUDE.md`). With a photo (`PageHero` `heroImage`, `ProjectDetail.heroImage`, `InnovationDetail.heroImage`) the hero overrides `PhotoBackdrop` to **full colour under a navy fade from the left** and lays `ContourGlobe centerpiece="none"` behind the copy as striations, masked out before the photo's subject; without one, `PageHero` draws its motif (globe, contours, care rings). The home hero treats `HomeHero.background` the same way but with a much lighter fade, and stands the mark on the photo as `GmhMark` rather than `ContourGlobe centerpiece="mark"`, whose painted clearing reads as a halo over a photo. `apps/web` passes GW campus photos for the index heroes and placeholders elsewhere (`content/hero-images.ts` — swap before launch). Home: research cards use the kit's `Cover` art (glyph big and faint behind a crisp one) on tilt panels, the gold wave as a `WaveRule`, blob-cropped quote photo (`graphic-mask-blob`), care rings behind the CTA. `Innovation.glyph`, `InnovationComponent.glyph` and `InnovationDetail.glyph` replaced emoji `icon`s. `PUBLICATION_THEME_GLYPHS` maps each theme to a glyph (chips, rows, home cards). `PageCtaSection` opens on a `FigureBand`. Detail heroes carry faded contours; innovation "How It Works" steps are styled as the pathway rule.
+
+## Photos: a plain `<img>`
+
+There is no `Image` component (removed 2026-12-24: it hid every photo until JavaScript ran). Write a plain `<img>`, with `loading="lazy"` below the fold. `AspectRatio` (`primitives/aspect-ratio.tsx`, shadcn's) holds a fixed shape around an `<img className="size-full object-cover">`; `Duotone` (`graphics/duotone.tsx`) wraps an `<img>` in the navy/gold treatment and fills its parent.
 
 ## Responsive switching: `useMediaQuery` renders the desktop tree on the server
 

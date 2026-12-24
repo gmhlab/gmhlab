@@ -26,6 +26,11 @@ then rename this section to the new version with today's date and open a fresh
 ### Security   — vulnerability fixes
 -->
 
+### Added
+
+- `ui` — `AspectRatio` (shadcn's) and `Duotone`, the graphics kit's navy/gold
+  photo treatment.
+
 ### Changed
 
 - **Breaking** `tokens` `ui` `blocks` — Navy is a scope, not a set of colours.
@@ -62,12 +67,18 @@ then rename this section to the new version with today's date and open a fresh
 
 ### Removed
 
+- **Breaking** `ui` — `Image`, `Picture`, `PictureSource` and the `placeholder`
+  graphic. Use a plain `<img>`, in the new `AspectRatio` for a fixed shape or
+  the new `Duotone` for `treatment="duotone"`. `Image` kept every photo hidden
+  until JavaScript ran.
 - `tokens` — the MonoFly Figma ingestion pipeline (`script:tokens`, the Figma
   plugin and its JSON exports) and the `theme.css` drift report it produced.
   `script:material` is now `script:color`.
 
 ### Fixed
 
+- `ui` — `Section variant="image"` shows its photo. It fell behind the page
+  background because the section did not isolate its layers.
 - `ui` `blocks` — translucent mixes (`color-mix(… , transparent)`) interpolate in
   sRGB, not OKLCH. Mixing a near-neutral colour with `transparent` in OKLCH left
   the hue undefined, which renders as hue 0 — the sticky header was tinted pink.

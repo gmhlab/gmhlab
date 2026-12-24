@@ -48,7 +48,10 @@
   --padding-y-top: var(--gmh-space-4000);
 }
 
+/* `isolation` keeps the photo's negative z-index inside the section; without
+   it the photo drops behind whatever background the section sits on. */
 .section-variant-image {
+  isolation: isolate;
   overflow: hidden;
   &::before {
     content: "";
@@ -58,6 +61,7 @@
   .section-image {
     height: 100%;
     width: 100%;
+    object-fit: cover;
     object-position: center;
     z-index: -2;
   }

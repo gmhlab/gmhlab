@@ -4,7 +4,6 @@ import {
   Card,
   CardGrid,
   Flex,
-  Image,
   Section,
   Text,
   TextContentHeading,
@@ -66,15 +65,12 @@ export function PersonAvatar({ person, size }: { person: Person; size: "large" |
       className={`team-avatar team-avatar-${size} team-avatar-${person.group}`}
     >
       {person.photo ? (
-        // No `loading="lazy"`: Image keeps the img `display: none` until its
-        // load event, and a lazy img with no layout box is never fetched — so
-        // the photo would never appear.
-        <Image
+        <img
+          className="team-photo"
           src={person.photo}
           alt={person.name}
-          aspectRatio="1-1"
-          size="fill"
-          variant="default"
+          loading="lazy"
+          decoding="async"
         />
       ) : (
         // The name sits right beside it, so the monogram is decoration.
